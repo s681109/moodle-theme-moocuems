@@ -20,6 +20,7 @@ require_once(__DIR__ . '/lib.php');
 
 $THEME->name = 'moocuems';
 $THEME->parents = ['boost'];
+$THEME->javascripts_footer = ['usermenu'];
 $THEME->sheets = [];
 $THEME->editor_sheets = [];
 $THEME->editor_scss = ['editor'];

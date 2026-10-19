@@ -17,4 +17,7 @@ test('authenticated administrator can open the user menu', async ({ page }) => {
     await menu.locator('summary').first().click();
     await expect(menu.locator('.theme-moocuems-header__user-menu')).toBeVisible();
     await expect(menu.locator('.theme-moocuems-header__user-menu')).toContainText('Sair');
+
+    await page.keyboard.press('Escape');
+    await expect(menu).not.toHaveAttribute('open', '');
 });
