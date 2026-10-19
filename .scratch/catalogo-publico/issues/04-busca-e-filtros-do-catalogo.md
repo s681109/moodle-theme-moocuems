@@ -11,6 +11,7 @@
 - O plugin local agora fornece uma superfície reutilizável de busca e filtro por categoria; a busca pública por URL foi validada.
 - O componente `block_catalogo_publico` foi instalado na instância local e depende do plugin local para a consulta e os cartões.
 - Falta posicionar uma instância do bloco na região `catalogo` da página inicial e validar a composição final antes de resolver o ticket.
+- A instância foi posicionada na região `catalogo` da página inicial local. A home pública foi validada com a vitrine e o formulário de filtros renderizados, sem exceção.
 
 **Architecture update:** the same Catalogue discovery will be delivered as an embeddable Catalogue showcase for the public home page. The theme composes a generic region and does not import plugin classes, templates, or course queries.
 

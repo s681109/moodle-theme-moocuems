@@ -12,6 +12,7 @@ $logourl = \theme_moocuems\local\editorial::file_url('logo');
 $compactlogourl = \theme_moocuems\local\editorial::file_url('compactlogo');
 $templatecontext = [
     'output' => $OUTPUT,
+    'catalogblocks' => $OUTPUT->blocks('catalogo'),
     'bodyattributes' => $OUTPUT->body_attributes(['theme-moocuems-frontpage']),
     'navigation' => \theme_moocuems\local\navigation::items($isloggedin),
     'isloggedin' => $isloggedin,
