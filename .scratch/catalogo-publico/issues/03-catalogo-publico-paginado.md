@@ -4,7 +4,13 @@
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** resolved
+
+## Answer
+
+O plugin independente `local_catalogo_publico` agora fornece `index.php` público, com cursos nativos visíveis, ordenação A-Z, até 12 cartões por página, paginação sem JavaScript, imagem própria ou placeholder neutro e estado vazio. A consulta exclui o curso do site e cursos ou categorias ocultos; não usa campos personalizados nem referências a `theme_moocuems`.
+
+Validação local: a página respondeu sem erro e apresentou os 8 cursos elegíveis existentes na instância.
 
 - [ ] Visitantes e usuários autenticados veem somente cursos elegíveis para o catálogo.
 - [ ] O plugin pode ser acessado por sua URL pública sob qualquer tema Moodle, sem usar identidade ou templates de `theme_moocuems`.
