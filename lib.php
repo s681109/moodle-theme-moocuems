@@ -61,3 +61,30 @@ function theme_moocuems_get_precompiled_css(): string {
 
     return file_get_contents($CFG->dirroot . '/theme/boost/style/moodle.css');
 }
+
+/**
+ * Serves public files saved in the theme settings.
+ *
+ * @param stdClass $course Unused course record.
+ * @param stdClass|null $cm Unused course-module record.
+ * @param context $context Request context.
+ * @param string $filearea Theme file area.
+ * @param array $args Requested file path arguments.
+ * @param bool $forcedownload Whether a download is forced.
+ * @param array $options File serving options.
+ * @return bool
+ */
+function theme_moocuems_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload,
+        array $options = []): bool {
+    $allowedfileareas = ['logo', 'compactlogo', 'favicon', 'heroimage'];
+    if ($context->contextlevel !== CONTEXT_SYSTEM || !in_array($filearea, $allowedfileareas, true)) {
+        send_file_not_found();
+    }
+
+    $theme = theme_config::load('moocuems');
+    if (!array_key_exists('cacheability', $options)) {
+        $options['cacheability'] = 'public';
+    }
+
+    return $theme->setting_file_serve($filearea, $args, $forcedownload, $options);
+}

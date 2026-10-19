@@ -11,7 +11,10 @@
     <header class="theme-moocuems-header">
         <div class="container-xl theme-moocuems-header__inner">
             <a class="theme-moocuems-header__brand" href="{{homeurl}}" aria-label="{{#str}}home, core{{/str}}">
-                <img src="{{logourl}}" alt="UEMS Virtual">
+                <picture>
+                    {{#compactlogourl}}<source media="(max-width: 40rem)" srcset="{{compactlogourl}}">{{/compactlogourl}}
+                    <img src="{{logourl}}" alt="UEMS Virtual">
+                </picture>
             </a>
             <nav aria-label="{{#str}}mainnavigation, core{{/str}}">
                 <ul class="theme-moocuems-header__links">
@@ -25,8 +28,19 @@
         </div>
     </header>
     <main id="page" class="theme-moocuems-main">
+        <section class="theme-moocuems-hero" aria-labelledby="theme-moocuems-hero-title">
+            <div class="container-xl theme-moocuems-hero__content">
+                <div class="theme-moocuems-hero__copy">
+                    {{#heroeyebrow}}<p class="theme-moocuems-hero__eyebrow">{{heroeyebrow}}</p>{{/heroeyebrow}}
+                    <h1 id="theme-moocuems-hero-title">{{herotitle}}</h1>
+                    {{#herointro}}<div class="theme-moocuems-hero__intro">{{{herointro}}}</div>{{/herointro}}
+                </div>
+                {{#heroimageurl}}<div class="theme-moocuems-hero__media"><img src="{{heroimageurl}}" alt="{{heroimagealt}}"></div>{{/heroimageurl}}
+            </div>
+        </section>
         <div class="container-xl py-4">
             {{{ output.main_content }}}
+            {{#institutionalcontent}}<section class="theme-moocuems-institutional">{{{institutionalcontent}}}</section>{{/institutionalcontent}}
         </div>
     </main>
     {{> theme_boost/footer }}
