@@ -38,6 +38,11 @@
     text-decoration: underline;
 }
 
+// The explicit header button is the single login affordance on the public homepage.
+.theme-moocuems-frontpage .logininfo {
+    display: none;
+}
+
 @media (max-width: 40rem) {
     .theme-moocuems-header__inner {
         align-items: flex-start;

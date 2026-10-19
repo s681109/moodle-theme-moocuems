@@ -17,7 +17,8 @@ $templatecontext = [
     'loginlabel' => get_string('login', 'theme_moocuems'),
     'logourl' => $OUTPUT->image_url('logo-uems-uemsvirtual-govms', 'theme_moocuems')->out(false),
     'homeurl' => $CFG->wwwroot . '/',
-    'usermenu' => $primarymenu['user'] ?? false,
+    // Visitors use the explicit primary login button; the core user menu is for authenticated users only.
+    'usermenu' => $isloggedin ? ($primarymenu['user'] ?? false) : false,
 ];
 
 echo $OUTPUT->render_from_template('theme_moocuems/frontpage', $templatecontext);
