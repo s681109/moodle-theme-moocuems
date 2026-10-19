@@ -12,6 +12,7 @@
 - O componente `block_catalogo_publico` foi instalado na instância local e depende do plugin local para a consulta e os cartões.
 - Falta posicionar uma instância do bloco na região `catalogo` da página inicial e validar a composição final antes de resolver o ticket.
 - A instância foi posicionada na região `catalogo` da página inicial local. A home pública foi validada com a vitrine e o formulário de filtros renderizados, sem exceção.
+- **Ponto de retomada (2026-10-19):** a Vitrine do catálogo aparece e funciona na home. Na próxima sessão, concluir o ticket 04 validando a hierarquia de categorias (incluindo subcategorias), a preservação de busca/filtro/página nas URLs e a ausência do filtro de nível enquanto não houver mapeamento configurado.
 
 **Architecture update:** the same Catalogue discovery will be delivered as an embeddable Catalogue showcase for the public home page. The theme composes a generic region and does not import plugin classes, templates, or course queries.
 
