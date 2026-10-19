@@ -1,4 +1,6 @@
 /.phpunit/
 /node_modules/
+/playwright-report/
+/test-results/
 /vendor/
 /.sass-cache/

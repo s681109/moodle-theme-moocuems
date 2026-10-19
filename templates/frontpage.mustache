@@ -24,7 +24,28 @@
                 </ul>
             </nav>
             {{^isloggedin}}<a class="btn btn-primary" href="{{loginurl}}">{{loginlabel}}</a>{{/isloggedin}}
-            {{#usermenuhtml}}<div class="d-flex align-items-stretch usermenu-container theme-moocuems-header__user" data-region="usermenu">{{{usermenuhtml}}}</div>{{/usermenuhtml}}
+            {{#usermenu}}<details class="theme-moocuems-header__user" data-region="usermenu">
+                <summary class="theme-moocuems-header__user-toggle">
+                    <span class="theme-moocuems-header__username">{{userfullname}}</span>
+                    {{> core/user_menu_metadata}}
+                </summary>
+                <div class="theme-moocuems-header__user-menu" role="menu">
+                    {{#items}}
+                        {{#link}}<a href="{{{url}}}" role="menuitem">
+                            {{#pixicon}}{{#pix}}{{pixicon}}{{/pix}}{{/pixicon}}
+                            {{^pixicon}}{{#imgsrc}}<img aria-hidden="true" src="{{imgsrc}}" alt="{{title}}">{{/imgsrc}}{{/pixicon}}
+                            {{title}}
+                        </a>{{/link}}
+                        {{#divider}}<div class="dropdown-divider"></div>{{/divider}}
+                    {{/items}}
+                    {{#submenus}}<details class="theme-moocuems-header__user-submenu">
+                        <summary>{{title}}</summary>
+                        <div>
+                            {{#items}}{{#link}}<a href="{{{url}}}" role="menuitem" {{#isactive}}aria-current="true"{{/isactive}}>{{text}}</a>{{/link}}{{/items}}
+                        </div>
+                    </details>{{/submenus}}
+                </div>
+            </details>{{/usermenu}}
         </div>
     </header>
     <main id="page" class="theme-moocuems-main">

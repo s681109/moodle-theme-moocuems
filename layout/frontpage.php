@@ -6,10 +6,8 @@ defined('MOODLE_INTERNAL') || die();
 global $CFG, $OUTPUT, $PAGE;
 
 $isloggedin = isloggedin() && !isguestuser();
-if ($isloggedin) {
-    // The legacy renderer retains the user's display name; queue the module it normally receives from the core template.
-    $PAGE->requires->js_call_amd('core/usermenu', 'init');
-}
+$primary = new \core\navigation\output\primary($PAGE);
+$primarymenu = $primary->export_for_template($PAGE->get_renderer('core'));
 $logourl = \theme_moocuems\local\editorial::file_url('logo');
 $compactlogourl = \theme_moocuems\local\editorial::file_url('compactlogo');
 $templatecontext = [
@@ -28,7 +26,7 @@ $templatecontext = [
     'heroimagealt' => \theme_moocuems\local\editorial::text('heroimagealt'),
     'institutionalcontent' => \theme_moocuems\local\editorial::html('institutionalcontent'),
     'homeurl' => $CFG->wwwroot . '/',
-    'usermenuhtml' => $isloggedin ? $OUTPUT->user_menu() : '',
+    'usermenu' => $isloggedin ? ($primarymenu['user'] ?? false) : false,
 ];
 
 echo $OUTPUT->render_from_template('theme_moocuems/frontpage', $templatecontext);

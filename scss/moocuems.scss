@@ -41,8 +41,63 @@
     text-decoration: underline;
 }
 
-.theme-moocuems-header__user .dropdown-menu {
+.theme-moocuems-header__user {
+    position: relative;
+}
+
+.theme-moocuems-header__user-toggle {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    gap: .25rem;
+    list-style: none;
+}
+
+.theme-moocuems-header__user-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.theme-moocuems-header__username {
+    white-space: nowrap;
+}
+
+.theme-moocuems-header__user-menu {
+    background: #fff;
+    border: 1px solid #d9e3e2;
+    border-radius: .5rem;
+    box-shadow: 0 .5rem 1rem rgb(0 0 0 / 15%);
+    min-width: 15rem;
+    padding: .5rem 0;
+    position: absolute;
+    right: 0;
+    top: calc(100% + .5rem);
     z-index: 1031;
+}
+
+.theme-moocuems-header__user-menu > a,
+.theme-moocuems-header__user-submenu summary,
+.theme-moocuems-header__user-submenu a {
+    color: inherit;
+    display: block;
+    padding: .5rem 1rem;
+    text-decoration: none;
+}
+
+.theme-moocuems-header__user-menu > a:hover,
+.theme-moocuems-header__user-menu > a:focus,
+.theme-moocuems-header__user-submenu summary:hover,
+.theme-moocuems-header__user-submenu summary:focus,
+.theme-moocuems-header__user-submenu a:hover,
+.theme-moocuems-header__user-submenu a:focus {
+    background: #eaf4f1;
+}
+
+.theme-moocuems-header__user-submenu summary {
+    cursor: pointer;
+}
+
+.theme-moocuems-header__user-submenu > div {
+    border-top: 1px solid #d9e3e2;
 }
 
 // The explicit header button is the single login affordance on the public homepage.
