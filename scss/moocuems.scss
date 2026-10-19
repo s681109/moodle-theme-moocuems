@@ -1,6 +1,9 @@
 .theme-moocuems-header {
     background: #fff;
     border-bottom: 1px solid #d9e3e2;
+    overflow: visible;
+    position: relative;
+    z-index: 1030;
 }
 
 .theme-moocuems-header__inner {
@@ -36,6 +39,10 @@
 .theme-moocuems-header__links a:hover,
 .theme-moocuems-header__links a:focus {
     text-decoration: underline;
+}
+
+.theme-moocuems-header__user .dropdown-menu {
+    z-index: 1031;
 }
 
 // The explicit header button is the single login affordance on the public homepage.
