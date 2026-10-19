@@ -12,6 +12,10 @@ O `theme_moocuems` foi instalado e ativado na instalação Moodle local de valid
 
 As regras de navegação também estão cobertas por `tests/local/navigation_test.php`. A execução automatizada de PHPUnit permanece pendente porque este checkout Moodle não possui `vendor/bin/phpunit`; a validação de instalação, ativação e resposta HTTP foi concluída.
 
+## Comments
+
+- Foi adicionada a aba administrativa **Menus e links**, com cinco posições opcionais de rótulo e URL. Uma posição entra na navegação principal somente quando ambos os valores são válidos e preenchidos.
+
 - [x] O tema instala e pode ser ativado em Moodle 5.1 sem depender de `local_catalogo_eaduems` ou de regras internas de catálogo.
 - [x] O tema encaminha ao Catálogo reutilizável pela URL pública configurada, sem consultar cursos ou categorias.
 - [x] A página inicial aplica a marca institucional e apresenta links adequados para visitante e para usuário autenticado.

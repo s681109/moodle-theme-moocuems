@@ -50,4 +50,20 @@ final class navigation_test extends \advanced_testcase {
         $this->assertSame(get_string('mycourses', 'theme_moocuems'), $items[3]['label']);
         $this->assertSame($CFG->wwwroot . '/my/courses.php', $items[3]['url']);
     }
+
+    /**
+     * A fully configured custom item is added without replacing core theme links.
+     */
+    public function test_configured_custom_navigation_item_is_included(): void {
+        $this->resetAfterTest();
+        set_config('menuitem1label', 'Accessibility', 'theme_moocuems');
+        set_config('menuitem1url', 'https://www.uems.br/acessibilidade', 'theme_moocuems');
+
+        $items = navigation::items(false);
+
+        $this->assertSame(
+            ['label' => 'Accessibility', 'url' => 'https://www.uems.br/acessibilidade'],
+            $items[3]
+        );
+    }
 }

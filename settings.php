@@ -31,6 +31,30 @@ if ($ADMIN->fulltree) {
     ));
     $settings->add($page);
 
+    $page = new admin_settingpage('theme_moocuems_menu', get_string('menusettings', 'theme_moocuems'));
+    $page->add(new admin_setting_heading(
+        'theme_moocuems/menuitemsinfo',
+        get_string('custommenuitems', 'theme_moocuems'),
+        get_string('custommenuitemsdesc', 'theme_moocuems')
+    ));
+    for ($position = 1; $position <= 5; $position++) {
+        $page->add(new admin_setting_configtext(
+            'theme_moocuems/menuitem' . $position . 'label',
+            get_string('menuitemlabel', 'theme_moocuems', $position),
+            get_string('menuitemlabeldesc', 'theme_moocuems'),
+            '',
+            PARAM_TEXT
+        ));
+        $page->add(new admin_setting_configtext(
+            'theme_moocuems/menuitem' . $position . 'url',
+            get_string('menuitemurl', 'theme_moocuems', $position),
+            get_string('menuitemurldesc', 'theme_moocuems'),
+            '',
+            PARAM_URL
+        ));
+    }
+    $settings->add($page);
+
     $imageoptions = [
         'accepted_types' => ['.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg'],
         'maxfiles' => 1,

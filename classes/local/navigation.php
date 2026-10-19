@@ -42,6 +42,10 @@ final class navigation {
             ],
         ];
 
+        foreach (self::custom_items() as $item) {
+            $items[] = $item;
+        }
+
         if ($isloggedin) {
             $items[] = [
                 'label' => get_string('mycourses', 'theme_moocuems'),
@@ -53,6 +57,29 @@ final class navigation {
             'label' => get_string('validatecertificate', 'theme_moocuems'),
             'url' => $CFG->wwwroot . '/admin/tool/certificate/index.php',
         ];
+
+        return $items;
+    }
+
+    /**
+     * Gets the administrator-configured optional navigation links.
+     *
+     * @return array<int, array{label: string, url: string}>
+     */
+    private static function custom_items(): array {
+        $items = [];
+
+        for ($position = 1; $position <= 5; $position++) {
+            $label = trim((string)get_config('theme_moocuems', 'menuitem' . $position . 'label'));
+            $url = trim((string)get_config('theme_moocuems', 'menuitem' . $position . 'url'));
+            $url = clean_param($url, PARAM_URL);
+
+            if ($label === '' || $url === '') {
+                continue;
+            }
+
+            $items[] = ['label' => $label, 'url' => $url];
+        }
 
         return $items;
     }
