@@ -38,9 +38,23 @@
                 {{#heroimageurl}}<div class="theme-moocuems-hero__media"><img src="{{heroimageurl}}" alt="{{heroimagealt}}"></div>{{/heroimageurl}}
             </div>
         </section>
+        <section id="como-funciona" class="theme-moocuems-how-it-works" aria-labelledby="theme-moocuems-how-it-works-title">
+            <div class="container-xl">
+                <h2 id="theme-moocuems-how-it-works-title">{{#str}}howitworks, theme_moocuems{{/str}}</h2>
+                <p>{{#str}}howitworksintro, theme_moocuems{{/str}}</p>
+                <ol class="theme-moocuems-how-it-works__steps">
+                    <li><strong>{{#str}}howitworksstep1title, theme_moocuems{{/str}}</strong><span>{{#str}}howitworksstep1description, theme_moocuems{{/str}}</span></li>
+                    <li><strong>{{#str}}howitworksstep2title, theme_moocuems{{/str}}</strong><span>{{#str}}howitworksstep2description, theme_moocuems{{/str}}</span></li>
+                    <li><strong>{{#str}}howitworksstep3title, theme_moocuems{{/str}}</strong><span>{{#str}}howitworksstep3description, theme_moocuems{{/str}}</span></li>
+                </ol>
+            </div>
+        </section>
         <div class="container-xl py-4">
             {{{ output.main_content }}}
-            {{#institutionalcontent}}<section class="theme-moocuems-institutional">{{{institutionalcontent}}}</section>{{/institutionalcontent}}
+            <section id="sobre" class="theme-moocuems-institutional">
+                {{#institutionalcontent}}{{{institutionalcontent}}}{{/institutionalcontent}}
+                {{^institutionalcontent}}<p>{{#str}}defaultinstitutionalcontent, theme_moocuems{{/str}}</p>{{/institutionalcontent}}
+            </section>
         </div>
     </main>
     {{> theme_boost/footer }}

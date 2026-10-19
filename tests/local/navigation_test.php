@@ -31,6 +31,8 @@ final class navigation_test extends \advanced_testcase {
 
         $this->assertSame([
             ['label' => get_string('catalog', 'theme_moocuems'), 'url' => $CFG->wwwroot . '/local/catalogo_publico/index.php'],
+            ['label' => get_string('howitworks', 'theme_moocuems'), 'url' => $CFG->wwwroot . '/#como-funciona'],
+            ['label' => get_string('about', 'theme_moocuems'), 'url' => $CFG->wwwroot . '/#sobre'],
             ['label' => get_string('validatecertificate', 'theme_moocuems'), 'url' => $CFG->wwwroot . '/admin/tool/certificate/index.php'],
         ], $items);
     }
@@ -45,7 +47,7 @@ final class navigation_test extends \advanced_testcase {
 
         $items = navigation::items(true);
 
-        $this->assertSame(get_string('mycourses', 'theme_moocuems'), $items[1]['label']);
-        $this->assertSame($CFG->wwwroot . '/my/courses.php', $items[1]['url']);
+        $this->assertSame(get_string('mycourses', 'theme_moocuems'), $items[3]['label']);
+        $this->assertSame($CFG->wwwroot . '/my/courses.php', $items[3]['url']);
     }
 }

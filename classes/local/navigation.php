@@ -32,6 +32,14 @@ final class navigation {
                 'label' => get_string('catalog', 'theme_moocuems'),
                 'url' => self::catalog_url(),
             ],
+            [
+                'label' => get_string('howitworks', 'theme_moocuems'),
+                'url' => $CFG->wwwroot . '/#como-funciona',
+            ],
+            [
+                'label' => get_string('about', 'theme_moocuems'),
+                'url' => $CFG->wwwroot . '/#sobre',
+            ],
         ];
 
         if ($isloggedin) {
