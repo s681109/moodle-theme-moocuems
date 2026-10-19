@@ -1,0 +1,37 @@
+{{!
+    @template theme_moocuems/frontpage
+
+    Public front page shell for theme_moocuems.
+}}
+{{> theme_boost/head }}
+<body {{{ bodyattributes }}}>
+{{> core/local/toast/wrapper }}
+<div id="page-wrapper" class="theme-moocuems-shell">
+    {{{ output.standard_top_of_body_html }}}
+    <header class="theme-moocuems-header">
+        <div class="container-xl theme-moocuems-header__inner">
+            <a class="theme-moocuems-header__brand" href="{{homeurl}}" aria-label="{{#str}}home, core{{/str}}">
+                <img src="{{logourl}}" alt="UEMS Virtual">
+            </a>
+            <nav aria-label="{{#str}}mainnavigation, core{{/str}}">
+                <ul class="theme-moocuems-header__links">
+                    {{#navigation}}
+                    <li><a href="{{url}}">{{label}}</a></li>
+                    {{/navigation}}
+                </ul>
+            </nav>
+            {{^isloggedin}}<a class="btn btn-primary" href="{{loginurl}}">{{loginlabel}}</a>{{/isloggedin}}
+            {{#usermenu}}<div class="theme-moocuems-header__user">{{> core/user_menu}}</div>{{/usermenu}}
+        </div>
+    </header>
+    <main id="page" class="theme-moocuems-main">
+        <div class="container-xl py-4">
+            {{{ output.main_content }}}
+        </div>
+    </main>
+    {{> theme_boost/footer }}
+    {{{ output.standard_after_main_region_html }}}
+</div>
+{{{ output.standard_end_of_body_html }}}
+</body>
+</html>

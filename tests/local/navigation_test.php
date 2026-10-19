@@ -1,0 +1,51 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+
+namespace theme_moocuems\local;
+
+defined('MOODLE_INTERNAL') || die();
+
+/**
+ * Tests the public navigation seam of theme_moocuems.
+ *
+ * @package   theme_moocuems
+ * @copyright 2026 UEMS
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \theme_moocuems\local\navigation
+ */
+final class navigation_test extends \advanced_testcase {
+    /**
+     * A visitor can reach the reusable catalog from the theme navigation.
+     */
+    public function test_visitor_navigation_links_to_the_reusable_catalog(): void {
+        global $CFG;
+
+        $this->resetAfterTest();
+
+        $items = navigation::items(false);
+
+        $this->assertSame([
+            ['label' => get_string('catalog', 'theme_moocuems'), 'url' => $CFG->wwwroot . '/local/catalogo_publico/index.php'],
+            ['label' => get_string('validatecertificate', 'theme_moocuems'), 'url' => $CFG->wwwroot . '/admin/tool/certificate/index.php'],
+        ], $items);
+    }
+
+    /**
+     * An authenticated user also receives the native My courses destination.
+     */
+    public function test_authenticated_navigation_includes_my_courses(): void {
+        global $CFG;
+
+        $this->resetAfterTest();
+
+        $items = navigation::items(true);
+
+        $this->assertSame(get_string('mycourses', 'theme_moocuems'), $items[1]['label']);
+        $this->assertSame($CFG->wwwroot . '/my/courses.php', $items[1]['url']);
+    }
+}
