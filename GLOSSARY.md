@@ -60,6 +60,10 @@ _Evitar_: tema que implementa catálogo, extensão do catálogo anterior
 Plugin local `local_catalogo_publico` que concentra descoberta, elegibilidade, filtros, detalhes e metadados de cursos. Funciona com qualquer tema Moodle e não contém identidade visual ou regras de um tema específico.
 _Evitar_: catálogo do tema, extensão visual do tema
 
+**Vitrine incorporável do catálogo**:
+Superfície reutilizável fornecida pelo Catálogo reutilizável para apresentar a Descoberta do catálogo dentro de uma Página inicial pública. O tema fornece somente a região e a composição visual; critérios, filtros, paginação e cartões continuam pertencendo ao plugin.
+_Evitar_: catálogo duplicado no tema, consulta de cursos pelo tema
+
 **Mapeamento de metadados**:
 Configuração administrativa do tema que associa rótulos de apresentação, como duração e nível, aos `shortnames` de campos personalizados do curso. Cada associação pode ser alterada ou desativada sem impedir o funcionamento do catálogo.
 _Evitar_: campos obrigatórios do tema, esquema fixo de metadados
