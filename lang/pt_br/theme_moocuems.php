@@ -49,4 +49,5 @@ $string['mycourses'] = 'Meus cursos';
 $string['navigationsettings'] = 'Navegação';
 $string['pluginname'] = 'Tema UEMS Virtual';
 $string['privacy:metadata'] = 'O tema UEMS Virtual não armazena dados pessoais.';
+$string['siteadministration'] = 'Administração do site';
 $string['validatecertificate'] = 'Validar certificado';

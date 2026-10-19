@@ -46,6 +46,13 @@ final class navigation {
             $items[] = $item;
         }
 
+        if ($isloggedin && has_capability('moodle/site:config', \context_system::instance())) {
+            $items[] = [
+                'label' => get_string('siteadministration', 'theme_moocuems'),
+                'url' => $CFG->wwwroot . '/admin/search.php',
+            ];
+        }
+
         if ($isloggedin) {
             $items[] = [
                 'label' => get_string('mycourses', 'theme_moocuems'),

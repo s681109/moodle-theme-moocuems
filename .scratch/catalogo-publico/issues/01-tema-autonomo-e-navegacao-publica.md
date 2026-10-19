@@ -15,6 +15,7 @@ As regras de navegação também estão cobertas por `tests/local/navigation_tes
 ## Comments
 
 - Foi adicionada a aba administrativa **Menus e links**, com cinco posições opcionais de rótulo e URL. Uma posição entra na navegação principal somente quando ambos os valores são válidos e preenchidos.
+- O link **Administração do site** passou a ser condicionado à capacidade nativa `moodle/site:config`; o menu de usuário autenticado é renderizado pelo renderer nativo do Moodle, preservando as ações permitidas ao perfil atual.
 
 - [x] O tema instala e pode ser ativado em Moodle 5.1 sem depender de `local_catalogo_eaduems` ou de regras internas de catálogo.
 - [x] O tema encaminha ao Catálogo reutilizável pela URL pública configurada, sem consultar cursos ou categorias.

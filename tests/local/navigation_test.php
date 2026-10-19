@@ -66,4 +66,21 @@ final class navigation_test extends \advanced_testcase {
             $items[3]
         );
     }
+
+    /**
+     * The site administration link is available only to a user with site configuration rights.
+     */
+    public function test_site_administration_link_requires_site_configuration_capability(): void {
+        global $CFG;
+
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $items = navigation::items(true);
+
+        $this->assertSame(
+            ['label' => get_string('siteadministration', 'theme_moocuems'), 'url' => $CFG->wwwroot . '/admin/search.php'],
+            $items[3]
+        );
+    }
 }

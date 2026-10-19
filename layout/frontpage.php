@@ -3,11 +3,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-global $CFG, $OUTPUT, $PAGE;
+global $CFG, $OUTPUT;
 
 $isloggedin = isloggedin() && !isguestuser();
-$primary = new \core\navigation\output\primary($PAGE);
-$primarymenu = $primary->export_for_template($PAGE->get_renderer('core'));
 $logourl = \theme_moocuems\local\editorial::file_url('logo');
 $compactlogourl = \theme_moocuems\local\editorial::file_url('compactlogo');
 $templatecontext = [
@@ -26,8 +24,8 @@ $templatecontext = [
     'heroimagealt' => \theme_moocuems\local\editorial::text('heroimagealt'),
     'institutionalcontent' => \theme_moocuems\local\editorial::html('institutionalcontent'),
     'homeurl' => $CFG->wwwroot . '/',
-    // Visitors use the explicit primary login button; the core user menu is for authenticated users only.
-    'usermenu' => $isloggedin ? ($primarymenu['user'] ?? false) : false,
+    // Visitors use the explicit primary login button; the native menu follows the authenticated user's permissions.
+    'usermenuhtml' => $isloggedin ? $OUTPUT->user_menu() : '',
 ];
 
 echo $OUTPUT->render_from_template('theme_moocuems/frontpage', $templatecontext);
