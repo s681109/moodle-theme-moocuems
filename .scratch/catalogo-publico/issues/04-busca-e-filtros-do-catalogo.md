@@ -4,7 +4,7 @@
 
 **Blocked by:** 03: Entregar o catálogo público paginado.
 
-**Status:** ready-for-agent
+**Status:** claimed
 
 **Architecture update:** the same Catalogue discovery will be delivered as an embeddable Catalogue showcase for the public home page. The theme composes a generic region and does not import plugin classes, templates, or course queries.
 
