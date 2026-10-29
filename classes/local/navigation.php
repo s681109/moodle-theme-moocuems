@@ -32,19 +32,7 @@ final class navigation {
                 'label' => get_string('catalog', 'theme_moocuems'),
                 'url' => self::catalog_url(),
             ],
-            [
-                'label' => get_string('howitworks', 'theme_moocuems'),
-                'url' => $CFG->wwwroot . '/#como-funciona',
-            ],
-            [
-                'label' => get_string('about', 'theme_moocuems'),
-                'url' => $CFG->wwwroot . '/#sobre',
-            ],
         ];
-
-        foreach (self::custom_items() as $item) {
-            $items[] = $item;
-        }
 
         if ($isloggedin && has_capability('moodle/site:config', \context_system::instance())) {
             $items[] = [
@@ -60,35 +48,48 @@ final class navigation {
             ];
         }
 
-        $items[] = [
-            'label' => get_string('validatecertificate', 'theme_moocuems'),
-            'url' => $CFG->wwwroot . '/admin/tool/certificate/index.php',
-        ];
-
         return $items;
     }
 
     /**
-     * Gets the administrator-configured optional navigation links.
+     * Gets the native administrator-configured custom menu, preserving its hierarchy.
      *
-     * @return array<int, array{label: string, url: string}>
+     * @param \renderer_base $output Core renderer.
+     * @return array The Moodle menu nodes exported for Mustache.
      */
-    private static function custom_items(): array {
-        $items = [];
+    public static function custom_items(\renderer_base $output): array {
+        global $CFG;
 
-        for ($position = 1; $position <= 5; $position++) {
-            $label = trim((string)get_config('theme_moocuems', 'menuitem' . $position . 'label'));
-            $url = trim((string)get_config('theme_moocuems', 'menuitem' . $position . 'url'));
-            $url = clean_param($url, PARAM_URL);
-
-            if ($label === '' || $url === '') {
-                continue;
-            }
-
-            $items[] = ['label' => $label, 'url' => $url];
+        $definition = $CFG->custommenuitems ?? '';
+        if ($definition === '') {
+            return [];
         }
+        if (!empty($CFG->filterall)) {
+            $definition = \filter_manager::instance()->filter_string($definition, \context_system::instance());
+        }
+        $nodes = \core\output\custom_menu::convert_text_to_menu_nodes($definition, current_language());
+        return self::visible_custom_items(array_map(static fn($node) => $node->export_for_template($output), $nodes));
+    }
 
-        return $items;
+    /** Hide the catalogue's private favourites destination from visitors in the native menu. */
+    public static function visible_custom_items(array $items): array {
+        global $CFG;
+
+        if (isloggedin() && !isguestuser()) {
+            return $items;
+        }
+        $favoritepath = parse_url($CFG->wwwroot . '/local/catalogo_publico/favorites.php', PHP_URL_PATH);
+        return array_values(array_filter(array_map(static function($item) {
+            $item = (array)$item;
+            if (isset($item['children']) && is_array($item['children'])) {
+                $item['children'] = self::visible_custom_items($item['children']);
+                $item['haschildren'] = !empty($item['children']);
+            }
+            return $item;
+        }, $items), static function($item) use ($favoritepath) {
+            $url = (string)($item['url'] ?? '');
+            return parse_url($url, PHP_URL_PATH) !== $favoritepath;
+        }));
     }
 
     /**

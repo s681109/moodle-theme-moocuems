@@ -8,10 +8,10 @@
 (function() {
     'use strict';
 
-    var selector = '[data-region="usermenu"]';
+    var selector = '[data-region="usermenu"], [data-region="secondary-navigation"]';
     var closeOpenMenus = function(except) {
-        document.querySelectorAll(selector + '[open]').forEach(function(menu) {
-            if (menu !== except) {
+        document.querySelectorAll(selector).forEach(function(menu) {
+            if (menu.open && menu !== except) {
                 menu.removeAttribute('open');
             }
         });
@@ -19,6 +19,10 @@
 
     document.addEventListener('keydown', function(event) {
         if (event.key === 'Escape') {
+            var active = event.target.closest(selector);
+            if (active && active.open) {
+                active.querySelector('summary').focus();
+            }
             closeOpenMenus();
         }
     });
@@ -28,4 +32,9 @@
             closeOpenMenus();
         }
     });
-}());
+
+    document.addEventListener('change', function(event) {
+        if (event.target.matches('[data-moocuems-editing-switch]')) {
+            event.target.form.submit();
+        }
+    });}());

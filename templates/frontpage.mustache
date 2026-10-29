@@ -9,23 +9,34 @@
 <div id="page-wrapper" class="theme-moocuems-shell">
     {{{ output.standard_top_of_body_html }}}
     <header class="theme-moocuems-header">
-        <div class="container-xl theme-moocuems-header__inner">
+        <div class="container-fluid theme-moocuems-header__inner">
             <a class="theme-moocuems-header__brand" href="{{homeurl}}" aria-label="{{#str}}home, core{{/str}}">
                 <picture>
                     {{#compactlogourl}}<source media="(max-width: 40rem)" srcset="{{compactlogourl}}">{{/compactlogourl}}
                     <img src="{{logourl}}" alt="UEMS Virtual">
                 </picture>
             </a>
-            <nav aria-label="{{#str}}mainnavigation, core{{/str}}">
+            <nav aria-label="{{#str}}mainnavigation, theme_moocuems{{/str}}">
                 <ul class="theme-moocuems-header__links">
                     {{#navigation}}
                     <li><a href="{{url}}">{{label}}</a></li>
                     {{/navigation}}
+                    {{#customnavigation}}
+                    {{^divider}}<li>
+                        {{#haschildren}}<details class="theme-moocuems-header__more" data-region="secondary-navigation">
+                            <summary>{{text}}</summary>
+                            <ul class="theme-moocuems-header__more-list">
+                                {{#children}}{{> theme_moocuems/custom_navigation_item}}{{/children}}
+                            </ul>
+                        </details>{{/haschildren}}
+                        {{^haschildren}}{{#url}}<a href="{{{url}}}" {{#title}}title="{{title}}"{{/title}}>{{text}}</a>{{/url}}{{^url}}<span>{{text}}</span>{{/url}}{{/haschildren}}
+                    </li>{{/divider}}
+                    {{/customnavigation}}
                 </ul>
             </nav>
             {{^isloggedin}}<a class="btn btn-primary" href="{{loginurl}}">{{loginlabel}}</a>{{/isloggedin}}
             {{#usermenu}}<details class="theme-moocuems-header__user" data-region="usermenu">
-                <summary class="theme-moocuems-header__user-toggle">
+                <summary class="btn btn-primary theme-moocuems-header__user-toggle">
                     <span class="theme-moocuems-header__username">{{userfullname}}</span>
                     {{> core/user_menu_metadata}}
                 </summary>
@@ -46,39 +57,39 @@
                     </details>{{/submenus}}
                 </div>
             </details>{{/usermenu}}
+            {{#editswitch}}<div class="theme-moocuems-header__editing">{{{editswitch}}}</div>{{/editswitch}}
         </div>
     </header>
     <main id="page" class="theme-moocuems-main">
         <section class="theme-moocuems-hero" aria-labelledby="theme-moocuems-hero-title">
-            <div class="container-xl theme-moocuems-hero__content">
+            <div class="container-xl theme-moocuems-hero__content {{#heroimageurl}}theme-moocuems-hero__content--has-image{{/heroimageurl}}">
                 <div class="theme-moocuems-hero__copy">
-                    {{#heroeyebrow}}<p class="theme-moocuems-hero__eyebrow">{{heroeyebrow}}</p>{{/heroeyebrow}}
-                    <h1 id="theme-moocuems-hero-title">{{herotitle}}</h1>
-                    {{#herointro}}<div class="theme-moocuems-hero__intro">{{{herointro}}}</div>{{/herointro}}
+                    {{#showheroeyebrow}}{{#heroeyebrow}}<p class="theme-moocuems-hero__eyebrow">{{heroeyebrow}}</p>{{/heroeyebrow}}{{/showheroeyebrow}}
+                    <h1 id="theme-moocuems-hero-title" {{^showherotitle}}class="visually-hidden"{{/showherotitle}}>{{herotitle}}</h1>
+                    {{#showherointro}}{{#herointro}}<div class="theme-moocuems-hero__intro">{{{herointro}}}</div>{{/herointro}}{{/showherointro}}
+                    {{#showherobutton}}<a class="btn theme-moocuems-hero__button" href="{{herobuttonurl}}">{{herobuttontext}}</a>{{/showherobutton}}
                 </div>
                 {{#heroimageurl}}<div class="theme-moocuems-hero__media"><img src="{{heroimageurl}}" alt="{{heroimagealt}}"></div>{{/heroimageurl}}
             </div>
         </section>
-        <section id="catalogo" class="container-xl py-4" aria-label="{{#str}}maincontent, core{{/str}}">
+        <section id="catalogo" class="container-xl py-4{{^showcatalogtitle}} theme-moocuems-catalog--title-hidden{{/showcatalogtitle}}" aria-label="{{#str}}catalog, theme_moocuems{{/str}}">
             {{{catalogblocks}}}
         </section>
-        <section id="como-funciona" class="theme-moocuems-how-it-works" aria-labelledby="theme-moocuems-how-it-works-title">
+        {{#showhowitworks}}<section id="como-funciona" class="theme-moocuems-how-it-works" aria-labelledby="theme-moocuems-how-it-works-title">
             <div class="container-xl">
-                <h2 id="theme-moocuems-how-it-works-title">{{#str}}howitworks, theme_moocuems{{/str}}</h2>
-                <p>{{#str}}howitworksintro, theme_moocuems{{/str}}</p>
-                <ol class="theme-moocuems-how-it-works__steps">
-                    <li><strong>{{#str}}howitworksstep1title, theme_moocuems{{/str}}</strong><span>{{#str}}howitworksstep1description, theme_moocuems{{/str}}</span></li>
-                    <li><strong>{{#str}}howitworksstep2title, theme_moocuems{{/str}}</strong><span>{{#str}}howitworksstep2description, theme_moocuems{{/str}}</span></li>
-                    <li><strong>{{#str}}howitworksstep3title, theme_moocuems{{/str}}</strong><span>{{#str}}howitworksstep3description, theme_moocuems{{/str}}</span></li>
-                </ol>
+                <h2 id="theme-moocuems-how-it-works-title" {{^showhowtitle}}class="visually-hidden"{{/showhowtitle}}>{{howtitle}}</h2>
+                {{#showhowintro}}<p>{{howintro}}</p>{{/showhowintro}}
+                {{#hashowsteps}}<ol class="theme-moocuems-how-it-works__steps">
+                    {{#howsteps}}<li>{{#title}}<strong>{{title}}</strong>{{/title}}{{#description}}<span>{{description}}</span>{{/description}}{{#signupurl}}<a class="btn btn-primary theme-moocuems-how-it-works__action" href="{{signupurl}}">{{signuptext}}</a>{{/signupurl}}</li>{{/howsteps}}
+                </ol>{{/hashowsteps}}
             </div>
-        </section>
+        </section>{{/showhowitworks}}
         <div class="container-xl py-4">
             {{{ output.main_content }}}
-            <section id="sobre" class="theme-moocuems-institutional">
+            {{#showinstitutionalcontent}}<section id="sobre" class="theme-moocuems-institutional">
                 {{#institutionalcontent}}{{{institutionalcontent}}}{{/institutionalcontent}}
                 {{^institutionalcontent}}<p>{{#str}}defaultinstitutionalcontent, theme_moocuems{{/str}}</p>{{/institutionalcontent}}
-            </section>
+            </section>{{/showinstitutionalcontent}}
         </div>
     </main>
     {{> theme_boost/footer }}

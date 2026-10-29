@@ -13,8 +13,19 @@ test('authenticated administrator can open the user menu', async ({ page }) => {
     await page.goto('/');
 
     const menu = page.locator('[data-region="usermenu"]');
+    const trigger = menu.locator('summary').first();
+    await expect(trigger).toHaveClass(/\bbtn-primary\b/);
+    const loginButtonColor = await page.evaluate(() => {
+        const button = document.createElement('a');
+        button.className = 'btn btn-primary';
+        document.body.append(button);
+        const color = getComputedStyle(button).backgroundColor;
+        button.remove();
+        return color;
+    });
+    await expect(trigger).toHaveCSS('background-color', loginButtonColor);
     await expect(menu.locator('.theme-moocuems-header__username')).toHaveText('Administrador Usuário');
-    await menu.locator('summary').first().click();
+    await trigger.click();
     await expect(menu.locator('.theme-moocuems-header__user-menu')).toBeVisible();
     await expect(menu.locator('.theme-moocuems-header__user-menu')).toContainText('Sair');
 

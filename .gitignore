@@ -4,3 +4,7 @@
 /test-results/
 /vendor/
 /.sass-cache/
+
+debug.log
+
+/.scratch/**

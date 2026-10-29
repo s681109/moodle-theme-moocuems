@@ -18,6 +18,12 @@ defined('MOODLE_INTERNAL') || die();
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class editorial {
+    /** Return whether an editorial element is enabled; old installations default to visible. */
+    public static function enabled(string $name): bool {
+        $value = get_config('theme_moocuems', $name);
+        return $value === false ? true : (bool)$value;
+    }
+
     /**
      * Gets a front-page setting, using the supplied default for an empty setting.
      *

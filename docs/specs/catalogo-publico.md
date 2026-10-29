@@ -19,7 +19,7 @@ Usuários autenticados também veem navegação para **Meus cursos** e o menu na
 
 O catálogo e a página de detalhes só apresentam cursos nativos que estejam visíveis e disponíveis para estudantes. Cursos ocultos, indisponíveis ou em preparação não são revelados.
 
-Essa regra vale para qualquer formato de curso. Cursos no formato Tópicos podem apresentar uma ementa; cursos de outros formatos continuam sendo apresentados com seus dados disponíveis.
+Essa regra vale para qualquer formato de curso. Cursos nos formatos Tópicos, Multitopic e One Topic podem apresentar uma ementa; cursos de outros formatos continuam sendo apresentados com seus dados disponíveis.
 
 Uma URL direta de detalhes para um curso inexistente ou não elegível retorna 404, sem expor título, categoria, tópicos ou metadados.
 
@@ -42,10 +42,12 @@ A página pública de detalhes contém, quando disponíveis:
 - imagem de apresentação, nome e categoria do curso;
 - resumo genérico do curso, formatado pelas APIs do Moodle;
 - metadados opcionais, como duração, nível, público, certificado e tutor;
-- ementa de tópicos para cursos no formato Tópicos;
+- ementa de seções para cursos nos formatos Tópicos, Multitopic e One Topic;
 - ação **Acessar curso**.
 
-A ementa mostra somente o título e o resumo de tópicos que sejam visíveis e disponíveis para um visitante anónimo. Não expõe atividades, arquivos, itens internos ou tópicos bloqueados por data, grupo, conclusão ou outra regra de disponibilidade.
+A ementa mostra título e resumo das seções, inclusive Geral, visíveis e disponíveis para visitante anónimo. Não exibe quantidades, nomes, links ou conteúdo de atividades, recursos e arquivos. Seções bloqueadas por data, grupo, conclusão ou outra regra não são exibidas.
+
+Nos formatos Multitopic e One Topic, subtópicos e subseções disponíveis são apresentados sob seus tópicos correspondentes, sem numeração de tópico principal.
 
 Não são exibidos indicadores de vagas, prazo de inscrição ou disponibilidade promocional: esses estados pertencem aos métodos nativos de matrícula.
 
@@ -99,7 +101,7 @@ A marca oficial completa existente em `pix/logo-uems-uemsvirtual-govms.png` é a
 2. Cursos não elegíveis não aparecem em resultados e retornam 404 por URL direta.
 3. Busca, filtros, categorias hierárquicas e paginação funcionam com URLs compartilháveis e sem JavaScript.
 4. O filtro de nível desaparece ou fica indisponível quando não estiver mapeado ou não houver dados.
-5. A página de detalhes mantém resumo genérico e somente a ementa publicamente disponível de cursos no formato Tópicos.
+5. A página de detalhes mantém resumo genérico e somente a ementa publicamente disponível de cursos nos formatos Tópicos, Multitopic e One Topic.
 6. A ação de acesso delega autenticação e matrícula ao Moodle nativo.
 7. Administradores editam conteúdo e uploads pelas configurações nativas do tema e configuram metadados nas configurações nativas do Catálogo reutilizável.
 8. A navegação inclui catálogo, entrada/perfil conforme sessão, Meus cursos após login e validação pública de certificado.

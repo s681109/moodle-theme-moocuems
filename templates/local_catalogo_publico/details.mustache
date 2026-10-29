@@ -1,0 +1,33 @@
+{{! Theme presentation for the public catalogue course details. }}
+<article class="local-catalogo-publico__details moocuems-course-details">
+    <div class="moocuems-course-details__hero">
+        <div class="moocuems-course-details__intro">
+            <p class="local-catalogo-publico__details-category">{{category}}</p>
+            <h1>{{title}}</h1>
+            {{#hassummary}}
+                <section aria-labelledby="local-catalogo-publico-summary">
+                    <h2 id="local-catalogo-publico-summary" class="visually-hidden">{{#str}}coursesummary, local_catalogo_publico{{/str}}</h2>
+                    <div class="moocuems-course-details__summary">{{{summary}}}</div>
+                </section>
+            {{/hassummary}}
+            <div class="moocuems-course-details__actions">
+                <a class="btn moocuems-course-details__access" href="{{accessurl}}">{{accessbuttontext}}</a>
+                <a class="btn moocuems-course-details__back" href="{{backurl}}">{{backbuttontext}}</a>
+            </div>
+        </div>
+        <img class="local-catalogo-publico__details-image" src="{{imageurl}}" alt="">
+    </div>
+    <div class="moocuems-course-details__facts">
+        {{#metadata}}<dl class="local-catalogo-publico__metadata moocuems-course-details__metadata">
+            <dt>{{#themeicon}}<i class="fa {{themeicon}} moocuems-course-details__fact-icon" aria-hidden="true"></i>{{/themeicon}}<span>{{label}}</span></dt><dd>{{{value}}}</dd>
+        </dl>{{/metadata}}
+    </div>
+    {{#hassyllabus}}
+        <section class="local-catalogo-publico__syllabus moocuems-course-details__syllabus" aria-labelledby="local-catalogo-publico-syllabus">
+            <h2 id="local-catalogo-publico-syllabus">{{#str}}syllabus, local_catalogo_publico{{/str}}</h2>
+            <div class="moocuems-course-details__topics">
+                {{#syllabus}}<section class="moocuems-course-details__topic {{#isgeneral}}moocuems-course-details__topic--general{{/isgeneral}}"><div><h3>{{name}}</h3>{{{summary}}}{{#children}}<section class="moocuems-course-details__subtopic {{#nested}}moocuems-course-details__subtopic--nested{{/nested}}"><h4>{{name}}</h4>{{{summary}}}</section>{{/children}}</div></section>{{/syllabus}}
+            </div>
+        </section>
+    {{/hassyllabus}}
+</article>

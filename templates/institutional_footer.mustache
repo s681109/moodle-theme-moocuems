@@ -1,0 +1,17 @@
+{{! Institution-specific footer, rendered in addition to Moodle's standard footer. }}
+<footer class="theme-moocuems-footer" aria-label="{{#str}}footerinstitutional, theme_moocuems{{/str}}">
+    <div class="container-xl theme-moocuems-footer__grid">
+        <div class="theme-moocuems-footer__brand">
+            {{#showlogo}}<img src="{{logo}}" alt="{{logoalt}}" {{#fallbacklogo}}class="theme-moocuems-footer__fallback-logo"{{/fallbacklogo}}>{{/showlogo}}
+        </div>
+        {{#columns}}<nav class="theme-moocuems-footer__column" aria-label="{{title}}">
+            <h2>{{title}}</h2>
+            {{#links}}<a href="{{url}}">{{label}}</a>{{/links}}
+        </nav>{{/columns}}
+    </div>
+    {{#showbacktotop}}<div class="theme-moocuems-footer__top-row">
+        <a class="theme-moocuems-footer__top" href="#top" aria-label="{{backtotoptext}}" title="{{backtotoptext}}">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 3 3.5 11.5l2.8 2.8 3.7-3.7V21h4V10.6l3.7 3.7 2.8-2.8z"/></svg>
+        </a>
+    </div>{{/showbacktotop}}
+</footer>

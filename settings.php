@@ -31,30 +31,6 @@ if ($ADMIN->fulltree) {
     ));
     $settings->add($page);
 
-    $page = new admin_settingpage('theme_moocuems_menu', get_string('menusettings', 'theme_moocuems'));
-    $page->add(new admin_setting_heading(
-        'theme_moocuems/menuitemsinfo',
-        get_string('custommenuitems', 'theme_moocuems'),
-        get_string('custommenuitemsdesc', 'theme_moocuems')
-    ));
-    for ($position = 1; $position <= 5; $position++) {
-        $page->add(new admin_setting_configtext(
-            'theme_moocuems/menuitem' . $position . 'label',
-            get_string('menuitemlabel', 'theme_moocuems', $position),
-            get_string('menuitemlabeldesc', 'theme_moocuems'),
-            '',
-            PARAM_TEXT
-        ));
-        $page->add(new admin_setting_configtext(
-            'theme_moocuems/menuitem' . $position . 'url',
-            get_string('menuitemurl', 'theme_moocuems', $position),
-            get_string('menuitemurldesc', 'theme_moocuems'),
-            '',
-            PARAM_URL
-        ));
-    }
-    $settings->add($page);
-
     $imageoptions = [
         'accepted_types' => ['.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg'],
         'maxfiles' => 1,
@@ -87,6 +63,10 @@ if ($ADMIN->fulltree) {
     $settings->add($page);
 
     $page = new admin_settingpage('theme_moocuems_editorial', get_string('editorialsettings', 'theme_moocuems'));
+    foreach (['showheroeyebrow', 'showherotitle', 'showherointro', 'showherobutton', 'showinstitutionalcontent'] as $name) {
+        $page->add(new admin_setting_configcheckbox('theme_moocuems/' . $name,
+            get_string($name, 'theme_moocuems'), '', 1));
+    }
     $page->add(new admin_setting_configtext(
         'theme_moocuems/heroeyebrow',
         get_string('heroeyebrow', 'theme_moocuems'),
@@ -107,6 +87,8 @@ if ($ADMIN->fulltree) {
         get_string('herointrodesc', 'theme_moocuems'),
         ''
     ));
+    $page->add(new admin_setting_configtext('theme_moocuems/herobuttontext',
+        get_string('herobuttontext', 'theme_moocuems'), '', get_string('explorecourses', 'theme_moocuems'), PARAM_TEXT));
     $page->add(new admin_setting_configstoredfile(
         'theme_moocuems/heroimage',
         get_string('heroimage', 'theme_moocuems'),
@@ -128,5 +110,60 @@ if ($ADMIN->fulltree) {
         get_string('institutionalcontentdesc', 'theme_moocuems'),
         ''
     ));
+    $settings->add($page);
+
+    $page = new admin_settingpage('theme_moocuems_homecontent', get_string('homecontentsettings', 'theme_moocuems'));
+    $page->add(new admin_setting_configcheckbox('theme_moocuems/showcatalogtitle',
+        get_string('showcatalogtitle', 'theme_moocuems'), get_string('showcatalogtitledesc', 'theme_moocuems'), 1));
+    $page->add(new admin_setting_configtext('theme_moocuems/catalogtitle',
+        get_string('catalogtitle', 'theme_moocuems'), get_string('catalogtitledesc', 'theme_moocuems'), '', PARAM_TEXT));
+    foreach (['showhowitworks', 'showhowtitle', 'showhowintro', 'showhowstep1', 'showhowstep2', 'showhowstep3', 'showhowstep4',
+            'showhowstep1button',
+            'showhowstep1title', 'showhowstep1description', 'showhowstep2title', 'showhowstep2description',
+            'showhowstep3title', 'showhowstep3description', 'showhowstep4title', 'showhowstep4description'] as $name) {
+        $page->add(new admin_setting_configcheckbox('theme_moocuems/' . $name,
+            get_string($name, 'theme_moocuems'), '', 1));
+    }
+    foreach (['howitworks', 'howitworksintro', 'howitworksstep1title', 'howitworksstep1description',
+            'howitworksstep2title', 'howitworksstep2description', 'howitworksstep3title',
+            'howitworksstep3description', 'howitworksstep4title', 'howitworksstep4description'] as $name) {
+        $page->add(new admin_setting_configtext('theme_moocuems/' . $name,
+            get_string($name . 'setting', 'theme_moocuems'), '', get_string($name, 'theme_moocuems'), PARAM_TEXT));
+    }
+    $page->add(new admin_setting_configtext('theme_moocuems/howstep1buttontext',
+        get_string('howstep1buttontext', 'theme_moocuems'), get_string('howstep1buttondesc', 'theme_moocuems'),
+        get_string('defaulthowstep1button', 'theme_moocuems'), PARAM_TEXT));
+    $settings->add($page);
+
+    $page = new admin_settingpage('theme_moocuems_footer', get_string('footersettings', 'theme_moocuems'));
+    $page->add(new admin_setting_configcheckbox('theme_moocuems/showfooter',
+        get_string('showfooterinstitutional', 'theme_moocuems'), '', 1));
+    $page->add(new admin_setting_configcheckbox('theme_moocuems/showfooterlogo',
+        get_string('showfooterlogo', 'theme_moocuems'), '', 1));
+    $page->add(new admin_setting_configcheckbox('theme_moocuems/showfooterbacktotop',
+        get_string('showfooterbacktotop', 'theme_moocuems'), '', 1));
+    $page->add(new admin_setting_configtext('theme_moocuems/footerbacktotoptext',
+        get_string('footerbacktotoptext', 'theme_moocuems'), '',
+        get_string('footerbacktotopdefault', 'theme_moocuems'), PARAM_TEXT));
+    $page->add(new admin_setting_configstoredfile('theme_moocuems/footerlogo',
+        get_string('footerlogo', 'theme_moocuems'), get_string('footerlogodesc', 'theme_moocuems'), 'footerlogo', 0, $imageoptions));
+    $page->add(new admin_setting_configtext('theme_moocuems/footerlogoalt',
+        get_string('footerlogoalt', 'theme_moocuems'), '', get_string('footerlogodefaultalt', 'theme_moocuems'), PARAM_TEXT));
+    for ($column = 1; $column <= 3; $column++) {
+        $page->add(new admin_setting_heading('theme_moocuems/footercolumn' . $column . 'info',
+            get_string('footercolumn', 'theme_moocuems', $column), get_string('footerlinksdesc', 'theme_moocuems')));
+        $page->add(new admin_setting_configcheckbox('theme_moocuems/showfootercolumn' . $column,
+            get_string('showfootercolumn', 'theme_moocuems', $column), '', 1));
+        $page->add(new admin_setting_configtext('theme_moocuems/footercolumn' . $column . 'title',
+            get_string('footercolumntitle', 'theme_moocuems', $column), '',
+            get_string('footercolumndefault' . $column, 'theme_moocuems'), PARAM_TEXT));
+        for ($position = 1; $position <= 5; $position++) {
+            $name = 'theme_moocuems/footer' . $column . 'link' . $position;
+            $page->add(new admin_setting_configtext($name . 'label',
+                get_string('footerlinklabel', 'theme_moocuems', $position), '', '', PARAM_TEXT));
+            $page->add(new admin_setting_configtext($name . 'url',
+                get_string('footerlinkurl', 'theme_moocuems', $position), '', '', PARAM_RAW_TRIMMED));
+        }
+    }
     $settings->add($page);
 }

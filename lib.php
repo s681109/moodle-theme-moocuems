@@ -38,7 +38,7 @@ function theme_moocuems_get_main_scss_content($theme): string {
  * @return string
  */
 function theme_moocuems_get_pre_scss($theme): string {
-    return '$primary: #007e6a;' . "\n";
+    return '$primary: #007e6a;' . "\n" . '$course-content-maxwidth: 1220px;' . "\n";
 }
 
 /**
@@ -63,6 +63,47 @@ function theme_moocuems_get_precompiled_css(): string {
 }
 
 /**
+ * Places the CPF custom profile field with the account credentials at signup.
+ *
+ * Core Moodle adds signup profile fields after the address fields. Moving the
+ * existing QuickForm element keeps its native type, rules, submission name and
+ * validation intact.
+ *
+ * @param MoodleQuickForm $mform The signup form.
+ * @return void
+ */
+function theme_moocuems_extend_signup_form(MoodleQuickForm $mform): void {
+    $cpf = 'profile_field_CPF';
+    if (!$mform->elementExists($cpf) || !$mform->elementExists('email')) {
+        return;
+    }
+
+    $categoryid = null;
+    $fieldsincategory = 0;
+    foreach (profile_get_signup_fields() as $field) {
+        $config = (object)$field->object->get_field_config_for_external();
+        if ($config->shortname === 'CPF') {
+            $categoryid = $field->categoryid;
+            break;
+        }
+    }
+    foreach (profile_get_signup_fields() as $field) {
+        if ($categoryid !== null && $field->categoryid === $categoryid) {
+            $fieldsincategory++;
+        }
+    }
+
+    $field = $mform->removeElement($cpf, false);
+    $mform->insertElementBefore($field, 'email');
+
+    // Avoid leaving an empty category heading where CPF originally appeared.
+    $header = $categoryid === null ? null : 'category_' . $categoryid;
+    if ($fieldsincategory === 1 && $header !== null && $mform->elementExists($header)) {
+        $mform->removeElement($header);
+    }
+}
+
+/**
  * Serves public files saved in the theme settings.
  *
  * @param stdClass $course Unused course record.
@@ -76,7 +117,7 @@ function theme_moocuems_get_precompiled_css(): string {
  */
 function theme_moocuems_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload,
         array $options = []): bool {
-    $allowedfileareas = ['logo', 'compactlogo', 'favicon', 'heroimage'];
+    $allowedfileareas = ['logo', 'compactlogo', 'favicon', 'heroimage', 'footerlogo'];
     if ($context->contextlevel !== CONTEXT_SYSTEM || !in_array($filearea, $allowedfileareas, true)) {
         send_file_not_found();
     }

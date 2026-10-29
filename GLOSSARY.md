@@ -13,11 +13,11 @@ Curso nativo do Moodle que está visível e disponível para estudantes, indepen
 _Evitar_: curso publicado, curso listado
 
 **Página de detalhes do curso**:
-Página pública do tema que apresenta um curso elegível antes de levar a pessoa ao fluxo nativo de acesso ou matrícula do Moodle. Sua ação principal aponta para a página nativa do curso. Mostra o resumo genérico quando preenchido e uma ementa formada pelos títulos e resumos dos tópicos visíveis, sem expor atividades ou materiais internos.
+Página pública do tema que apresenta um curso elegível antes de levar a pessoa ao fluxo nativo de acesso ou matrícula do Moodle. Sua ação principal aponta para a página nativa do curso. Mostra o resumo genérico e uma ementa com seções visíveis, sem expor nomes, links ou quantidades de atividades e materiais internos.
 _Evitar_: página do curso, ficha privada
 
 **Ementa de tópicos**:
-Apresentação pública formada pelos títulos e resumos dos tópicos visíveis e disponíveis para visitante anónimo de um curso no formato Tópicos. Não é exibida para outros formatos de curso.
+Apresentação pública formada pelos títulos e resumos das seções visíveis e disponíveis para visitante anónimo em cursos nos formatos Tópicos, Multitopic ou One Topic, incluindo a seção Geral. Não é exibida para outros formatos de curso.
 _Evitar_: conteúdo do curso, lista de atividades
 
 **Descoberta do catálogo**:

@@ -18,6 +18,44 @@ defined('MOODLE_INTERNAL') || die();
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class core_renderer extends \theme_boost\output\core_renderer {
+    /** Apply theme-only presentation settings to the catalogue embedded on the home page. */
+    public function render_from_template($templatename, $context) {
+        if ($templatename === 'local_catalogo_publico/details' && is_array($context)) {
+            $context['backurl'] = \theme_moocuems\local\navigation::catalog_url();
+            $icons = ['duration' => 'fa-clock-o', 'level' => 'fa-signal', 'audience' => 'fa-users',
+                'certificate' => 'fa-certificate', 'tutor' => 'fa-user'];
+            foreach ($context['metadata'] as &$metadata) {
+                $metadata['themeicon'] = $icons[$metadata['key']] ?? '';
+            }
+            unset($metadata);
+        }
+        if ($templatename === 'theme_boost/drawers' && is_array($context)) {
+            if (isset($context['primarymoremenu']['nodearray'])) {
+                $context['primarymoremenu']['nodearray'] = \theme_moocuems\local\navigation::visible_custom_items(
+                    $context['primarymoremenu']['nodearray']);
+            }
+            if (isset($context['mobileprimarynav'])) {
+                $context['mobileprimarynav'] = \theme_moocuems\local\navigation::visible_custom_items(
+                    $context['mobileprimarynav']);
+            }
+        }
+        if ($templatename === 'local_catalogo_publico/showcase'
+                && is_array($context) && !empty($context['embedded'])) {
+            $context['title'] = \theme_moocuems\local\editorial::text('catalogtitle', $context['title']);
+            $context['themehidetitle'] = !\theme_moocuems\local\editorial::enabled('showcatalogtitle');
+        }
+        return parent::render_from_template($templatename, $context);
+    }
+
+    /** Render institutional footer without replacing Moodle's standard footer. */
+    public function moocuems_footer(): string {
+        if (!\theme_moocuems\local\editorial::enabled('showfooter')) {
+            return '';
+        }
+        return $this->render_from_template('theme_moocuems/institutional_footer',
+            \theme_moocuems\local\footer::context($this));
+    }
+
     /**
      * Returns the configured theme favicon when present.
      *

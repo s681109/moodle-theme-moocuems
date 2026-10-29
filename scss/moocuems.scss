@@ -11,6 +11,7 @@
     display: flex;
     gap: 1.25rem;
     min-height: 5rem;
+    padding-inline: 1rem;
 }
 
 .theme-moocuems-header__brand img {
@@ -18,6 +19,11 @@
     height: auto;
     max-height: 3rem;
     max-width: min(20rem, 48vw);
+}
+
+.theme-moocuems-header__inner > nav {
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 .theme-moocuems-header__links {
@@ -41,8 +47,80 @@
     text-decoration: underline;
 }
 
+.theme-moocuems-header__links > li {
+    white-space: nowrap;
+}
+
+.theme-moocuems-header__more {
+    position: relative;
+}
+
+.theme-moocuems-header__more summary {
+    color: #005648;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.theme-moocuems-header__more-list {
+    background: #fff;
+    border: 1px solid #d9e3e2;
+    border-radius: .5rem;
+    box-shadow: 0 .5rem 1rem rgb(0 0 0 / 15%);
+    left: 0;
+    list-style: none;
+    margin: .5rem 0 0;
+    min-width: 12rem;
+    padding: .5rem 0;
+    position: absolute;
+    white-space: normal;
+    z-index: 1032;
+}
+
+.theme-moocuems-header__more-list a,
+.theme-moocuems-header__more-list summary,
+.theme-moocuems-header__more-list span {
+    display: block;
+    padding: .5rem 1rem;
+}
+
+.theme-moocuems-header__more-list ul {
+    list-style: none;
+    padding-left: 1rem;
+}
+
+.theme-moocuems-header__divider {
+    border-top: 1px solid #d9e3e2;
+    margin: .25rem 0;
+}
+
+@media (max-width: 85rem) {
+    .theme-moocuems-header__inner {
+        flex-wrap: wrap;
+        padding-block: .75rem;
+    }
+
+    .theme-moocuems-header__inner nav {
+        flex-basis: 100%;
+        order: 3;
+    }
+
+    .theme-moocuems-header__user,
+    .theme-moocuems-header__inner > .btn {
+        margin-left: auto;
+    }
+}
+
 .theme-moocuems-header__user {
     position: relative;
+}
+
+.theme-moocuems-header__editing .editmode-switch-form {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.theme-moocuems-header__editing .form-check-input {
+    cursor: pointer;
 }
 
 .theme-moocuems-header__user-toggle {
@@ -58,6 +136,9 @@
 }
 
 .theme-moocuems-header__username {
+    max-width: 14rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
 }
 
@@ -152,7 +233,7 @@
 .theme-moocuems-how-it-works__steps {
     display: grid;
     gap: 1rem;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     list-style: none;
     margin: 1.5rem 0 0;
     padding: 0;
@@ -178,7 +259,111 @@
     margin-top: 2rem;
 }
 
+.theme-moocuems-footer {
+    background: #003d39;
+    color: #fff;
+    padding: 3rem 0;
+}
+
+.theme-moocuems-footer__grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+}
+
+.theme-moocuems-footer__brand img {
+    height: auto;
+    max-width: 100%;
+    width: 13.81rem;
+}
+
+.theme-moocuems-footer__fallback-logo {
+    filter: brightness(0) invert(1);
+}
+
+.theme-moocuems-footer__column h2 {
+    color: #fff;
+    font-size: .9rem;
+    font-weight: 400;
+    letter-spacing: .03em;
+    margin: 0 0 1rem;
+    overflow-wrap: anywhere;
+    text-transform: uppercase;
+}
+
+.theme-moocuems-footer__column a {
+    color: #fff;
+    display: block;
+    margin: .6rem 0;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+
+.theme-moocuems-footer__column a:hover {
+    color: #c5eee4;
+    text-decoration: none;
+}
+
+.theme-moocuems-footer__column a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+    text-decoration: none;
+}
+
+.theme-moocuems-footer__top-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 2rem;
+    padding-inline: 1.5rem 6rem;
+}
+
+.theme-moocuems-footer__top {
+    align-items: center;
+    background: #99a8ad;
+    border-radius: 50%;
+    color: #123633;
+    display: inline-flex;
+    height: 2.75rem;
+    justify-content: center;
+    text-decoration: none;
+    width: 2.75rem;
+}
+
+.theme-moocuems-footer__top:hover,
+.theme-moocuems-footer__top:focus-visible {
+    background: #c5d4d4;
+    color: #123633;
+    text-decoration: none;
+}
+
+.theme-moocuems-footer__top:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 50rem) {
+    .theme-moocuems-footer__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 35.99rem) {
+    .theme-moocuems-footer__top-row {
+        padding-inline-end: 1.5rem;
+    }
+}
+
 @media (max-width: 40rem) {
+    .theme-moocuems-footer__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 40rem) {
+    .theme-moocuems-header__username {
+        max-width: 5rem;
+    }
+
     .theme-moocuems-header__inner {
         align-items: flex-start;
         flex-wrap: wrap;
@@ -186,7 +371,12 @@
         padding-top: 1rem;
     }
 
-    .theme-moocuems-header__links {
+    .theme-moocuems-header__inner > nav {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.theme-moocuems-header__links {
         flex-basis: 100%;
         order: 3;
     }
@@ -202,4 +392,465 @@
     .theme-moocuems-how-it-works__steps {
         grid-template-columns: 1fr;
     }
+}
+
+// Public homepage presentation: the catalogue remains provided by its own plugin.
+// Keep standard Moodle pages aligned with the homepage while allowing drawers
+// and smaller screens to reduce the available width naturally.
+#page.drawers .main-inner {
+    max-width: 1220px;
+}
+
+// Course details: the plugin supplies the content and the theme supplies its presentation.
+body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
+    display: none;
+}
+
+.moocuems-course-details__hero {
+    align-items: center;
+    background: linear-gradient(115deg, #063b35, #007e6a);
+    border-radius: 1rem;
+    color: #fff;
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.moocuems-course-details__intro { min-width: 0; }
+.moocuems-course-details__intro h1 { color: #fff; font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1.12; overflow-wrap: anywhere; }
+.moocuems-course-details__intro .local-catalogo-publico__details-category {
+    color: #d1eee5;
+    font-size: .875rem;
+    font-weight: 700;
+    margin: 0 0 .75rem;
+}
+.moocuems-course-details__summary { line-height: 1.65; overflow-wrap: anywhere; }
+.moocuems-course-details__summary a { color: #fff; text-decoration: underline; }
+.moocuems-course-details__hero .local-catalogo-publico__details-image {
+    border-radius: .75rem;
+    height: auto;
+    max-height: none;
+}
+.moocuems-course-details__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.moocuems-course-details__access { background: #fff; color: #005c4e; font-weight: 700; }
+.moocuems-course-details__access:hover { background: #e6f3ee; color: #003d35; }
+.moocuems-course-details__back { border: 1px solid #fff; color: #fff; font-weight: 700; }
+.moocuems-course-details__back:hover { background: #fff; color: #005c4e; }
+.moocuems-course-details__actions .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.moocuems-course-details__facts { display: flex; flex-wrap: wrap; gap: 1rem 3rem; justify-content: center; padding: 2rem 0; }
+.moocuems-course-details__facts:not(:has(dl)) { display: none; }
+.moocuems-course-details__metadata { margin: 0; min-width: 8rem; text-align: center; }
+.moocuems-course-details__metadata dt { color: #365863; font-size: .875rem; }
+.moocuems-course-details__fact-icon { color: #007e6a; display: block; font-size: 1.35rem; margin-bottom: .5rem; }
+.moocuems-course-details__metadata dd { color: #142c3a; font-weight: 700; margin: .3rem 0 0; overflow-wrap: anywhere; }
+.moocuems-course-details__metadata dd p { margin: 0; }
+.moocuems-course-details__syllabus { border-top: 1px solid #dbe6e2; padding: 2.5rem 0; }
+.moocuems-course-details__syllabus h2 { color: #142c3a; margin-bottom: 2rem; text-align: center; }
+.moocuems-course-details__topics { column-count: 2; column-gap: 2rem; counter-reset: detail-topic; }
+.moocuems-course-details__topic { align-items: flex-start; break-inside: avoid; counter-increment: detail-topic; display: flex; gap: 1rem; margin-bottom: 2rem; min-width: 0; }
+.moocuems-course-details__topic::before {
+    align-items: center; border: 2px solid #007e6a; border-radius: .5rem; color: #006b59;
+    content: counter(detail-topic); display: flex; flex: 0 0 3rem; font-weight: 700;
+    height: 3rem; justify-content: center;
+}
+.moocuems-course-details__topic--general { counter-increment: none; }
+.moocuems-course-details__topic--general::before { content: '•'; }
+.moocuems-course-details__topic h3 { color: #142c3a; font-size: 1.1rem; margin: .2rem 0 .6rem; overflow-wrap: anywhere; }
+.moocuems-course-details__subtopic { border-left: 2px solid #dbe6e2; margin-top: .9rem; padding-left: .9rem; }
+.moocuems-course-details__subtopic--nested { margin-left: 1rem; }
+.moocuems-course-details__subtopic h4 { color: #142c3a; font-size: 1rem; font-weight: 600; margin: 0 0 .35rem; overflow-wrap: anywhere; }
+.moocuems-course-details__topic > div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 48rem) {
+    .moocuems-course-details__hero { grid-template-columns: minmax(0, 1fr); }
+    .moocuems-course-details__topics { column-count: 1; }
+    .moocuems-course-details__hero { gap: 1.5rem; }
+    .moocuems-course-details__facts { justify-content: flex-start; }
+    .moocuems-course-details__metadata { text-align: left; }
+}
+
+.theme-moocuems-frontpage {
+    background: #f5f8f7;
+    color: #142c3a;
+}
+
+.theme-moocuems-frontpage #page.theme-moocuems-main {
+    margin-top: 0;
+}
+
+.theme-moocuems-frontpage .container-xl {
+    max-width: 1220px;
+}
+
+.theme-moocuems-frontpage .theme-moocuems-header__inner {
+    min-height: 5.5rem;
+}
+
+.theme-moocuems-frontpage .theme-moocuems-hero {
+    background: linear-gradient(115deg, #063b35, #007e6a);
+    border: 0;
+    color: #fff;
+    overflow: hidden;
+    padding: 4.5rem 0;
+}
+
+.theme-moocuems-frontpage .theme-moocuems-hero__content {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.theme-moocuems-frontpage .theme-moocuems-hero__content--has-image {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    gap: 4rem;
+}
+
+.theme-moocuems-frontpage .theme-moocuems-hero__eyebrow {
+    background: rgba(255, 255, 255, .13);
+    border-radius: 2rem;
+    color: #fff;
+    display: inline-block;
+    font-size: .8rem;
+    letter-spacing: .05em;
+    padding: .35rem .75rem;
+}
+
+.theme-moocuems-frontpage .theme-moocuems-hero h1 {
+    color: #fff;
+    font-size: clamp(2.25rem, 4.5vw, 4rem);
+    letter-spacing: -.045em;
+    line-height: 1.08;
+    margin: 1rem 0;
+}
+
+.theme-moocuems-frontpage .theme-moocuems-hero__intro {
+    color: #e9faf5;
+    font-size: 1.08rem;
+    max-width: 38rem;
+}
+
+.theme-moocuems-frontpage .theme-moocuems-hero__button {
+    background: #fff;
+    border: 1px solid #fff;
+    color: #005648;
+    font-weight: 700;
+    margin-top: 1.75rem;
+    padding: .75rem 1.1rem;
+}
+
+.theme-moocuems-frontpage .theme-moocuems-hero__button:hover {
+    background: #eaf4f1;
+    color: #003c33;
+}
+
+.theme-moocuems-frontpage .theme-moocuems-hero__media img {
+    border-radius: 1rem;
+    box-shadow: 0 1.25rem 2.8rem rgba(0, 25, 21, .25);
+    width: 100%;
+}
+
+.theme-moocuems-frontpage #catalogo {
+    padding-bottom: 3rem !important;
+    padding-top: 3.5rem !important;
+}
+
+.theme-moocuems-frontpage:not(.editing) #catalogo .block_catalogo_publico {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    margin: 0 !important;
+}
+
+.theme-moocuems-frontpage:not(.editing) #catalogo .block_catalogo_publico > .card-body {
+    padding: 0 !important;
+}
+
+.theme-moocuems-frontpage:not(.editing) #catalogo .block_catalogo_publico > .card-body > .card-title {
+    clip: rect(0, 0, 0, 0);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+// Moodle 4.5 places a block title in .card-header, while newer versions place
+// it in the card body. The showcase supplies its own visible "Cursos" heading.
+.theme-moocuems-frontpage:not(.editing) #catalogo .block_catalogo_publico > .card-header {
+    clip: rect(0, 0, 0, 0);
+    height: 1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+.theme-moocuems-frontpage:not(.editing) #catalogo .block_catalogo_publico .card-text.content {
+    margin-top: 0 !important;
+}
+
+.local-catalogo-publico > h1,
+.local-catalogo-publico > h2 {
+    color: #142c3a;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -.035em;
+}
+
+.local-catalogo-publico__filters {
+    background: #eaf1ef;
+    border-radius: .8rem;
+    gap: .8rem;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto auto;
+    margin: 1.5rem 0 1.75rem;
+    padding: 1rem;
+}
+
+.local-catalogo-publico__filters label {
+    color: #405d66;
+    font-size: .85rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.local-catalogo-publico__filters input,
+.local-catalogo-publico__filters select {
+    background: #fff;
+    border: 1px solid #aabfba;
+    border-radius: .4rem;
+    color: #142c3a;
+    min-height: 2.75rem;
+    padding: .4rem .65rem;
+    width: 100%;
+}
+
+.local-catalogo-publico__filters button {
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+}
+
+.local-catalogo-publico__filters .btn-link {
+    align-items: center;
+    align-self: end;
+    color: #005648;
+    display: inline-flex;
+    justify-self: start;
+    min-height: 2.75rem;
+    white-space: nowrap;
+}
+
+.local-catalogo-publico__grid {
+    gap: 1.25rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.local-catalogo-publico__card {
+    border: 1px solid #d9e3e2;
+    border-radius: .85rem;
+    box-shadow: 0 2px 6px rgba(20, 44, 58, .04);
+    overflow: hidden;
+}
+
+.local-catalogo-publico__card .card-body {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+}
+
+.local-catalogo-publico__card-media {
+    display: block;
+}
+
+.local-catalogo-publico__card-media:focus-visible {
+    outline: 3px solid #003d35;
+    outline-offset: -3px;
+}
+
+.local-catalogo-publico__card-placeholder {
+    background: linear-gradient(120deg, #006272, #238f8e);
+}
+
+.local-catalogo-publico__card-category {
+    align-self: flex-start;
+    background: #def3ed;
+    border-radius: 999px;
+    color: #006b60;
+    font-size: .75rem;
+    font-weight: 700;
+    padding: .3rem .65rem;
+}
+
+.local-catalogo-publico__card .card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.local-catalogo-publico__card .card-title a {
+    color: #142c3a;
+    text-decoration: none;
+    text-underline-offset: .15em;
+}
+
+.local-catalogo-publico__card .card-text {
+    color: #405d66;
+    font-size: .95rem;
+    margin-bottom: 1rem;
+}
+
+.local-catalogo-publico__card-metadata-item {
+    color: #405d66;
+}
+
+.local-catalogo-publico__card-footer {
+    border-top: 1px solid #d9e3e2;
+    margin-top: auto;
+    padding-top: .75rem;
+}
+
+.local-catalogo-publico__card .card-title a:hover,
+.local-catalogo-publico__card .card-title a:focus {
+    text-decoration: underline;
+}
+
+.theme-moocuems-frontpage .theme-moocuems-how-it-works > .container-xl {
+    background: #123f39;
+    border-radius: 1.2rem;
+    color: #fff;
+    padding: 3rem;
+}
+
+.theme-moocuems-frontpage .theme-moocuems-how-it-works h2:not(.visually-hidden) {
+    background: #28645c;
+    border-radius: 999px;
+    color: #fff;
+    display: inline-block;
+    font-size: .875rem;
+    font-weight: 700;
+    letter-spacing: .03em;
+    padding: .4rem .85rem;
+    text-transform: uppercase;
+}
+
+.theme-moocuems-frontpage .theme-moocuems-how-it-works__steps {
+    counter-reset: how-step;
+}
+
+.theme-moocuems-frontpage .theme-moocuems-how-it-works__steps li {
+    color: #142c3a;
+    counter-increment: how-step;
+    min-width: 0;
+    padding: 1.5rem;
+}
+
+.theme-moocuems-frontpage .theme-moocuems-how-it-works__action {
+    background-color: #a4463f;
+    border-color: #a4463f;
+    color: #fff;
+    display: inline-block;
+    margin-top: 1rem;
+    max-width: 100%;
+    white-space: normal;
+}
+
+.theme-moocuems-frontpage .theme-moocuems-how-it-works__action:hover,
+.theme-moocuems-frontpage .theme-moocuems-how-it-works__action:focus {
+    background-color: #813630;
+    border-color: #813630;
+    color: #fff;
+}
+
+.theme-moocuems-frontpage .theme-moocuems-how-it-works__steps li::before {
+    align-items: center;
+    background: #007c75;
+    border-radius: .5rem;
+    color: #fff;
+    content: counter(how-step, decimal-leading-zero);
+    display: inline-flex;
+    font-size: .85rem;
+    font-weight: 700;
+    height: 2.75rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+    min-width: 2.75rem;
+}
+
+.theme-moocuems-frontpage .theme-moocuems-how-it-works__steps strong {
+    color: #005b55;
+}
+
+.theme-moocuems-frontpage .theme-moocuems-how-it-works__steps span {
+    color: #405d66;
+}
+
+@media (max-width: 50rem) {
+    .theme-moocuems-frontpage .theme-moocuems-how-it-works__steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .theme-moocuems-frontpage .theme-moocuems-hero__content--has-image {
+        gap: 2rem;
+        grid-template-columns: 1fr;
+    }
+
+    .local-catalogo-publico__filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .local-catalogo-publico__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 40rem) {
+    .theme-moocuems-frontpage .theme-moocuems-how-it-works__steps {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .theme-moocuems-frontpage .theme-moocuems-hero {
+        padding: 3rem 0;
+    }
+
+    .local-catalogo-publico__filters,
+    .local-catalogo-publico__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .theme-moocuems-frontpage .theme-moocuems-how-it-works > .container-xl {
+        border-radius: .9rem;
+        padding: 1.5rem;
+        width: calc(100% - 2rem);
+    }
+}
+.theme-moocuems-catalog--title-hidden #local-catalogo-publico-title {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+.theme-moocuems-login .login-container {
+    position: relative;
+}
+
+.theme-moocuems-login .moocuems-login-home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 5rem;
+    height: 5rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--moocuems-border, #cbd5d8);
+    border-radius: 0.375rem;
+    color: var(--moocuems-primary, #008b7a);
+    font-size: 2.25rem;
+    text-decoration: none;
+}
+
+.theme-moocuems-login .moocuems-login-home:hover,
+.theme-moocuems-login .moocuems-login-home:focus-visible {
+    border-color: var(--moocuems-primary, #008b7a);
+    background-color: #eef8f6;
+    color: var(--moocuems-primary, #008b7a);
 }

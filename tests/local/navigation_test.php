@@ -31,9 +31,6 @@ final class navigation_test extends \advanced_testcase {
 
         $this->assertSame([
             ['label' => get_string('catalog', 'theme_moocuems'), 'url' => $CFG->wwwroot . '/local/catalogo_publico/index.php'],
-            ['label' => get_string('howitworks', 'theme_moocuems'), 'url' => $CFG->wwwroot . '/#como-funciona'],
-            ['label' => get_string('about', 'theme_moocuems'), 'url' => $CFG->wwwroot . '/#sobre'],
-            ['label' => get_string('validatecertificate', 'theme_moocuems'), 'url' => $CFG->wwwroot . '/admin/tool/certificate/index.php'],
         ], $items);
     }
 
@@ -47,8 +44,8 @@ final class navigation_test extends \advanced_testcase {
 
         $items = navigation::items(true);
 
-        $this->assertSame(get_string('mycourses', 'theme_moocuems'), $items[3]['label']);
-        $this->assertSame($CFG->wwwroot . '/my/courses.php', $items[3]['url']);
+        $this->assertSame(get_string('mycourses', 'theme_moocuems'), $items[1]['label']);
+        $this->assertSame($CFG->wwwroot . '/my/courses.php', $items[1]['url']);
     }
 
     /**
@@ -56,15 +53,11 @@ final class navigation_test extends \advanced_testcase {
      */
     public function test_configured_custom_navigation_item_is_included(): void {
         $this->resetAfterTest();
-        set_config('menuitem1label', 'Accessibility', 'theme_moocuems');
-        set_config('menuitem1url', 'https://www.uems.br/acessibilidade', 'theme_moocuems');
-
-        $items = navigation::items(false);
-
-        $this->assertSame(
-            ['label' => 'Accessibility', 'url' => 'https://www.uems.br/acessibilidade'],
-            $items[3]
-        );
+        global $CFG, $OUTPUT;
+        $CFG->custommenuitems = "Accessibility|https://www.uems.br/acessibilidade\n-Child|https://www.uems.br/";
+        $items = navigation::custom_items($OUTPUT);
+        $this->assertSame('Accessibility', $items[0]->text);
+        $this->assertSame('Child', $items[0]->children[0]->text);
     }
 
     /**
@@ -80,7 +73,7 @@ final class navigation_test extends \advanced_testcase {
 
         $this->assertSame(
             ['label' => get_string('siteadministration', 'theme_moocuems'), 'url' => $CFG->wwwroot . '/admin/search.php'],
-            $items[3]
+            $items[1]
         );
     }
 }

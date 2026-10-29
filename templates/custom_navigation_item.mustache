@@ -1,0 +1,10 @@
+{{! Native Moodle custom menu item, including nested groups and separators. }}
+{{#divider}}<li class="theme-moocuems-header__divider" aria-hidden="true"></li>{{/divider}}
+{{^divider}}
+<li>
+    {{#haschildren}}<details><summary>{{text}}</summary><ul>
+        {{#children}}{{> theme_moocuems/custom_navigation_item}}{{/children}}
+    </ul></details>{{/haschildren}}
+    {{^haschildren}}{{#url}}<a href="{{{url}}}" {{#title}}title="{{title}}"{{/title}}>{{text}}</a>{{/url}}{{^url}}<span>{{text}}</span>{{/url}}{{/haschildren}}
+</li>
+{{/divider}}
