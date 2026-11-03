@@ -16,9 +16,7 @@ Foram aprovados 27 cenários automatizados do tema e catálogo, incluindo:
 
 ## Pendência
 
-O link que retorna à página inicial no formulário de cadastro (`/login/signup.php`) é apresentado apenas como ícone e não tem nome acessível. O Axe apontou a violação `link-name`.
-
-O comportamento decorre da decisão visual anterior de remover o rótulo acessível. Para uma liberação em produção, é necessário restaurar um nome acessível não visual — por exemplo, com `aria-label` — ou registrar a aceitação formal dessa exceção.
+O link que retorna à página inicial no formulário de cadastro (`/login/signup.php`) permanece apresentado apenas como ícone, mas agora possui o nome acessível não visual `Página inicial` via `aria-label`. A verificação Axe da regra `link-name` foi repetida após a instalação do ajuste e não encontrou violações.
 
 ## Fora do escopo do tema
 

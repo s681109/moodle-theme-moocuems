@@ -51,7 +51,7 @@ O item deverá ser repetido na instalação limpa do item 2 antes da liberação
 
 Concluído em 03/11/2026 para o escopo do tema e do catálogo. Foram aprovados 27 cenários automatizados de teclado, formulários, estados vazios, detalhes, responsividade e regras WCAG A/AA pelo Axe.
 
-Há uma pendência documentada: o ícone de retorno à página inicial no formulário de cadastro não possui nome acessível. A ausência do rótulo foi solicitada anteriormente para manter somente o ícone visual; para produção, a decisão deverá ser revista ou formalmente aceita como exceção de acessibilidade.
+O ícone de retorno à página inicial no formulário de cadastro preserva a apresentação somente visual e recebeu o nome acessível não visual `Página inicial`. A regra Axe `link-name` foi aprovada após o ajuste.
 
 As violações encontradas no rodapé padrão e no seletor de idioma pertencem a componentes nativos do Moodle e ficaram fora do escopo automatizado do tema, mas devem ser reavaliadas na instalação limpa do item 2.
 
@@ -93,4 +93,4 @@ O próximo item recomendado é consolidar a documentação administrativa do tem
 
 Concluído em 03/11/2026. O guia reúne os caminhos nativos do Moodle para gerenciar o tema, hero, catálogo, rótulo de busca, botões de detalhes, metadados, vitrine e rodapé, com uma verificação curta após mudanças.
 
-O material está em [09-guia-administrativo.md](09-guia-administrativo.md). Permanecem pendentes apenas os itens que exigem ambiente externo ou limpo: item 2, Safari, decisão de acessibilidade do ícone de retorno e validações de implantação/produção já registradas.
+O material está em [09-guia-administrativo.md](09-guia-administrativo.md). Permanecem pendentes apenas os itens que exigem ambiente externo ou limpo: item 2, Safari e validações de implantação/produção já registradas.
