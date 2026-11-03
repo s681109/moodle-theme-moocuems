@@ -64,3 +64,11 @@ Concluído em 03/11/2026. Foram aprovados 21 cenários responsivos em larguras d
 Chrome e Edge passaram no teste automatizado público em larguras desktop e móvel. O Firefox instalado não pôde ser controlado pelo Playwright desta máquina, mas renderizou corretamente o catálogo em capturas headless de 1366 px e 375 px. Safari não está disponível no ambiente local e continua pendente para a validação em dispositivo ou serviço externo.
 
 O próximo item recomendado é a análise de desempenho.
+
+## Item 6 — desempenho
+
+Concluído em 03/11/2026 como linha de base local. A página inicial teve DOM pronto em aproximadamente 1,5 s no primeiro carregamento observado; as rotas de catálogo e detalhes responderam abaixo de 0,8 s com recursos já reutilizados na mesma sessão.
+
+Foi identificado e corrigido `perfdebug=7`, alterando-o para `0`; `debug` e `debugdisplay` já estavam desativados. As recomendações de cache, imagens, MathJax e medição em infraestrutura semelhante à produção estão registradas em [06-desempenho.md](06-desempenho.md).
+
+O próximo item recomendado é a revisão de segurança, permissões e atualizações.
