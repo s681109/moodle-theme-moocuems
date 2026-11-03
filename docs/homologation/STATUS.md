@@ -80,3 +80,11 @@ Concluído em 03/11/2026 para o código do tema e do catálogo no Moodle45 atual
 Não foi identificada vulnerabilidade no escopo revisado. Ainda são obrigatórios para produção: HTTPS, revisão dos cookies/proxy, teste autenticado de `sesskey` e atualização de segurança no momento do corte. Os detalhes estão em [07-seguranca-permissoes.md](07-seguranca-permissoes.md).
 
 O próximo item recomendado é preparar o procedimento de instalação, backup e reversão.
+
+## Item 8 — instalação, backup e reversão
+
+Concluído em 03/11/2026 como procedimento operacional. O roteiro define pré-requisitos, backup, ordem de instalação, atualização, limpeza de cache, fumaça e reversão coerente de código, banco de dados e `moodledata`.
+
+Ele deverá ser executado e comprovado na instalação limpa do item 2 antes da publicação. O procedimento está em [08-instalacao-backup-reversao.md](08-instalacao-backup-reversao.md).
+
+O próximo item recomendado é consolidar a documentação administrativa do tema e do catálogo.
