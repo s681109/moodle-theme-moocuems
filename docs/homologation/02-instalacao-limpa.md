@@ -11,7 +11,7 @@ O código-base Moodle 4.5.15+ foi copiado para um diretório novo sem os três c
 
 | Componente | Versão instalada |
 | --- | ---: |
-| `theme_moocuems` | `2026101912` |
+| `theme_moocuems` | `2026110301` |
 | `local_catalogo_publico` | `2026110300` |
 | `block_catalogo_publico` | `2026101903` |
 | `format_multitopic` | `2024112702` |
@@ -35,3 +35,9 @@ Para a checagem web foi utilizado um servidor PHP temporário ligado somente a `
 O item 2 está concluído para a instalação limpa local. A instância isolada permanece disponível para repetição de testes, sem comprometer o Moodle45 já homologado.
 
 As validações externas de Safari e HTTPS não foram executadas, conforme limitação aceita para este ambiente exclusivamente local.
+
+## Atualização da região da página inicial
+
+Após a primeira abertura como administrador, o tema foi atualizado para `2026110301`. A vitrine permanece explicitamente em `catalogo`, enquanto os blocos genéricos Navegação e Administração são migrados para `side-pre`, região que a home não renderiza. O placeholder técnico obrigatório do Moodle permanece em contêiner oculto, impedindo a lista nativa “Cursos disponíveis” de aparecer.
+
+A retestagem aprovou HTTP 200 para a página inicial com a vitrine presente e sem exibição dos blocos nativos ou da lista padrão. Busca e detalhes do catálogo continuaram aprovados.

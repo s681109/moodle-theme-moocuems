@@ -8,7 +8,7 @@ Ambiente: Moodle45 atual (`http://moodle45.test`)
 | Componente | Versão instalada |
 | --- | ---: |
 | Moodle | 4.5.15+ (`2024100715.01`) |
-| `theme_moocuems` | `2026101912` |
+| `theme_moocuems` | `2026110301` |
 | `local_catalogo_publico` | `2026110300` |
 | `block_catalogo_publico` | `2026101903` |
 

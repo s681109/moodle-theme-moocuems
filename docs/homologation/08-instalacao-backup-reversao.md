@@ -11,7 +11,7 @@ Este procedimento deve ser executado por um administrador do servidor, durante j
 
 | Componente | Versão |
 | --- | ---: |
-| `theme_moocuems` | `2026101912` |
+| `theme_moocuems` | `2026110301` |
 | `local_catalogo_publico` | `2026110300` |
 | `block_catalogo_publico` | `2026101903` |
 

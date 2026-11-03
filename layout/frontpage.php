@@ -99,6 +99,9 @@ $templatecontext = [
     'heroimagealt' => \theme_moocuems\local\editorial::text('heroimagealt'),
     'institutionalcontent' => \theme_moocuems\local\editorial::html('institutionalcontent'),
     'homeurl' => $CFG->wwwroot . '/',
+    // Moodle's page renderer requires this placeholder. The template keeps it
+    // hidden because this front page exposes the dedicated catalogue region.
+    'hiddenmaincontent' => $OUTPUT->main_content(),
     'usermenu' => $isloggedin ? ($primarymenu['user'] ?? false) : false,
     // The theme owns the edit switch, so render Moodle's native control here.
     'editswitch' => $editswitch,

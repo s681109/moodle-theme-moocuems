@@ -24,6 +24,12 @@ Em 03/11/2026, foi incluída no plugin **Catálogo público de cursos** a config
 
 O ajuste foi instalado e validado no Moodle45; ele passa a compor a versão `2026110300` do plugin local. Essa alteração não invalida o item 1: será incluída nas próximas verificações de homologação e, posteriormente, na instalação limpa do item 2.
 
+## Ajuste posterior — regiões da página inicial
+
+Em 03/11/2026, o tema foi atualizado para a versão `2026110301`. A região padrão da página inicial passou de `catalogo` para `side-pre`; a vitrine continua adicionada explicitamente a `catalogo`. A atualização move os blocos nativos Navegação e Administração que já estavam na região da vitrine para `side-pre`, e o conteúdo principal obrigatório do Moodle permanece oculto no layout da home.
+
+A página inicial limpa foi retestada com HTTP 200, vitrine presente e sem exibição de blocos nativos ou da lista “Cursos disponíveis”. Busca e detalhes do catálogo continuam aprovados.
+
 ## Itens que podem prosseguir antes do item 2
 
 1. Revisão de acessibilidade.

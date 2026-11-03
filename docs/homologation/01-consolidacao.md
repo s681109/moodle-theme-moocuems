@@ -6,7 +6,7 @@ Este repositório é a fonte de referência da homologação do portal UEMS Virt
 
 | Componente | Origem no repositório | Destino de instalação Moodle | Versão homologada |
 | --- | --- | --- | --- |
-| Tema UEMS Virtual | raiz deste repositório | `theme/moocuems` | `2026101912` |
+| Tema UEMS Virtual | raiz deste repositório | `theme/moocuems` | `2026110301` |
 | Catálogo público | `packages/local_catalogo_publico` | `local/catalogo_publico` | `2026110300` |
 | Bloco da vitrine | `packages/block_catalogo_publico` | `blocks/catalogo_publico` | `2026101903` |
 

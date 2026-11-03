@@ -75,6 +75,9 @@
         <section id="catalogo" class="container-xl py-4{{^showcatalogtitle}} theme-moocuems-catalog--title-hidden{{/showcatalogtitle}}" aria-label="{{#str}}catalog, theme_moocuems{{/str}}">
             {{{catalogblocks}}}
         </section>
+        <div class="theme-moocuems-frontpage-native" hidden>
+            {{{hiddenmaincontent}}}
+        </div>
         {{#showhowitworks}}<section id="como-funciona" class="theme-moocuems-how-it-works" aria-labelledby="theme-moocuems-how-it-works-title">
             <div class="container-xl">
                 <h2 id="theme-moocuems-how-it-works-title" {{^showhowtitle}}class="visually-hidden"{{/showhowtitle}}>{{howtitle}}</h2>
@@ -84,16 +87,14 @@
                 </ol>{{/hashowsteps}}
             </div>
         </section>{{/showhowitworks}}
-        <div class="container-xl py-4">
-            {{{ output.main_content }}}
-            {{#showinstitutionalcontent}}<section id="sobre" class="theme-moocuems-institutional">
+        {{#showinstitutionalcontent}}<div class="container-xl py-4">
+            <section id="sobre" class="theme-moocuems-institutional">
                 {{#institutionalcontent}}{{{institutionalcontent}}}{{/institutionalcontent}}
                 {{^institutionalcontent}}<p>{{#str}}defaultinstitutionalcontent, theme_moocuems{{/str}}</p>{{/institutionalcontent}}
-            </section>{{/showinstitutionalcontent}}
-        </div>
+            </section>
+        </div>{{/showinstitutionalcontent}}
     </main>
     {{> theme_boost/footer }}
-    {{{ output.standard_after_main_region_html }}}
 </div>
 {{{ output.standard_end_of_body_html }}}
 </body>
