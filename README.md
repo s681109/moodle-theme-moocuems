@@ -1,0 +1,69 @@
+# Moocuems
+
+Tema e componentes de catálogo público para Moodle 4.5, desenvolvidos para o portal UEMS Virtual. O projeto oferece uma página inicial institucional, descoberta pública de cursos e uma vitrine reutilizável.
+
+## Componentes
+
+| Componente | Diretório de origem | Função |
+| --- | --- | --- |
+| `theme_moocuems` | raiz do repositório | Tema visual, página inicial, navegação institucional, hero, rodapé e configurações editoriais. |
+| `local_catalogo_publico` | `packages/local_catalogo_publico` | Catálogo público, filtros, página de detalhes, favoritos e ementa pública. |
+| `block_catalogo_publico` | `packages/block_catalogo_publico` | Vitrine do catálogo para a página inicial. |
+
+## Compatibilidade
+
+O projeto é homologado para Moodle 4.5.x. O tema depende de `theme_boost`; o bloco depende do plugin local do catálogo.
+
+| Componente | Versão |
+| --- | ---: |
+| Tema Moocuems | `2026110301` |
+| Catálogo público | `2026110300` |
+| Vitrine | `2026101903` |
+
+## Recursos principais
+
+- Hero, navegação, conteúdo institucional e rodapé configuráveis pelo painel nativo do tema.
+- Catálogo público com busca, filtros por categoria e nível, paginação e cartões de cursos.
+- Página de detalhes com imagem, metadados configuráveis e ementa pública para formatos Tópicos, Multitopic e OneTopic.
+- Favoritos para usuários autenticados.
+- Vitrine reutilizável na página inicial.
+- Exclusão de cursos, categorias, seções e conteúdo não elegíveis à visualização pública.
+
+## Instalação
+
+1. Faça backup do código, banco de dados e `moodledata` do ambiente de destino.
+2. Copie os arquivos do tema para `theme/moocuems`.
+3. Copie `packages/local_catalogo_publico` para `local/catalogo_publico`.
+4. Copie `packages/block_catalogo_publico` para `blocks/catalogo_publico`.
+5. Na raiz do Moodle, execute:
+
+   ```sh
+   php admin/cli/upgrade.php --non-interactive
+   php admin/cli/purge_caches.php
+   ```
+
+6. Selecione o tema **Moocuems** em Administração do site.
+7. Posicione a vitrine na região `catalogo`:
+
+   ```sh
+   php blocks/catalogo_publico/cli/add_to_frontpage.php
+   php admin/cli/purge_caches.php
+   ```
+
+O procedimento completo de posicionamento, verificação e reversão está em [docs/homologation/12-posicionamento-vitrine-producao.md](docs/homologation/12-posicionamento-vitrine-producao.md) e [docs/homologation/08-instalacao-backup-reversao.md](docs/homologation/08-instalacao-backup-reversao.md).
+
+## Administração
+
+As configurações usam exclusivamente as telas nativas do Moodle:
+
+- **Administração do site → Aparência → Temas → Moocuems**: identidade, hero, página inicial, navegação e rodapé.
+- **Administração do site → Plugins → Plugins locais → Catálogo público de cursos**: título, rótulo de busca, botões de detalhes e campos de metadados.
+- **Administração do site → Plugins → Blocos → Vitrine do catálogo público de cursos**: exibição e título da vitrine.
+
+Consulte o [guia administrativo](docs/homologation/09-guia-administrativo.md) para os detalhes.
+
+## Desenvolvimento e validação
+
+Os testes de interface usam Playwright e ficam em `tests/e2e`. A documentação de homologação está em `docs/homologation/`; ela registra fluxos, acessibilidade, responsividade, desempenho, segurança, instalação limpa e implantação.
+
+Os diretórios `packages/` são fontes de instalação dos plugins e não devem ser copiados para dentro de `theme/moocuems` no ambiente Moodle.
