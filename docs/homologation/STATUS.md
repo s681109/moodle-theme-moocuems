@@ -12,11 +12,11 @@ A rodada de homologação foi iniciada e o **item 1 — consolidação e version
 - Componentes consolidados: `theme_moocuems`, `local_catalogo_publico` e `block_catalogo_publico`.
 - Validação executada: sintaxe PHP de 143 arquivos, sem erros.
 
-## Próximo item pendente
+## Item 2 — validação em instalação Moodle 4.5 limpa
 
-**Item 2 — validação em instalação Moodle 4.5 limpa.**
+Concluído em 03/11/2026 em uma instância isolada, com banco de dados, `moodledata` e diretório de código próprios. O instalador registrou o tema, catálogo, vitrine, Multitopic e OneTopic sem dados, cache ou configurações da instância Moodle45 original.
 
-Este item está temporariamente adiado porque ainda não há ambiente limpo disponível. Ele continua obrigatório antes da aprovação final para produção, pois valida que a entrega não depende de configurações, cache, arquivos ou dados específicos do Moodle45 atual.
+Foram aprovados a página inicial, vitrine, busca, detalhes de curso visível, bloqueio de curso oculto por resultado e URL direta, e o ícone acessível de retorno no login. O registro completo está em [02-instalacao-limpa.md](02-instalacao-limpa.md).
 
 ## Ajuste posterior ao marco inicial
 
@@ -93,4 +93,4 @@ O próximo item recomendado é consolidar a documentação administrativa do tem
 
 Concluído em 03/11/2026. O guia reúne os caminhos nativos do Moodle para gerenciar o tema, hero, catálogo, rótulo de busca, botões de detalhes, metadados, vitrine e rodapé, com uma verificação curta após mudanças.
 
-O material está em [09-guia-administrativo.md](09-guia-administrativo.md). Permanecem pendentes apenas os itens que exigem ambiente externo ou limpo: item 2, Safari e validações de implantação/produção já registradas.
+O material está em [09-guia-administrativo.md](09-guia-administrativo.md). Os únicos limites remanescentes são Safari e as validações de implantação/produção já registradas, que não são executáveis neste ambiente local.
