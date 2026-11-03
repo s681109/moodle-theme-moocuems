@@ -1,6 +1,6 @@
 ﻿# Status da homologação — Moodle 4.5
 
-Atualizado em 29/10/2026.
+Atualizado em 03/11/2026.
 
 ## Ponto de retomada
 
@@ -26,12 +26,23 @@ O ajuste foi instalado e validado no Moodle45; ele passa a compor a versão `202
 
 ## Itens que podem prosseguir antes do item 2
 
-1. Testes de fluxos principais na instalação Moodle45 atual — resultado provisório.
-2. Revisão de acessibilidade.
-3. Testes de responsividade e navegadores.
-4. Análise de desempenho.
-5. Revisão de segurança, permissões e atualizações.
-6. Preparação do procedimento de instalação, backup e reversão.
-7. Documentação administrativa do tema e do catálogo.
+1. Revisão de acessibilidade.
+2. Testes de responsividade e navegadores.
+3. Análise de desempenho.
+4. Revisão de segurança, permissões e atualizações.
+5. Preparação do procedimento de instalação, backup e reversão.
+6. Documentação administrativa do tema e do catálogo.
 
-Ao retomar, iniciar pela revisão de acessibilidade ou pelos testes dos fluxos principais; ambos não exigem a instalação limpa.
+## Item 3 — testes de fluxos principais
+
+Concluído provisoriamente em 03/11/2026 no Moodle45 atual. A suíte Playwright foi executada contra `http://moodle45.test` em modo sequencial, após a limpeza dos caches.
+
+- Navegação do hero para o catálogo.
+- Busca, filtros, paginação e limpeza de filtros, inclusive sem JavaScript.
+- Página pública de detalhes e resposta 404 para curso oculto ou inexistente.
+- Filtros autenticados na página inicial, preservando `redirect=0`.
+- Controle nativo de modo de edição na página inicial para administrador.
+
+Resultado: **10 cenários aprovados**. O teste de detalhes foi tornado reproduzível: a fixture passou a usar explicitamente o `config.php` do Moodle-alvo e o rótulo do botão de acesso deixou de exigir um texto fixo, pois ele é configurável no painel administrativo.
+
+O item deverá ser repetido na instalação limpa do item 2 antes da liberação para produção. O próximo item recomendado é a revisão de acessibilidade.
