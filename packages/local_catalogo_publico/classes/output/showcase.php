@@ -23,6 +23,12 @@ class showcase implements renderable, templatable {
         return $title === '' ? get_string('catalogtitle', 'local_catalogo_publico') : $title;
     }
 
+    /** Return the configured search field label, or its translated default. */
+    public static function search_label(): string {
+        $label = trim((string)get_config('local_catalogo_publico', 'searchlabel'));
+        return $label === '' ? get_string('searchcourses', 'local_catalogo_publico') : $label;
+    }
+
     public function export_for_template(renderer_base $output): array {
         global $DB, $PAGE, $SITE, $USER;
 
@@ -98,6 +104,7 @@ class showcase implements renderable, templatable {
             // a hidden field so authenticated front-page filters do not go to /my/.
             'preserveredirect' => $this->embedded,
             'actionurl' => $baseurl->out(false),
+            'searchlabel' => self::search_label(),
             'query' => $query,
             'categories' => $this->categories($categoryid),
             'haslevels' => !empty($levels),

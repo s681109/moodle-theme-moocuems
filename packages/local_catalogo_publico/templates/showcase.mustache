@@ -4,7 +4,7 @@
     {{#showfavoriteslink}}<p><a class="local-catalogo-publico__favorites-link" href="{{favoritesurl}}">{{#str}}favorites, local_catalogo_publico{{/str}}</a></p>{{/showfavoriteslink}}
     <form class="local-catalogo-publico__filters" action="{{actionurl}}" method="get">
         {{#preserveredirect}}<input type="hidden" name="redirect" value="0">{{/preserveredirect}}
-        <label>{{#str}}searchcourses, local_catalogo_publico{{/str}}<input type="search" name="q" value="{{query}}"></label>
+        <label>{{searchlabel}}<input type="search" name="q" value="{{query}}"></label>
         <label>{{#str}}category, core{{/str}}
             <select name="category"><option value="">{{#str}}allcategories, core{{/str}}</option>{{#categories}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>{{/categories}}</select>
         </label>

@@ -3,7 +3,7 @@
     {{#embedded}}<h2 id="local-catalogo-publico-title" {{#themehidetitle}}class="visually-hidden"{{/themehidetitle}}>{{title}}</h2>{{/embedded}}
     <form class="local-catalogo-publico__filters" action="{{actionurl}}" method="get">
         {{#preserveredirect}}<input type="hidden" name="redirect" value="0">{{/preserveredirect}}
-        <label>{{#str}}searchcourses, local_catalogo_publico{{/str}}<input type="search" name="q" value="{{query}}"></label>
+        <label>{{searchlabel}}<input type="search" name="q" value="{{query}}"></label>
         <label>{{#str}}category, core{{/str}}<select name="category"><option value="">{{#str}}allcategories, core{{/str}}</option>{{#categories}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>{{/categories}}</select></label>
         {{#haslevels}}<label>{{#str}}metadatalevel, local_catalogo_publico{{/str}}<select name="level"><option value="">{{#str}}alllevels, local_catalogo_publico{{/str}}</option>{{#levels}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/levels}}</select></label>{{/haslevels}}
         <button type="submit" class="btn btn-primary">{{#str}}filter, core{{/str}}</button>

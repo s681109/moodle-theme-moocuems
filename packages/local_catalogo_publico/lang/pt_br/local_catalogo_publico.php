@@ -3,6 +3,8 @@
 
 $string['clearfilters'] = 'Limpar filtros';
 $string['searchcourses'] = 'Buscar...';
+$string['searchlabelsetting'] = 'Rótulo do campo de busca';
+$string['searchlabelsettingdesc'] = 'Texto exibido acima do campo de busca de cursos. Deixe vazio para usar “Buscar...”.';
 $string['accesscourse'] = 'Acessar curso';
 $string['coursenotfound'] = 'Curso não encontrado';
 $string['coursenotfoundtext'] = 'A página solicitada não está disponível.';

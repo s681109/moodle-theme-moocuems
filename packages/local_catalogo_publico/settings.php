@@ -13,6 +13,13 @@ if ($hassiteconfig) {
             '',
             PARAM_TEXT
         ));
+        $settings->add(new admin_setting_configtext(
+            'local_catalogo_publico/searchlabel',
+            get_string('searchlabelsetting', 'local_catalogo_publico'),
+            get_string('searchlabelsettingdesc', 'local_catalogo_publico'),
+            '',
+            PARAM_TEXT
+        ));
         $settings->add(new admin_setting_heading(
             'local_catalogo_publico/detailbuttonsheading',
             get_string('detailbuttonsheading', 'local_catalogo_publico'),

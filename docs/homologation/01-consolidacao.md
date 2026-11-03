@@ -7,7 +7,7 @@ Este repositório é a fonte de referência da homologação do portal UEMS Virt
 | Componente | Origem no repositório | Destino de instalação Moodle | Versão homologada |
 | --- | --- | --- | --- |
 | Tema UEMS Virtual | raiz deste repositório | `theme/moocuems` | `2026101912` |
-| Catálogo público | `packages/local_catalogo_publico` | `local/catalogo_publico` | `2026101905` |
+| Catálogo público | `packages/local_catalogo_publico` | `local/catalogo_publico` | `2026110300` |
 | Bloco da vitrine | `packages/block_catalogo_publico` | `blocks/catalogo_publico` | `2026101903` |
 
 A versão do Moodle alvo é **4.5.x**, conforme `requires = 2024100700` nos três componentes. O tema depende de `theme_boost`; o bloco depende do plugin local do catálogo.
