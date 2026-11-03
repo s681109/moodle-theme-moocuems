@@ -88,3 +88,9 @@ Concluído em 03/11/2026 como procedimento operacional. O roteiro define pré-re
 Ele deverá ser executado e comprovado na instalação limpa do item 2 antes da publicação. O procedimento está em [08-instalacao-backup-reversao.md](08-instalacao-backup-reversao.md).
 
 O próximo item recomendado é consolidar a documentação administrativa do tema e do catálogo.
+
+## Item 9 — documentação administrativa
+
+Concluído em 03/11/2026. O guia reúne os caminhos nativos do Moodle para gerenciar o tema, hero, catálogo, rótulo de busca, botões de detalhes, metadados, vitrine e rodapé, com uma verificação curta após mudanças.
+
+O material está em [09-guia-administrativo.md](09-guia-administrativo.md). Permanecem pendentes apenas os itens que exigem ambiente externo ou limpo: item 2, Safari, decisão de acessibilidade do ícone de retorno e validações de implantação/produção já registradas.
