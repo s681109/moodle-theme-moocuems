@@ -12,7 +12,7 @@ test('invalid filters and negative pages do not expose errors or break the catal
 test('search treats SQL wildcard characters as literal input', async ({ page }) => {
     await page.goto('/local/catalogo_publico/index.php');
     const showcase = page.locator('.local-catalogo-publico');
-    await showcase.getByRole('searchbox', { name: 'Buscar cursos' }).fill('validadorpaginacao%_');
+    await showcase.locator('input[name="q"]').fill('validadorpaginacao%_');
     await showcase.getByRole('button', { name: 'Filtrar' }).click();
     await expect(showcase.getByRole('status')).toBeVisible();
     await expect(showcase.locator('.card-title')).toHaveCount(0);

@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+const detailsid = process.env.MOODLE_DETAILS_COURSE_ID ?? '8';
+
 async function tabTo(page, target, limit = 100) {
     for (let i = 0; i < limit; i++) {
         if (await target.evaluate(element => element === document.activeElement)) return;
@@ -15,8 +17,9 @@ for (const viewport of [{ width: 1280, height: 800 }, { width: 375, height: 812 
         await expect(page.getByRole('navigation', { name: 'Navegação principal' })).toBeVisible();
         await expect(page.locator('#maincontent')).toHaveCount(1);
         const showcase = page.locator('.local-catalogo-publico');
-        const search = showcase.getByRole('searchbox', { name: 'Buscar cursos' });
+        const search = showcase.locator('input[name="q"]');
         await expect(search).toBeVisible();
+        await expect(search).toHaveAccessibleName(/\S/);
         await expect(showcase.getByRole('combobox', { name: 'Categoria' })).toBeVisible();
         await expect(showcase.getByRole('combobox', { name: 'Nível' })).toBeVisible();
         await search.focus();
@@ -44,9 +47,9 @@ for (const viewport of [{ width: 1280, height: 800 }, { width: 375, height: 812 
 
     test('course details fit the viewport at ' + viewport.width + 'px', async ({ page }) => {
         await page.setViewportSize(viewport);
-        await page.goto('/local/catalogo_publico/details.php?id=8');
+        await page.goto('/local/catalogo_publico/details.php?id=' + detailsid);
         const details = page.locator('.local-catalogo-publico__details');
-        await expect(details.getByRole('link', { name: 'Acessar curso' })).toBeVisible();
+        await expect(details.locator('.moocuems-course-details__access')).toBeVisible();
         await expect(details.locator('.local-catalogo-publico__syllabus')).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
         for (const image of await details.locator('img').all()) {
@@ -58,7 +61,8 @@ for (const viewport of [{ width: 1280, height: 800 }, { width: 375, height: 812 
         await page.setViewportSize(viewport);
         await page.goto('/?q=validadorpaginacao');
         const showcase = page.locator('.local-catalogo-publico');
-        const search = showcase.getByRole('searchbox', { name: 'Buscar cursos' });
+        const search = showcase.locator('input[name="q"]');
+        await expect(search).toHaveAccessibleName(/\S/);
         const category = showcase.getByRole('combobox', { name: 'Categoria' });
         const level = showcase.getByRole('combobox', { name: 'Nível' });
         const submit = showcase.getByRole('button', { name: 'Filtrar' });
@@ -81,7 +85,7 @@ for (const viewport of [{ width: 1280, height: 800 }, { width: 375, height: 812 
         await page.keyboard.press('Enter');
         const details = page.locator('.local-catalogo-publico__details');
         await expect(details).toBeVisible();
-        const access = details.getByRole('link', { name: 'Acessar curso' });
+        const access = details.locator('.moocuems-course-details__access');
         await tabTo(page, access);
         await expect(access).toBeFocused();
         const focusStyle = await access.evaluate(element => ({

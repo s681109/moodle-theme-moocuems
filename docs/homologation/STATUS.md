@@ -46,3 +46,13 @@ Concluído provisoriamente em 03/11/2026 no Moodle45 atual. A suíte Playwright 
 Resultado: **10 cenários aprovados**. O teste de detalhes foi tornado reproduzível: a fixture passou a usar explicitamente o `config.php` do Moodle-alvo e o rótulo do botão de acesso deixou de exigir um texto fixo, pois ele é configurável no painel administrativo.
 
 O item deverá ser repetido na instalação limpa do item 2 antes da liberação para produção. O próximo item recomendado é a revisão de acessibilidade.
+
+## Item 4 — revisão de acessibilidade
+
+Concluído em 03/11/2026 para o escopo do tema e do catálogo. Foram aprovados 27 cenários automatizados de teclado, formulários, estados vazios, detalhes, responsividade e regras WCAG A/AA pelo Axe.
+
+Há uma pendência documentada: o ícone de retorno à página inicial no formulário de cadastro não possui nome acessível. A ausência do rótulo foi solicitada anteriormente para manter somente o ícone visual; para produção, a decisão deverá ser revista ou formalmente aceita como exceção de acessibilidade.
+
+As violações encontradas no rodapé padrão e no seletor de idioma pertencem a componentes nativos do Moodle e ficaram fora do escopo automatizado do tema, mas devem ser reavaliadas na instalação limpa do item 2.
+
+O próximo item recomendado é o teste de responsividade e navegadores.
