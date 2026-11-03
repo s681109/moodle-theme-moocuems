@@ -55,4 +55,12 @@ Há uma pendência documentada: o ícone de retorno à página inicial no formul
 
 As violações encontradas no rodapé padrão e no seletor de idioma pertencem a componentes nativos do Moodle e ficaram fora do escopo automatizado do tema, mas devem ser reavaliadas na instalação limpa do item 2.
 
-O próximo item recomendado é o teste de responsividade e navegadores.
+O próximo item recomendado é a análise de desempenho.
+
+## Item 5 — responsividade e navegadores
+
+Concluído em 03/11/2026. Foram aprovados 21 cenários responsivos em larguras de 320 px a 1440 px, cobrindo filtros, cartões, navegação, rodapé, largura de página e a equivalência visual entre vitrine e catálogo.
+
+Chrome e Edge passaram no teste automatizado público em larguras desktop e móvel. O Firefox instalado não pôde ser controlado pelo Playwright desta máquina, mas renderizou corretamente o catálogo em capturas headless de 1366 px e 375 px. Safari não está disponível no ambiente local e continua pendente para a validação em dispositivo ou serviço externo.
+
+O próximo item recomendado é a análise de desempenho.

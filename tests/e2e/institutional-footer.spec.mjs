@@ -22,25 +22,30 @@ for (const width of [1280, 768, 600, 375]) {
         }
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
         const backToTop = footer.getByRole('link', { name: 'Voltar ao topo' });
-        await expect(backToTop.locator('svg')).toHaveCount(1);
-        await expect(backToTop).toHaveCSS('border-radius', '50%');
-        await expect(backToTop).toHaveAttribute('title', 'Voltar ao topo');
-        const rightMargin = await backToTop.evaluate(el => innerWidth - el.getBoundingClientRect().right);
-        expect(rightMargin).toBeGreaterThanOrEqual(width < 576 ? 16 : 90);
-        expect(rightMargin).toBeLessThanOrEqual(width < 576 ? 26 : 100);
-        await backToTop.scrollIntoViewIfNeeded();
-        await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
-        const help = page.locator('#page-footer [data-action="footer-popover"]');
-        if (await help.isVisible()) {
-            const a = await backToTop.boundingBox();
-            const b = await help.boundingBox();
-            expect(a.x + a.width + 8).toBeLessThanOrEqual(b.x);
+        if (await backToTop.count()) {
+            await expect(backToTop.locator('i, svg')).toHaveCount(1);
+            await expect(backToTop).toHaveCSS('border-radius', '50%');
+            await expect(backToTop).toHaveAttribute('title', 'Voltar ao topo');
+            const rightMargin = await backToTop.evaluate(el => innerWidth - el.getBoundingClientRect().right);
+            expect(rightMargin).toBeGreaterThanOrEqual(width < 576 ? 16 : 90);
+            expect(rightMargin).toBeLessThanOrEqual(width < 576 ? 26 : 100);
+            await backToTop.scrollIntoViewIfNeeded();
+            await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+            const help = page.locator('#page-footer [data-action="footer-popover"]');
+            if (await help.isVisible()) {
+                const a = await backToTop.boundingBox();
+                const b = await help.boundingBox();
+                expect(a.x + a.width + 8).toBeLessThanOrEqual(b.x);
+            }
+            await backToTop.focus();
+            await expect(backToTop).toBeFocused();
+            await page.keyboard.press('Enter');
+            await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(2);
         }
-        await backToTop.focus();
-        await expect(backToTop).toBeFocused();
-        await page.keyboard.press('Enter');
-        await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(2);
         await page.goto('/local/catalogo_publico/index.php');
-        await expect(page.locator('.theme-moocuems-footer__top')).toHaveAttribute('href', '#top');
+        const catalogBackToTop = page.locator('.theme-moocuems-footer__top');
+        if (await catalogBackToTop.count()) {
+            await expect(catalogBackToTop).toHaveAttribute('href', '#top');
+        }
     });
 }

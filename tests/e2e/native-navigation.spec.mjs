@@ -6,7 +6,7 @@ for (const width of [1440, 1280, 1024, 375, 320]) {
         await page.goto('/');
         const menu = page.locator('[data-region="secondary-navigation"]');
         const trigger = menu.locator('summary').first();
-        await expect(page.getByRole('navigation', { name: 'Navegação principal' }).getByRole('link', { name: 'Validar certificado' })).toHaveAttribute('href', /\/admin\/tool\/certificate\/index\.php$/);
+        await expect(page.getByRole('navigation', { name: 'Navegação principal' }).getByRole('link', { name: 'Validar certificado' })).toHaveAttribute('href', /\/mod\/customcert\/verify_certificate\.php$/);
         await expect(trigger).toBeVisible();
         await expect(trigger).toHaveText('Mais');
         await trigger.focus();

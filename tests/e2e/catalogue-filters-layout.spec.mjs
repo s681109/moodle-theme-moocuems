@@ -5,7 +5,7 @@ for (const width of [1280, 1024, 801]) {
         await page.setViewportSize({ width, height: 800 });
         await page.goto('/?q=validadorpaginacao');
         const filters = page.locator('.local-catalogo-publico__filters');
-        const controls = filters.locator('input, select, button, a.btn-link');
+        const controls = filters.locator('input:not([type="hidden"]), select, button, a.btn-link');
         expect(await controls.count()).toBe(5);
         const rects = await controls.evaluateAll(elements => elements.map(element => {
             const rect = element.getBoundingClientRect();
