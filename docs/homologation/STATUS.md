@@ -72,3 +72,11 @@ Concluído em 03/11/2026 como linha de base local. A página inicial teve DOM pr
 Foi identificado e corrigido `perfdebug=7`, alterando-o para `0`; `debug` e `debugdisplay` já estavam desativados. As recomendações de cache, imagens, MathJax e medição em infraestrutura semelhante à produção estão registradas em [06-desempenho.md](06-desempenho.md).
 
 O próximo item recomendado é a revisão de segurança, permissões e atualizações.
+
+## Item 7 — segurança, permissões e atualizações
+
+Concluído em 03/11/2026 para o código do tema e do catálogo no Moodle45 atual. A revisão confirmou validação de parâmetros, consultas parametrizadas, visibilidade de cursos, proteção de favoritos por login e `sesskey`, e administração limitada à capacidade nativa `moodle/site:config`.
+
+Não foi identificada vulnerabilidade no escopo revisado. Ainda são obrigatórios para produção: HTTPS, revisão dos cookies/proxy, teste autenticado de `sesskey` e atualização de segurança no momento do corte. Os detalhes estão em [07-seguranca-permissoes.md](07-seguranca-permissoes.md).
+
+O próximo item recomendado é preparar o procedimento de instalação, backup e reversão.
