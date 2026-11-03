@@ -16,6 +16,7 @@ O código-base Moodle 4.5.15+ foi copiado para um diretório novo sem os três c
 | `block_catalogo_publico` | `2026101903` |
 | `format_multitopic` | `2024112702` |
 | `format_onetopic` | `2025051101` |
+| `mod_customcert` | `2024042229` (Custom Certificate 4.4.17) |
 
 A base de dados começou sem tabelas. O instalador oficial `admin/cli/install.php` criou o esquema e registrou os componentes acima. A instância foi então configurada com `theme=moocuems`, `debug=0`, `debugdisplay=0` e `perfdebug=0`; os caches foram limpos e a vitrine foi adicionada à região própria da página inicial.
 
