@@ -1,9 +1,9 @@
 # Auditoria do Questupload para Moodle 4.5
 
-**Data:** 5 de novembro de 2026  
-**Objeto auditado:** `mod_questupload`, branch `MOODLE_404_STABLE`  
-**Revisão auditada:** `125931cc3539a2b6512353856279e24095ff8ee6`  
-**Versão declarada:** `2026060808` (`requires` Moodle `2024042204`, 4.4.4)  
+**Data:** 5 de novembro de 2026
+**Objeto auditado:** `mod_questupload`, branch `MOODLE_404_STABLE`
+**Revisão auditada:** `125931cc3539a2b6512353856279e24095ff8ee6`
+**Versão declarada:** `2026060808` (`requires` Moodle `2024042204`, 4.4.4)
 **Método:** análise estática orientada pelas guardrails da skill
 `moodle-development`; nenhuma alteração foi feita no código instalado nem nos
 dados da instância limpa.
@@ -26,7 +26,7 @@ identificados três problemas prioritários de segurança e privacidade.
 
 ### A-01 — API móvel confia no identificador de usuário enviado pelo cliente
 
-**Severidade: crítica**  
+**Severidade: crítica**
 **Arquivos:** `externallib.php:86-128`, `questupload.class.php:4137-4168`
 
 `submit_questupload_response()` recebe `userid` como parâmetro externo,
@@ -41,7 +41,7 @@ resposta com o ID de outro aluno e espere uma exceção de permissão.
 
 ### A-02 — Privacidade de respostas de alunos não é segura por padrão
 
-**Severidade: alta**  
+**Severidade: alta**
 **Arquivos:** `db/access.php:177-187`, `view.php:145-150`
 
 A capacidade `mod/questupload:readallresponses` é concedida ao arquétipo
@@ -60,7 +60,7 @@ o relatório geral.
 
 ### A-03 — Ações destrutivas administrativas sem proteção CSRF
 
-**Severidade: alta**  
+**Severidade: alta**
 **Arquivos:** `questions.php:85-145`, `fbsections.php:101-110,253-280`
 
 As operações de exclusão de pergunta (`delq`, `delpermanentlyq`) e de remoção
@@ -75,7 +75,7 @@ ser recusada.
 
 ### A-04 — Leitura direta de `$_REQUEST`
 
-**Severidade: baixa**  
+**Severidade: baixa**
 **Arquivo:** `classes/question/fileupload.php:109`
 
 O parâmetro `resume` é lido diretamente de `$_REQUEST`, em vez de
@@ -88,7 +88,7 @@ usar `optional_param()` com o tipo apropriado.
 
 ### A-05 — Texto não internacionalizável
 
-**Severidade: baixa**  
+**Severidade: baixa**
 **Arquivo:** `classes/question/radio.php:148`
 
 Há o texto literal `Text for ` na interface. Ele não passa pelo sistema de
