@@ -1,6 +1,6 @@
 # Moocuems
 
-Tema e componentes de catálogo público para Moodle 4.5, desenvolvidos para o portal UEMS Virtual. O projeto oferece uma página inicial institucional, descoberta pública de cursos e uma vitrine reutilizável.
+Tema e componentes de catálogo público para Moodle 4.5 e 5.1, desenvolvidos para o portal UEMS Virtual. O projeto oferece uma página inicial institucional, descoberta pública de cursos e uma vitrine reutilizável.
 
 ## Componentes
 
