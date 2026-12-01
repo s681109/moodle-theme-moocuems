@@ -49,7 +49,43 @@ if ($isloggedin && $PAGE->user_allowed_editing()) {
     $editswitch .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'pageurl', 'value' => $PAGE->url->out(false)]);
     $editswitch .= html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'context', 'value' => $PAGE->context->id]);
     $editswitch .= html_writer::end_tag('form');
-}$howsteps = [];
+}
+$addblockcontrol = '';
+if ($PAGE->user_is_editing() && $PAGE->user_can_edit_blocks()) {
+    $addableblocks = $PAGE->blocks->get_addable_blocks();
+    if (isset($addableblocks['catalogo_publico'])) {
+        $selectid = html_writer::random_id('moocuems-add-catalog-block');
+        $options = ['' => get_string('adddots'), 'catalogo_publico' => $addableblocks['catalogo_publico']->title];
+        $formcontent = html_writer::empty_tag('input', [
+            'type' => 'hidden',
+            'name' => 'sesskey',
+            'value' => sesskey(),
+        ]);
+        $formcontent .= html_writer::empty_tag('input', [
+            'type' => 'hidden',
+            'name' => 'bui_blockregion',
+            'value' => 'catalogo',
+        ]);
+        $formcontent .= html_writer::tag('label', get_string('addblock'), [
+            'class' => 'd-block mb-2',
+            'for' => $selectid,
+        ]);
+        $formcontent .= html_writer::select($options, 'bui_addblock', '', false, [
+            'id' => $selectid,
+            'class' => 'custom-select me-2',
+        ]);
+        $formcontent .= html_writer::tag('button', get_string('add'), [
+            'type' => 'submit',
+            'class' => 'btn btn-primary ms-2',
+        ]);
+        $addblockcontrol = html_writer::tag('form', $formcontent, [
+            'action' => $PAGE->url->out(false),
+            'method' => 'get',
+            'class' => 'theme-moocuems-add-catalog-block card card-body mb-3',
+        ]);
+    }
+}
+$howsteps = [];
 for ($i = 1; $i <= 4; $i++) {
     if (!$editorial::enabled('showhowstep' . $i)) {
         continue;
@@ -69,6 +105,7 @@ for ($i = 1; $i <= 4; $i++) {
 $templatecontext = [
     'output' => $OUTPUT,
     'catalogblocks' => $OUTPUT->blocks('catalogo'),
+    'addblockcontrol' => $addblockcontrol,
     'bodyattributes' => $OUTPUT->body_attributes($bodyclasses),
     'navigation' => \theme_moocuems\local\navigation::items($isloggedin),
     'customnavigation' => $customnavigation,

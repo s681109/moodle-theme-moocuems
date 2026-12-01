@@ -55,4 +55,5 @@ $THEME->precompiledcsscallback = 'theme_moocuems_get_precompiled_css';
 $THEME->rendererfactory = 'theme_overridden_renderer_factory';
 $THEME->iconsystem = \core\output\icon_system::FONTAWESOME;
 $THEME->haseditswitch = true;
+$THEME->addblockposition = BLOCK_ADDBLOCK_POSITION_CUSTOM;
 $THEME->usescourseindex = true;
