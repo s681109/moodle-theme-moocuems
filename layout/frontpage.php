@@ -63,6 +63,11 @@ if ($PAGE->user_is_editing() && $PAGE->user_can_edit_blocks()) {
         ]);
         $formcontent .= html_writer::empty_tag('input', [
             'type' => 'hidden',
+            'name' => 'redirect',
+            'value' => '0',
+        ]);
+        $formcontent .= html_writer::empty_tag('input', [
+            'type' => 'hidden',
             'name' => 'bui_blockregion',
             'value' => 'catalogo',
         ]);
@@ -79,7 +84,7 @@ if ($PAGE->user_is_editing() && $PAGE->user_can_edit_blocks()) {
             'class' => 'btn btn-primary ms-2',
         ]);
         $addblockcontrol = html_writer::tag('form', $formcontent, [
-            'action' => $PAGE->url->out(false),
+            'action' => (new moodle_url('/'))->out(false),
             'method' => 'get',
             'class' => 'theme-moocuems-add-catalog-block card card-body mb-3',
         ]);
