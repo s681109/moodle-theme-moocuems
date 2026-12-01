@@ -53,9 +53,12 @@ if ($isloggedin && $PAGE->user_allowed_editing()) {
 $addblockcontrol = '';
 if ($PAGE->user_is_editing() && $PAGE->user_can_edit_blocks()) {
     $addableblocks = $PAGE->blocks->get_addable_blocks();
-    if (isset($addableblocks['catalogo_publico'])) {
+    if (!empty($addableblocks)) {
         $selectid = html_writer::random_id('moocuems-add-catalog-block');
-        $options = ['' => get_string('adddots'), 'catalogo_publico' => $addableblocks['catalogo_publico']->title];
+        $options = ['' => get_string('adddots')];
+        foreach ($addableblocks as $blockname => $block) {
+            $options[$blockname] = $block->title;
+        }
         $formcontent = html_writer::empty_tag('input', [
             'type' => 'hidden',
             'name' => 'sesskey',
