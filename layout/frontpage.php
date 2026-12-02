@@ -78,14 +78,16 @@ if ($PAGE->user_is_editing() && $PAGE->user_can_edit_blocks()) {
             'class' => 'd-block mb-2',
             'for' => $selectid,
         ]);
+        $formcontent .= html_writer::start_div('theme-moocuems-add-catalog-block__controls');
         $formcontent .= html_writer::select($options, 'bui_addblock', '', false, [
             'id' => $selectid,
-            'class' => 'custom-select me-2',
+            'class' => 'custom-select theme-moocuems-add-catalog-block__select',
         ]);
         $formcontent .= html_writer::tag('button', get_string('add'), [
             'type' => 'submit',
-            'class' => 'btn btn-primary ms-2',
+            'class' => 'btn btn-primary theme-moocuems-add-catalog-block__submit',
         ]);
+        $formcontent .= html_writer::end_div();
         $addblockcontrol = html_writer::tag('form', $formcontent, [
             'action' => (new moodle_url('/'))->out(false),
             'method' => 'get',
