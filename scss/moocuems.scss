@@ -93,6 +93,45 @@
     margin: .25rem 0;
 }
 
+// Internal pages use Boost's native white navbar. Keep every navigation link
+// legible there while retaining the institutional green used on the homepage.
+.navbar.bg-white .primary-navigation .nav-link,
+.navbar.bg-white .primary-navigation .dropdown-toggle,
+.navbar.bg-white .navbar-nav .nav-link,
+.navbar.bg-white #usernavigation .usermenu .dropdown-toggle,
+.navbar.bg-white #usernavigation .nav-link {
+    color: #005648;
+}
+
+.navbar.bg-white .primary-navigation .nav-link:hover,
+.navbar.bg-white .primary-navigation .nav-link:focus,
+.navbar.bg-white .primary-navigation .dropdown-toggle:hover,
+.navbar.bg-white .primary-navigation .dropdown-toggle:focus,
+.navbar.bg-white .navbar-nav .nav-link:hover,
+.navbar.bg-white .navbar-nav .nav-link:focus,
+.navbar.bg-white #usernavigation .usermenu .dropdown-toggle:hover,
+.navbar.bg-white #usernavigation .usermenu .dropdown-toggle:focus,
+.navbar.bg-white #usernavigation .nav-link:hover,
+.navbar.bg-white #usernavigation .nav-link:focus {
+    color: #003c33;
+}
+
+.navbar.bg-white .primary-navigation .nav-link.active,
+.navbar.bg-white .primary-navigation .nav-link[aria-current='page'] {
+    border-color: #007e6a;
+    color: #003c33;
+}
+
+.navbar.bg-white .dropdown-menu .dropdown-item {
+    color: #005648;
+}
+
+.navbar.bg-white .dropdown-menu .dropdown-item:hover,
+.navbar.bg-white .dropdown-menu .dropdown-item:focus {
+    background: #eaf4f1;
+    color: #003c33;
+}
+
 @media (max-width: 85rem) {
     .theme-moocuems-header__inner {
         flex-wrap: wrap;
