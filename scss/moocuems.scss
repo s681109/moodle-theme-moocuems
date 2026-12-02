@@ -557,6 +557,7 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
     display: flex;
     flex-wrap: wrap;
     gap: .75rem;
+    justify-content: center;
 }
 
 .theme-moocuems-add-catalog-block__select {
