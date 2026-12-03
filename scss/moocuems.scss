@@ -95,41 +95,52 @@
 
 // Internal pages use Boost's native white navbar. Keep every navigation link
 // legible there while retaining the institutional green used on the homepage.
-.navbar.bg-white .primary-navigation .nav-link,
-.navbar.bg-white .primary-navigation .dropdown-toggle,
-.navbar.bg-white .navbar-nav .nav-link,
-.navbar.bg-white #usernavigation .usermenu .dropdown-toggle,
-.navbar.bg-white #usernavigation .nav-link {
-    color: #005648;
+body .navbar.fixed-top.navbar-light.bg-white .primary-navigation .nav-link,
+body .navbar.fixed-top.navbar-light.bg-white .primary-navigation .dropdown-toggle,
+body .navbar.fixed-top.navbar-light.bg-white .navbar-nav .nav-link,
+body .navbar.fixed-top.navbar-light.bg-white #usernavigation .usermenu .dropdown-toggle,
+body .navbar.fixed-top.navbar-light.bg-white #usernavigation .nav-link {
+    color: #005648 !important;
 }
 
-.navbar.bg-white .primary-navigation .nav-link:hover,
-.navbar.bg-white .primary-navigation .nav-link:focus,
-.navbar.bg-white .primary-navigation .dropdown-toggle:hover,
-.navbar.bg-white .primary-navigation .dropdown-toggle:focus,
-.navbar.bg-white .navbar-nav .nav-link:hover,
-.navbar.bg-white .navbar-nav .nav-link:focus,
-.navbar.bg-white #usernavigation .usermenu .dropdown-toggle:hover,
-.navbar.bg-white #usernavigation .usermenu .dropdown-toggle:focus,
-.navbar.bg-white #usernavigation .nav-link:hover,
-.navbar.bg-white #usernavigation .nav-link:focus {
-    color: #003c33;
+body .navbar.fixed-top.navbar-light.bg-white .primary-navigation .nav-link:hover,
+body .navbar.fixed-top.navbar-light.bg-white .primary-navigation .nav-link:focus,
+body .navbar.fixed-top.navbar-light.bg-white .primary-navigation .dropdown-toggle:hover,
+body .navbar.fixed-top.navbar-light.bg-white .primary-navigation .dropdown-toggle:focus,
+body .navbar.fixed-top.navbar-light.bg-white .navbar-nav .nav-link:hover,
+body .navbar.fixed-top.navbar-light.bg-white .navbar-nav .nav-link:focus,
+body .navbar.fixed-top.navbar-light.bg-white #usernavigation .usermenu .dropdown-toggle:hover,
+body .navbar.fixed-top.navbar-light.bg-white #usernavigation .usermenu .dropdown-toggle:focus,
+body .navbar.fixed-top.navbar-light.bg-white #usernavigation .nav-link:hover,
+body .navbar.fixed-top.navbar-light.bg-white #usernavigation .nav-link:focus {
+    color: #003c33 !important;
 }
 
-.navbar.bg-white .primary-navigation .nav-link.active,
-.navbar.bg-white .primary-navigation .nav-link[aria-current='page'] {
+body .navbar.fixed-top.navbar-light.bg-white .primary-navigation .nav-link.active,
+body .navbar.fixed-top.navbar-light.bg-white .primary-navigation .nav-link[aria-current='page'] {
     border-color: #007e6a;
-    color: #003c33;
+    color: #003c33 !important;
 }
 
-.navbar.bg-white .dropdown-menu .dropdown-item {
-    color: #005648;
+body .navbar.fixed-top.navbar-light.bg-white .dropdown-menu .dropdown-item {
+    color: #005648 !important;
 }
 
-.navbar.bg-white .dropdown-menu .dropdown-item:hover,
-.navbar.bg-white .dropdown-menu .dropdown-item:focus {
+body .navbar.fixed-top.navbar-light.bg-white .dropdown-menu .dropdown-item:hover,
+body .navbar.fixed-top.navbar-light.bg-white .dropdown-menu .dropdown-item:focus {
     background: #eaf4f1;
-    color: #003c33;
+    color: #003c33 !important;
+}
+
+#theme_boost-drawers-primary .list-group-item-action {
+    color: #005648 !important;
+}
+
+#theme_boost-drawers-primary .list-group-item-action:hover,
+#theme_boost-drawers-primary .list-group-item-action:focus,
+#theme_boost-drawers-primary .list-group-item-action.active {
+    background: #eaf4f1;
+    color: #003c33 !important;
 }
 
 @media (max-width: 85rem) {
