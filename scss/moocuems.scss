@@ -143,6 +143,32 @@ body .navbar.fixed-top.navbar-light.bg-white .dropdown-menu .dropdown-item:focus
     color: #003c33 !important;
 }
 
+// Plugins such as local_catalogo_publico and mod_customcert use the native
+// Boost navbar. Apply the foreground colour to the complete link subtree as
+// well, so an inherited rule from a page or third-party plugin cannot leave
+// the visible label pale against the white bar.
+body .navbar.fixed-top.navbar-light.bg-white a:not(.navbar-brand),
+body .navbar.fixed-top.navbar-light.bg-white a:not(.navbar-brand) * {
+    -webkit-text-fill-color: #005648 !important;
+    color: #005648 !important;
+}
+
+body .navbar.fixed-top.navbar-light.bg-white .primary-navigation .nav-link.active,
+body .navbar.fixed-top.navbar-light.bg-white .primary-navigation .nav-link[aria-current='page'],
+body .navbar.fixed-top.navbar-light.bg-white .primary-navigation .nav-link.active *,
+body .navbar.fixed-top.navbar-light.bg-white .primary-navigation .nav-link[aria-current='page'] * {
+    -webkit-text-fill-color: #003c33 !important;
+    color: #003c33 !important;
+}
+
+body .navbar.fixed-top.navbar-light.bg-white a:not(.navbar-brand):hover,
+body .navbar.fixed-top.navbar-light.bg-white a:not(.navbar-brand):focus,
+body .navbar.fixed-top.navbar-light.bg-white a:not(.navbar-brand):hover *,
+body .navbar.fixed-top.navbar-light.bg-white a:not(.navbar-brand):focus * {
+    -webkit-text-fill-color: #003c33 !important;
+    color: #003c33 !important;
+}
+
 @media (max-width: 85rem) {
     .theme-moocuems-header__inner {
         flex-wrap: wrap;
