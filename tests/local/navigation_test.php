@@ -53,11 +53,12 @@ final class navigation_test extends \advanced_testcase {
      */
     public function test_configured_custom_navigation_item_is_included(): void {
         $this->resetAfterTest();
-        global $CFG, $OUTPUT;
+        global $CFG;
         $CFG->custommenuitems = "Accessibility|https://www.uems.br/acessibilidade\n-Child|https://www.uems.br/";
-        $items = navigation::custom_items($OUTPUT);
-        $this->assertSame('Accessibility', $items[0]->text);
-        $this->assertSame('Child', $items[0]->children[0]->text);
+        $output = $this->createMock(\renderer_base::class);
+        $items = navigation::custom_items($output);
+        $this->assertSame('Accessibility', $items[0]['text']);
+        $this->assertSame('Child', $items[0]['children'][0]['text']);
     }
 
     /**
