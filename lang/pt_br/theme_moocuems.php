@@ -117,3 +117,6 @@ $string['footercolumndefault3'] = 'Informações';
 $string['footerlinklabel'] = 'Link {$a}: texto';
 $string['footerlinkurl'] = 'Link {$a}: endereço';
 $string['footerlinksdesc'] = 'Preencha texto e endereço para exibir cada link. Use endereços completos HTTP(S), caminhos iniciados por / ou âncoras iniciadas por #.';
+$string['customcsssettings'] = 'CSS personalizado';
+$string['customcss'] = 'CSS personalizado';
+$string['customcssdesc'] = 'Adicione regras CSS ou SCSS incluídas após os estilos do tema. Deixe este campo vazio para manter a aparência padrão.';

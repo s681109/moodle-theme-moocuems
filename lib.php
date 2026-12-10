@@ -48,7 +48,7 @@ function theme_moocuems_get_pre_scss($theme): string {
  * @return string
  */
 function theme_moocuems_get_extra_scss($theme): string {
-    return '';
+    return $theme->settings->scss ?? '';
 }
 
 /**

@@ -117,3 +117,6 @@ $string['footercolumndefault3'] = 'Information';
 $string['footerlinklabel'] = 'Link {$a}: text';
 $string['footerlinkurl'] = 'Link {$a}: address';
 $string['footerlinksdesc'] = 'Provide text and an address to show each link. Use absolute HTTP(S) URLs, paths beginning with / or anchors beginning with #.';
+$string['customcsssettings'] = 'Custom CSS';
+$string['customcss'] = 'Custom CSS';
+$string['customcssdesc'] = 'Add CSS or SCSS rules included after the theme styles. Leave this field empty to keep the default appearance.';

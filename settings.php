@@ -166,4 +166,19 @@ if ($ADMIN->fulltree) {
         }
     }
     $settings->add($page);
+
+    $page = new admin_settingpage(
+        'theme_moocuems_customcss',
+        get_string('customcsssettings', 'theme_moocuems')
+    );
+    $setting = new admin_setting_scsscode(
+        'theme_moocuems/scss',
+        get_string('customcss', 'theme_moocuems'),
+        get_string('customcssdesc', 'theme_moocuems'),
+        '',
+        PARAM_RAW
+    );
+    $setting->set_updatedcallback('theme_reset_all_caches');
+    $page->add($setting);
+    $settings->add($page);
 }
