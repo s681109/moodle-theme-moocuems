@@ -1023,6 +1023,35 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
     margin: 0;
 }
 
+.theme-moocuems-login .theme-moocuems-loginform__tabs {
+    margin: 0 0 1.5rem;
+    border-bottom-color: var(--moocuems-border, #cbd5d8);
+}
+
+.theme-moocuems-login .theme-moocuems-loginform__tabs .nav-link {
+    color: #264653;
+    font-weight: 600;
+}
+
+.theme-moocuems-login .theme-moocuems-loginform__tabs .nav-link.active {
+    border-color: transparent transparent var(--moocuems-primary, #008b7a);
+    border-bottom-width: 0.25rem;
+    color: var(--moocuems-primary, #008b7a);
+}
+
+.theme-moocuems-login .theme-moocuems-loginform__panes {
+    min-height: 18rem;
+}
+
+.theme-moocuems-login .theme-moocuems-loginform .login-heading {
+    margin-bottom: 1rem;
+}
+
+.theme-moocuems-login .theme-moocuems-loginform .login-form,
+.theme-moocuems-login .theme-moocuems-loginform .login-instructions {
+    max-width: none;
+}
+
 .theme-moocuems-login #page-footer {
     position: relative;
     z-index: 1;
