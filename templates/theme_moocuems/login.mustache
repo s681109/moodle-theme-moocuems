@@ -4,24 +4,23 @@
 <body {{{ bodyattributes }}}>
 {{> core/local/toast/wrapper}}
 
-<div id="page-wrapper">
+<div id="page-wrapper" class="theme-moocuems-login__page">
     {{{ output.standard_top_of_body_html }}}
-    <div id="page" class="container-fluid pt-5 mt-0">
-        <div id="page-content" class="row">
-            <div id="region-main-box" class="col-12">
-                <div id="region-main" class="col-12 h-100">
-                    <div class="login-wrapper">
-                        <div class="login-container">
-                            <a class="moocuems-login-home" href="{{homeurl}}" aria-label="{{#str}}home, core{{/str}}" style="width: 5rem; height: 5rem; font-size: 2.25rem;">
-                                <i class="fa fa-home" aria-hidden="true"></i>
-                            </a>
-                            {{{ output.main_content }}}
-                        </div>
-                    </div>
-                </div>
+    <div class="theme-moocuems-login__background" aria-hidden="true"{{#loginbackgroundurl}} style="background-image: url('{{loginbackgroundurl}}');"{{/loginbackgroundurl}}></div>
+    <main id="page" class="theme-moocuems-login__main">
+        <div id="page-content" class="theme-moocuems-login__card">
+            <a class="theme-moocuems-login__home" href="{{homeurl}}" aria-label="{{#str}}home, core{{/str}}">
+                <i class="fa fa-home" aria-hidden="true"></i>
+            </a>
+            {{#loginlogourl}}
+                <img class="theme-moocuems-login__logo" src="{{loginlogourl}}" alt="{{loginlogoalt}}">
+            {{/loginlogourl}}
+            <p class="theme-moocuems-login__intro">{{loginintro}}</p>
+            <div id="region-main" class="theme-moocuems-login__content">
+                {{{ output.main_content }}}
             </div>
         </div>
-    </div>
+    </main>
     {{> theme_boost/footer }}
 </div>
 
