@@ -940,9 +940,13 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
     background: #123d39;
 }
 
+.theme-moocuems-login #page {
+    background: transparent;
+}
+
 .theme-moocuems-login .theme-moocuems-login__background {
     position: fixed;
-    z-index: -2;
+    z-index: 0;
     inset: 0;
     background-color: #123d39;
     background-position: center;
@@ -959,7 +963,7 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
 
 .theme-moocuems-login .theme-moocuems-login__main {
     position: relative;
-    z-index: 0;
+    z-index: 1;
     display: flex;
     flex: 1 0 auto;
     align-items: center;
@@ -1056,17 +1060,6 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
 .theme-moocuems-login .theme-moocuems-loginform .login-signup,
 .theme-moocuems-login .theme-moocuems-loginform #guestlogin {
     margin-bottom: 1.25rem;
-}
-
-.theme-moocuems-login #page-footer {
-    position: relative;
-    z-index: 1;
-    background: transparent !important;
-}
-
-.theme-moocuems-login #page-footer .btn-footer-popover,
-.theme-moocuems-login #page-footer .btn-footer-communication {
-    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.2);
 }
 
 @media (max-width: 575.98px) {
