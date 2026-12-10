@@ -167,6 +167,43 @@ if ($ADMIN->fulltree) {
     }
     $settings->add($page);
 
+    $page = new admin_settingpage('theme_moocuems_login', get_string('loginsettings', 'theme_moocuems'));
+    $loginbackground = new admin_setting_configstoredfile(
+        'theme_moocuems/loginbackground',
+        get_string('loginbackground', 'theme_moocuems'),
+        get_string('loginbackgrounddesc', 'theme_moocuems'),
+        'loginbackground',
+        0,
+        $imageoptions
+    );
+    $loginbackground->set_updatedcallback('theme_reset_all_caches');
+    $page->add($loginbackground);
+    $loginlogo = new admin_setting_configstoredfile(
+        'theme_moocuems/loginlogo',
+        get_string('loginlogo', 'theme_moocuems'),
+        get_string('loginlogodesc', 'theme_moocuems'),
+        'loginlogo',
+        0,
+        $imageoptions
+    );
+    $loginlogo->set_updatedcallback('theme_reset_all_caches');
+    $page->add($loginlogo);
+    $page->add(new admin_setting_configtext(
+        'theme_moocuems/loginlogoalt',
+        get_string('loginlogoalt', 'theme_moocuems'),
+        get_string('loginlogoaltdesc', 'theme_moocuems'),
+        get_string('configtitle', 'theme_moocuems'),
+        PARAM_TEXT
+    ));
+    $page->add(new admin_setting_configtext(
+        'theme_moocuems/loginintro',
+        get_string('loginintro', 'theme_moocuems'),
+        get_string('loginintrodesc', 'theme_moocuems'),
+        get_string('defaultloginintro', 'theme_moocuems'),
+        PARAM_TEXT
+    ));
+    $settings->add($page);
+
     $page = new admin_settingpage(
         'theme_moocuems_customcss',
         get_string('customcsssettings', 'theme_moocuems')

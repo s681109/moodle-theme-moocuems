@@ -9,10 +9,26 @@ defined('MOODLE_INTERNAL') || die();
  * @package theme_moocuems
  */
 
+$loginlogo = \theme_moocuems\local\editorial::file_url('loginlogo');
+if ($loginlogo === '') {
+    $logo = $OUTPUT->get_logo_url(null, 260);
+    $loginlogo = $logo ? $logo->out(false) : '';
+}
+
 $templatecontext = [
     'output' => $OUTPUT,
     'bodyattributes' => $OUTPUT->body_attributes(['theme-moocuems-login']),
     'homeurl' => (new moodle_url('/'))->out(false),
+    'loginbackgroundurl' => \theme_moocuems\local\editorial::file_url('loginbackground'),
+    'loginlogourl' => $loginlogo,
+    'loginlogoalt' => \theme_moocuems\local\editorial::text(
+        'loginlogoalt',
+        get_string('configtitle', 'theme_moocuems')
+    ),
+    'loginintro' => \theme_moocuems\local\editorial::text(
+        'loginintro',
+        get_string('defaultloginintro', 'theme_moocuems')
+    ),
 ];
 
 echo $OUTPUT->render_from_template('theme_moocuems/login', $templatecontext);

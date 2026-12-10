@@ -117,7 +117,7 @@ function theme_moocuems_extend_signup_form(MoodleQuickForm $mform): void {
  */
 function theme_moocuems_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload,
         array $options = []): bool {
-    $allowedfileareas = ['logo', 'compactlogo', 'favicon', 'heroimage', 'footerlogo'];
+    $allowedfileareas = ['logo', 'compactlogo', 'favicon', 'heroimage', 'footerlogo', 'loginbackground', 'loginlogo'];
     if ($context->contextlevel !== CONTEXT_SYSTEM || !in_array($filearea, $allowedfileareas, true)) {
         send_file_not_found();
     }
