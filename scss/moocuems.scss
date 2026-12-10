@@ -1028,6 +1028,14 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
     margin: 0;
 }
 
+.theme-moocuems-login .theme-moocuems-loginform {
+    margin: 0 -1rem;
+    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.42);
+}
+
 .theme-moocuems-login .theme-moocuems-loginform__tabs {
     margin: 0 0 1.5rem;
     border-bottom-color: var(--moocuems-border, #cbd5d8);
@@ -1045,7 +1053,7 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
 }
 
 .theme-moocuems-login .theme-moocuems-loginform__panes {
-    min-height: 18rem;
+    min-height: 19rem;
 }
 
 .theme-moocuems-login .theme-moocuems-loginform .login-heading {
@@ -1075,5 +1083,10 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
 
     .theme-moocuems-login .theme-moocuems-login__intro {
         font-size: 1rem;
+    }
+
+    .theme-moocuems-login .theme-moocuems-loginform {
+        margin-inline: -0.5rem;
+        padding: 0.75rem;
     }
 }
