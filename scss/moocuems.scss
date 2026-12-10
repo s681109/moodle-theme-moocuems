@@ -974,7 +974,7 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
     padding: clamp(1.5rem, 4vw, 3rem);
     border: 1px solid rgba(255, 255, 255, 0.5);
     border-radius: 1rem;
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.76);
     box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.3);
     backdrop-filter: blur(8px);
 }
@@ -1013,9 +1013,10 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
 
 .theme-moocuems-login .theme-moocuems-login__intro {
     max-width: 46rem;
-    margin: 0 0 1.25rem;
+    margin: 0 auto 1.25rem;
     color: #1f2937;
     font-size: 1.125rem;
+    text-align: center;
 }
 
 .theme-moocuems-login .theme-moocuems-login__content .login-container {
@@ -1050,6 +1051,11 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
 .theme-moocuems-login .theme-moocuems-loginform .login-form,
 .theme-moocuems-login .theme-moocuems-loginform .login-instructions {
     max-width: none;
+}
+
+.theme-moocuems-login .theme-moocuems-loginform .login-signup,
+.theme-moocuems-login .theme-moocuems-loginform #guestlogin {
+    margin-bottom: 1.25rem;
 }
 
 .theme-moocuems-login #page-footer {
