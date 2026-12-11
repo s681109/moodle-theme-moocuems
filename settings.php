@@ -157,7 +157,7 @@ if ($ADMIN->fulltree) {
         $page->add(new admin_setting_configtext('theme_moocuems/footercolumn' . $column . 'title',
             get_string('footercolumntitle', 'theme_moocuems', $column), '',
             get_string('footercolumndefault' . $column, 'theme_moocuems'), PARAM_TEXT));
-        for ($position = 1; $position <= 5; $position++) {
+        for ($position = 1; $position <= 10; $position++) {
             $name = 'theme_moocuems/footer' . $column . 'link' . $position;
             $page->add(new admin_setting_configtext($name . 'label',
                 get_string('footerlinklabel', 'theme_moocuems', $position), '', '', PARAM_TEXT));
