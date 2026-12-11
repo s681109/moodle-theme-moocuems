@@ -1070,6 +1070,13 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
     margin-bottom: 1.25rem;
 }
 
+.theme-moocuems-login#page-login-signup .theme-moocuems-login__content form.mform {
+    margin: 0 -1rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border-radius: 1rem;
+    background: #fff;
+}
+
 @media (max-width: 575.98px) {
     .theme-moocuems-login .theme-moocuems-login__card {
         padding: 1.25rem;
@@ -1088,5 +1095,10 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
     .theme-moocuems-login .theme-moocuems-loginform {
         margin-inline: -0.5rem;
         padding: 0.75rem;
+    }
+
+    .theme-moocuems-login#page-login-signup .theme-moocuems-login__content form.mform {
+        margin-inline: -0.5rem;
+        padding: 1rem;
     }
 }
