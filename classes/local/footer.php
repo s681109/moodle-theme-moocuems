@@ -16,7 +16,7 @@ final class footer {
                 continue;
             }
             $links = [];
-            for ($position = 1; $position <= 5; $position++) {
+            for ($position = 1; $position <= 10; $position++) {
                 $name = 'footer' . $column . 'link' . $position;
                 $label = editorial::text($name . 'label');
                 $url = editorial::text($name . 'url');
