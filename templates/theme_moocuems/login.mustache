@@ -15,7 +15,12 @@
             {{#loginlogourl}}
                 <img class="theme-moocuems-login__logo" src="{{loginlogourl}}" alt="{{loginlogoalt}}">
             {{/loginlogourl}}
-            <p class="theme-moocuems-login__intro">{{loginintro}}</p>
+            {{#loginintroisheading}}
+                <h1 class="theme-moocuems-login__intro theme-moocuems-login__intro--heading">{{loginintro}}</h1>
+            {{/loginintroisheading}}
+            {{^loginintroisheading}}
+                <p class="theme-moocuems-login__intro">{{loginintro}}</p>
+            {{/loginintroisheading}}
             <div id="region-main" class="theme-moocuems-login__content">
                 {{{ output.main_content }}}
             </div>
