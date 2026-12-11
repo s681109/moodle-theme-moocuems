@@ -1081,6 +1081,10 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
     padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem) 0;
     border-radius: 1rem 1rem 0 0;
     background: #fff;
+    color: var(--moocuems-primary, #008b7a);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    letter-spacing: 0.01em;
 }
 
 .theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform {
@@ -1097,25 +1101,33 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
     background: #fff;
 }
 
-.theme-moocuems-login#page-login-forgot_password .theme-moocuems-login__content .generalbox.boxwidthnormal.boxaligncenter {
-    max-width: none;
+.theme-moocuems-login#page-login-forgot_password .theme-moocuems-login__recovery-panel {
     margin: 0 -1rem;
-    padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem) 0;
-    border: 0;
-    border-radius: 1rem 1rem 0 0;
+    border-radius: 1rem;
     background: #fff;
 }
 
 .theme-moocuems-login#page-login-forgot_password .theme-moocuems-login__intro--heading {
-    margin: 0.75rem auto 1.5rem;
+    margin: 0;
+    padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem) 0;
     color: var(--moocuems-primary, #008b7a);
     font-size: clamp(1.5rem, 3vw, 2rem);
     font-weight: 700;
     letter-spacing: 0.01em;
+    text-align: left;
+}
+
+.theme-moocuems-login#page-login-forgot_password .theme-moocuems-login__content .generalbox.boxwidthnormal.boxaligncenter {
+    max-width: none;
+    margin: 0;
+    padding: 1.5rem clamp(1.25rem, 3vw, 2.5rem) 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
 }
 
 .theme-moocuems-login#page-login-forgot_password .theme-moocuems-login__content form.mform {
-    margin: 0 -1rem;
+    margin: 0;
     padding: 1.5rem clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem);
     border-radius: 0 0 1rem 1rem;
     background: #fff;
@@ -1158,17 +1170,21 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
         padding: 1rem;
     }
 
-    .theme-moocuems-login#page-login-forgot_password .theme-moocuems-login__content .generalbox.boxwidthnormal.boxaligncenter {
+    .theme-moocuems-login#page-login-forgot_password .theme-moocuems-login__recovery-panel {
         margin-inline: -0.5rem;
-        padding: 1rem 1rem 0;
     }
 
     .theme-moocuems-login#page-login-forgot_password .theme-moocuems-login__intro--heading {
-        margin: 0.5rem auto 1rem;
+        padding: 1rem 1rem 0;
+    }
+
+    .theme-moocuems-login#page-login-forgot_password .theme-moocuems-login__content .generalbox.boxwidthnormal.boxaligncenter {
+        margin: 0;
+        padding: 1rem 1rem 0;
     }
 
     .theme-moocuems-login#page-login-forgot_password .theme-moocuems-login__content form.mform {
-        margin-inline: -0.5rem;
+        margin: 0;
         padding: 1rem;
     }
 }
