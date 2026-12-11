@@ -13,16 +13,16 @@
 
     <ul class="nav nav-tabs theme-moocuems-loginform__tabs" role="tablist">
         <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="moocuems-login-tab" data-bs-toggle="tab" data-bs-target="#moocuems-login-pane" type="button" role="tab" aria-controls="moocuems-login-pane" aria-selected="true">{{#str}}loginaccount, theme_moocuems{{/str}}</button>
+            <button class="nav-link active" id="moocuems-login-tab" data-toggle="tab" data-target="#moocuems-login-pane" type="button" role="tab" aria-controls="moocuems-login-pane" aria-selected="true">{{#str}}loginaccount, theme_moocuems{{/str}}</button>
         </li>
         {{#cansignup}}
             <li class="nav-item" role="presentation">
-                <button class="nav-link" id="moocuems-signup-tab" data-bs-toggle="tab" data-bs-target="#moocuems-signup-pane" type="button" role="tab" aria-controls="moocuems-signup-pane" aria-selected="false">{{#str}}createaccount, theme_moocuems{{/str}}</button>
+                <button class="nav-link" id="moocuems-signup-tab" data-toggle="tab" data-target="#moocuems-signup-pane" type="button" role="tab" aria-controls="moocuems-signup-pane" aria-selected="false">{{#str}}createaccount, theme_moocuems{{/str}}</button>
             </li>
         {{/cansignup}}
         {{#canloginasguest}}
             <li class="nav-item" role="presentation">
-                <button class="nav-link" id="moocuems-guest-tab" data-bs-toggle="tab" data-bs-target="#moocuems-guest-pane" type="button" role="tab" aria-controls="moocuems-guest-pane" aria-selected="false">{{#str}}guestaccess, theme_moocuems{{/str}}</button>
+                <button class="nav-link" id="moocuems-guest-tab" data-toggle="tab" data-target="#moocuems-guest-pane" type="button" role="tab" aria-controls="moocuems-guest-pane" aria-selected="false">{{#str}}guestaccess, theme_moocuems{{/str}}</button>
             </li>
         {{/canloginasguest}}
     </ul>
