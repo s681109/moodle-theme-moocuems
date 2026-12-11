@@ -55,6 +55,7 @@ $string['loginlogoaltdesc'] = 'Descreva a marca do login para pessoas que utiliz
 $string['loginintro'] = 'Introdução do login';
 $string['loginintrodesc'] = 'Mensagem em texto simples apresentada acima das opções nativas de login do Moodle.';
 $string['defaultloginintro'] = 'Escolha uma das opções abaixo para acessar este site.';
+$string['recoverpassword'] = 'Recuperar senha';
 $string['mainnavigation'] = 'Navegação principal';
 $string['logo'] = 'Marca completa';
 $string['logodesc'] = 'Marca institucional opcional usada no cabeçalho.';

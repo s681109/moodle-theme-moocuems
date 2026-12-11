@@ -15,6 +15,8 @@ if ($loginlogo === '') {
     $loginlogo = $logo ? $logo->out(false) : '';
 }
 
+$ispasswordrecovery = $PAGE->url->get_path() === '/login/forgot_password.php';
+
 $templatecontext = [
     'output' => $OUTPUT,
     'bodyattributes' => $OUTPUT->body_attributes(['theme-moocuems-login']),
@@ -25,10 +27,13 @@ $templatecontext = [
         'loginlogoalt',
         get_string('configtitle', 'theme_moocuems')
     ),
-    'loginintro' => \theme_moocuems\local\editorial::text(
-        'loginintro',
-        get_string('defaultloginintro', 'theme_moocuems')
-    ),
+    'loginintro' => $ispasswordrecovery ?
+        get_string('recoverpassword', 'theme_moocuems') :
+        \theme_moocuems\local\editorial::text(
+            'loginintro',
+            get_string('defaultloginintro', 'theme_moocuems')
+        ),
+    'loginintroisheading' => $ispasswordrecovery,
 ];
 
 echo $OUTPUT->render_from_template('theme_moocuems/login', $templatecontext);

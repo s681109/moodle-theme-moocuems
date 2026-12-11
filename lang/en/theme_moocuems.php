@@ -55,6 +55,7 @@ $string['loginlogoaltdesc'] = 'Describe the login logo for people using assistiv
 $string['loginintro'] = 'Login introduction';
 $string['loginintrodesc'] = 'Plain-text message displayed above the native Moodle login options.';
 $string['defaultloginintro'] = 'Choose one of the options below to access this site.';
+$string['recoverpassword'] = 'Recover password';
 $string['mainnavigation'] = 'Main navigation';
 $string['logo'] = 'Full logo';
 $string['logodesc'] = 'Optional institutional logo used in the header.';
