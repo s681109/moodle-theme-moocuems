@@ -15,19 +15,23 @@
             {{#loginlogourl}}
                 <img class="theme-moocuems-login__logo" src="{{loginlogourl}}" alt="{{loginlogoalt}}">
             {{/loginlogourl}}
-            {{#loginintroisheading}}
-                <div class="theme-moocuems-login__recovery-panel">
-                <h1 class="theme-moocuems-login__intro theme-moocuems-login__intro--heading">{{loginintro}}</h1>
-            {{/loginintroisheading}}
-            {{^loginintroisheading}}
-                <p class="theme-moocuems-login__intro">{{loginintro}}</p>
-            {{/loginintroisheading}}
+            {{#showloginintro}}
+                {{#loginintroisheading}}
+                    <div class="theme-moocuems-login__recovery-panel">
+                    <h1 class="theme-moocuems-login__intro theme-moocuems-login__intro--heading">{{loginintro}}</h1>
+                {{/loginintroisheading}}
+                {{^loginintroisheading}}
+                    <p class="theme-moocuems-login__intro">{{loginintro}}</p>
+                {{/loginintroisheading}}
+            {{/showloginintro}}
             <div id="region-main" class="theme-moocuems-login__content">
                 {{{ output.main_content }}}
             </div>
-            {{#loginintroisheading}}
-                </div>
-            {{/loginintroisheading}}
+            {{#showloginintro}}
+                {{#loginintroisheading}}
+                    </div>
+                {{/loginintroisheading}}
+            {{/showloginintro}}
         </div>
     </main>
     {{{ output.standard_end_of_body_html }}}
