@@ -1097,6 +1097,22 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
     background: #fff;
 }
 
+.theme-moocuems-login#page-login-forgot_password .theme-moocuems-login__content .generalbox.boxwidthnormal.boxaligncenter {
+    max-width: none;
+    margin: 0 -1rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem) 0;
+    border: 0;
+    border-radius: 1rem 1rem 0 0;
+    background: #fff;
+}
+
+.theme-moocuems-login#page-login-forgot_password .theme-moocuems-login__content form.mform {
+    margin: 0 -1rem;
+    padding: 1.5rem clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem);
+    border-radius: 0 0 1rem 1rem;
+    background: #fff;
+}
+
 @media (max-width: 575.98px) {
     .theme-moocuems-login .theme-moocuems-login__card {
         padding: 1.25rem;
@@ -1130,6 +1146,16 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
     }
 
     .theme-moocuems-login#page-login-signup .theme-moocuems-login__content > form.mform {
+        margin-inline: -0.5rem;
+        padding: 1rem;
+    }
+
+    .theme-moocuems-login#page-login-forgot_password .theme-moocuems-login__content .generalbox.boxwidthnormal.boxaligncenter {
+        margin-inline: -0.5rem;
+        padding: 1rem 1rem 0;
+    }
+
+    .theme-moocuems-login#page-login-forgot_password .theme-moocuems-login__content form.mform {
         margin-inline: -0.5rem;
         padding: 1rem;
     }
