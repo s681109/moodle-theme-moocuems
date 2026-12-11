@@ -16,6 +16,7 @@ if ($loginlogo === '') {
 }
 
 $ispasswordrecovery = $PAGE->url->get_path() === '/login/forgot_password.php';
+$issignuppage = $PAGE->url->get_path() === '/login/signup.php';
 
 $templatecontext = [
     'output' => $OUTPUT,
@@ -34,6 +35,7 @@ $templatecontext = [
             get_string('defaultloginintro', 'theme_moocuems')
         ),
     'loginintroisheading' => $ispasswordrecovery,
+    'showloginintro' => !$issignuppage,
 ];
 
 echo $OUTPUT->render_from_template('theme_moocuems/login', $templatecontext);
