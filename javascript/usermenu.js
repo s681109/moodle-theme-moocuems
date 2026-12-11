@@ -37,4 +37,33 @@
         if (event.target.matches('[data-moocuems-editing-switch]')) {
             event.target.form.submit();
         }
-    });}());
+    });
+
+    document.addEventListener('click', function(event) {
+        var tab = event.target.closest('[data-moocuems-login-tab]');
+        if (!tab) {
+            return;
+        }
+
+        var tablist = tab.closest('.theme-moocuems-loginform__tabs');
+        var target = document.querySelector(tab.getAttribute('data-target'));
+        if (!tablist || !target) {
+            return;
+        }
+
+        event.preventDefault();
+        tablist.querySelectorAll('[role="tab"]').forEach(function(item) {
+            item.classList.remove('active');
+            item.setAttribute('aria-selected', 'false');
+            item.tabIndex = -1;
+        });
+        tab.closest('.theme-moocuems-loginform').querySelectorAll('.tab-pane').forEach(function(pane) {
+            pane.classList.remove('active', 'show');
+        });
+
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        tab.tabIndex = 0;
+        target.classList.add('active', 'show');
+    });
+}());
