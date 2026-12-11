@@ -34,6 +34,7 @@ test('authenticated administrator can open the user menu', async ({ page }) => {
 
     for (const route of ['/my/', '/local/catalogo_publico/index.php']) {
         await page.goto(route);
+        await page.evaluate(() => new Promise(resolve => require(['theme_boost/loader'], resolve)));
 
         const internalMenu = page.locator('[data-region="usermenu"]');
         const internalTrigger = internalMenu.locator('#user-menu-toggle');
