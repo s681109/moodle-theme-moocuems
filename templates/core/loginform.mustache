@@ -74,7 +74,10 @@
         {{#cansignup}}
             <section class="tab-pane fade" id="moocuems-signup-pane" role="tabpanel" aria-labelledby="moocuems-signup-tab" tabindex="0">
                 <h2 class="login-heading h3">{{#str}}firsttime{{/str}}</h2>
-                {{#hasinstructions}}<div class="login-instructions mb-3">{{{instructions}}}</div>{{/hasinstructions}}
+                <div class="login-instructions mb-3">
+                    <p class="mb-1">{{#str}}signupinstructionsfirst, theme_moocuems{{/str}}</p>
+                    <p class="mb-0">{{#str}}signupinstructionssecond, theme_moocuems{{/str}}</p>
+                </div>
                 <div class="login-signup"><a class="btn btn-primary" href="{{signupurl}}">{{#str}}startsignup{{/str}}</a></div>
             </section>
         {{/cansignup}}
@@ -82,6 +85,10 @@
         {{#canloginasguest}}
             <section class="tab-pane fade" id="moocuems-guest-pane" role="tabpanel" aria-labelledby="moocuems-guest-tab" tabindex="0">
                 <h2 class="login-heading h3">{{#str}}someallowguest{{/str}}</h2>
+                <div class="login-instructions mb-3">
+                    <p class="mb-1">{{#str}}guestinstructionsfirst, theme_moocuems{{/str}}</p>
+                    <p class="mb-0">{{#str}}guestinstructionssecond, theme_moocuems{{/str}}</p>
+                </div>
                 <form action="{{loginurl}}" method="post" id="guestlogin">
                     <input type="hidden" name="logintoken" value="{{logintoken}}">
                     <input type="hidden" name="username" value="guest">
