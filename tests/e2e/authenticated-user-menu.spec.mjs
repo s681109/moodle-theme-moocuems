@@ -31,4 +31,15 @@ test('authenticated administrator can open the user menu', async ({ page }) => {
 
     await page.keyboard.press('Escape');
     await expect(menu).not.toHaveAttribute('open', '');
+
+    for (const route of ['/my/', '/local/catalogo_publico/index.php']) {
+        await page.goto(route);
+
+        const internalMenu = page.locator('[data-region="usermenu"]');
+        const internalTrigger = internalMenu.locator('#user-menu-toggle');
+        await expect(internalTrigger).toHaveAttribute('data-bs-toggle', 'dropdown');
+        await internalTrigger.click();
+        await expect(internalMenu.locator('#user-action-menu.dropdown-menu.show')).toBeVisible();
+        await expect(internalMenu.locator('#user-action-menu')).toContainText('Sair');
+    }
 });
