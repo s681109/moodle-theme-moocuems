@@ -29,7 +29,8 @@
                     <div id="theme-moocuems-signup-groups" hidden
                         data-credentials="{{signupcredentialstitle}}"
                         data-details="{{signupdetailstitle}}"
-                        data-other-fields="{{signupotherfieldstitle}}"></div>
+                        data-other-fields="{{signupotherfieldstitle}}"
+                        {{#showemailhelp}}data-email-help="{{emailhelptext}}"{{/showemailhelp}}></div>
                 {{/showsignupgroups}}
                 {{{ output.main_content }}}
             </div>
