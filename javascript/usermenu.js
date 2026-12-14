@@ -10,6 +10,30 @@
 
     var selector = '[data-region="usermenu"], [data-region="secondary-navigation"]';
 
+    /** Adds a configurable, accessible description to the sign-up e-mail field. */
+    var addEmailHelp = function(configuration, form) {
+        var email = form.querySelector('#id_email');
+        var helptext = configuration.dataset.emailHelp;
+
+        if (!email || !helptext || document.getElementById('theme-moocuems-email-help')) {
+            return;
+        }
+
+        var container = email.closest('.felement');
+        if (!container) {
+            return;
+        }
+
+        var help = document.createElement('p');
+        var describedby = email.getAttribute('aria-describedby') || '';
+
+        help.className = 'theme-moocuems-signup-email-help';
+        help.id = 'theme-moocuems-email-help';
+        help.textContent = helptext;
+        email.setAttribute('aria-describedby', (describedby + ' ' + help.id).trim());
+        container.appendChild(help);
+    };
+
     /**
      * Adds accessible visual sections to the native Moodle sign-up form.
      * The form controls themselves remain Moodle-owned and are only moved
@@ -22,6 +46,8 @@
         if (!configuration || !form || form.dataset.moocuemsSignupGroups === 'true') {
             return;
         }
+
+        addEmailHelp(configuration, form);
 
         var groups = [
             {

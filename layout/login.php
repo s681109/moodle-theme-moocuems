@@ -40,6 +40,11 @@ $templatecontext = [
     'signupcredentialstitle' => get_string('signupcredentials', 'theme_moocuems'),
     'signupdetailstitle' => get_string('signupdetails', 'theme_moocuems'),
     'signupotherfieldstitle' => get_string('signupotherfields', 'theme_moocuems'),
+    'showemailhelp' => $issignuppage && \theme_moocuems\local\editorial::enabled('showemailhelp'),
+    'emailhelptext' => \theme_moocuems\local\editorial::text(
+        'emailhelptext',
+        get_string('defaultemailhelptext', 'theme_moocuems')
+    ),
 ];
 
 echo $OUTPUT->render_from_template('theme_moocuems/login', $templatecontext);

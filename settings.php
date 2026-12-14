@@ -202,6 +202,19 @@ if ($ADMIN->fulltree) {
         get_string('defaultloginintro', 'theme_moocuems'),
         PARAM_TEXT
     ));
+    $page->add(new admin_setting_configcheckbox(
+        'theme_moocuems/showemailhelp',
+        get_string('showemailhelp', 'theme_moocuems'),
+        '',
+        1
+    ));
+    $page->add(new admin_setting_configtext(
+        'theme_moocuems/emailhelptext',
+        get_string('emailhelptext', 'theme_moocuems'),
+        get_string('emailhelptextdesc', 'theme_moocuems'),
+        get_string('defaultemailhelptext', 'theme_moocuems'),
+        PARAM_TEXT
+    ));
     $settings->add($page);
 
     $page = new admin_settingpage(

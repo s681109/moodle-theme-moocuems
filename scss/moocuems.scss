@@ -1145,6 +1145,15 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
     margin-bottom: 0;
 }
 
+.theme-moocuems-login#page-login-signup .theme-moocuems-signup-email-help {
+    width: 100%;
+    max-width: 26rem;
+    margin: 0.5rem 0 0;
+    color: var(--bs-secondary-color, #5c6770);
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
 // Moodle profile categories are native collapsible fieldsets. Match their
 // heading treatment to the theme-owned signup groups without changing the
 // collapse control or the form fields inside the category.
