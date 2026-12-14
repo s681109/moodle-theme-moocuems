@@ -2,6 +2,8 @@
 // This file is part of Moodle - http://moodle.org/
 
 $string['catalog'] = 'Cursos';
+$string['cataloglinktext'] = 'Texto do link do catálogo';
+$string['cataloglinktextdesc'] = 'Rótulo em texto simples exibido para o link do catálogo público na navegação principal.';
 $string['catalogurl'] = 'URL do catálogo público';
 $string['backtocatalog'] = 'Voltar ao catálogo';
 $string['catalogurldesc'] = 'URL relativa do plugin reutilizável de catálogo público.';
@@ -135,6 +137,8 @@ $string['footerlogoalt'] = 'Texto alternativo da marca do rodapé';
 $string['footerlogodefaultalt'] = 'UEMS Virtual';
 $string['footercolumn'] = 'Coluna de links {$a}';
 $string['showfootercolumn'] = 'Exibir coluna de links {$a}';
+$string['showcataloglink'] = 'Exibir link do catálogo público';
+$string['showcataloglinkdesc'] = 'Exibe o link do catálogo público na navegação principal.';
 $string['footercolumntitle'] = 'Título da coluna {$a}';
 $string['footercolumndefault1'] = 'Cursos';
 $string['footercolumndefault2'] = 'Institucional';

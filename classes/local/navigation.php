@@ -27,12 +27,14 @@ final class navigation {
     public static function items(bool $isloggedin): array {
         global $CFG;
 
-        $items = [
-            [
-                'label' => get_string('catalog', 'theme_moocuems'),
+        $items = [];
+
+        if (editorial::enabled('showcataloglink')) {
+            $items[] = [
+                'label' => editorial::text('cataloglinktext', get_string('catalog', 'theme_moocuems')),
                 'url' => self::catalog_url(),
-            ],
-        ];
+            ];
+        }
 
         if ($isloggedin && has_capability('moodle/site:config', \context_system::instance())) {
             $items[] = [
