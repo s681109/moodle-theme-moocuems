@@ -22,6 +22,19 @@ if ($ADMIN->fulltree) {
         get_string('configtitle', 'theme_moocuems')
     );
     $page = new admin_settingpage('theme_moocuems_navigation', get_string('navigationsettings', 'theme_moocuems'));
+    $page->add(new admin_setting_configcheckbox(
+        'theme_moocuems/showcataloglink',
+        get_string('showcataloglink', 'theme_moocuems'),
+        get_string('showcataloglinkdesc', 'theme_moocuems'),
+        1
+    ));
+    $page->add(new admin_setting_configtext(
+        'theme_moocuems/cataloglinktext',
+        get_string('cataloglinktext', 'theme_moocuems'),
+        get_string('cataloglinktextdesc', 'theme_moocuems'),
+        get_string('catalog', 'theme_moocuems'),
+        PARAM_TEXT
+    ));
     $page->add(new admin_setting_configtext(
         'theme_moocuems/catalogurl',
         get_string('catalogurl', 'theme_moocuems'),
