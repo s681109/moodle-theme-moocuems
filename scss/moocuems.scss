@@ -1107,6 +1107,73 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
     background: #fff;
 }
 
+// Keep Moodle's native signup form and profile fields, while presenting its
+// existing sections in a compact, scannable two-column layout on larger screens.
+.theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform {
+    max-width: 52rem;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform fieldset {
+    margin-bottom: 1.5rem;
+    padding: 0 0 1.25rem;
+    border: 0;
+    border-bottom: 1px solid var(--moocuems-border, #cbd5d8);
+}
+
+.theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform fieldset:last-of-type {
+    margin-bottom: 0;
+}
+
+.theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform fieldset > legend,
+.theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform .fheader {
+    width: 100%;
+    margin: 1.5rem 0 1rem;
+    padding: 0 0 0.5rem;
+    border-bottom: 2px solid var(--moocuems-primary, #008b7a);
+    color: var(--moocuems-primary, #008b7a);
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+    font-weight: 700;
+}
+
+@media (min-width: 768px) {
+    .theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform.full-width-labels .fitem.row {
+        display: grid;
+        grid-template-columns: minmax(11rem, 13rem) minmax(0, 1fr);
+        gap: 0.75rem 1.5rem;
+        align-items: start;
+    }
+
+    .theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform.full-width-labels .fitem.row > .col-md-3,
+    .theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform.full-width-labels .fitem.row > .col-md-9 {
+        width: auto;
+        max-width: none;
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform.full-width-labels .fitem.row > .col-md-3 {
+        grid-column: 1;
+        padding-top: calc(0.375rem + 1px);
+    }
+
+    .theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform.full-width-labels .fitem.row > .col-md-9 {
+        grid-column: 2;
+        min-width: 0;
+    }
+
+    .theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform.full-width-labels .fitem.row .form-control,
+    .theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform.full-width-labels .fitem.row .form-select {
+        width: 100%;
+        max-width: 26rem;
+    }
+
+    .theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform.full-width-labels .fitem.row.femptylabel > .col-md-9 {
+        grid-column: 2;
+    }
+}
+
 .theme-moocuems-login#page-login-signup .theme-moocuems-login__content > form.mform {
     margin: 0 -1rem;
     padding: clamp(1.25rem, 3vw, 2.5rem);
