@@ -9,6 +9,106 @@
     'use strict';
 
     var selector = '[data-region="usermenu"], [data-region="secondary-navigation"]';
+
+    /**
+     * Adds accessible visual sections to the native Moodle sign-up form.
+     * The form controls themselves remain Moodle-owned and are only moved
+     * inside semantic section elements for presentation.
+     */
+    var setupSignupGroups = function() {
+        var configuration = document.getElementById('theme-moocuems-signup-groups');
+        var form = document.querySelector('#page-login-signup .signupform form.mform');
+
+        if (!configuration || !form || form.dataset.moocuemsSignupGroups === 'true') {
+            return;
+        }
+
+        var groups = [
+            {
+                title: configuration.dataset.credentials,
+                fields: ['fitem_id_username', 'fitem_id_passwordpolicyinfo', 'fitem_id_password']
+            },
+            {
+                title: configuration.dataset.details,
+                fields: [
+                    'fitem_id_email', 'fitem_id_email2', 'fitem_id_firstname',
+                    'fitem_id_lastname', 'fitem_id_city', 'fitem_id_country'
+                ]
+            }
+        ];
+        var used = {};
+
+        groups.forEach(function(group) {
+            group.fields.forEach(function(id) {
+                used[id] = true;
+            });
+        });
+
+        var otherFields = Array.prototype.filter.call(form.children, function(element) {
+            return element.classList.contains('fitem') &&
+                !element.classList.contains('fitem_actionbuttons') &&
+                !used[element.id];
+        }).map(function(element) {
+            return element.id;
+        });
+
+        if (otherFields.length) {
+            groups.push({
+                title: configuration.dataset.otherFields,
+                fields: otherFields
+            });
+        }
+
+        var preparedGroups = groups.map(function(group) {
+            var fields = group.fields.map(function(id) {
+                return document.getElementById(id);
+            }).filter(function(element) {
+                return element && element.parentElement === form;
+            });
+
+            if (!group.title || !fields.length) {
+                return null;
+            }
+
+            return {
+                fields: fields,
+                title: group.title
+            };
+        }).filter(function(group) {
+            return group !== null;
+        });
+
+        var firstField = Array.prototype.find.call(form.children, function(element) {
+            return element.classList.contains('fitem');
+        });
+
+        preparedGroups.forEach(function(group, index) {
+
+            var section = document.createElement('section');
+            var heading = document.createElement('h2');
+            var headingid = 'theme-moocuems-signup-group-' + index;
+
+            section.className = 'theme-moocuems-signup-group';
+            section.setAttribute('aria-labelledby', headingid);
+            heading.className = 'theme-moocuems-signup-group__title';
+            heading.id = headingid;
+            heading.textContent = group.title;
+            section.appendChild(heading);
+            form.insertBefore(section, firstField);
+            group.section = section;
+        });
+
+        preparedGroups.forEach(function(group) {
+            group.fields.forEach(function(field) {
+                group.section.appendChild(field);
+            });
+        });
+
+        form.dataset.moocuemsSignupGroups = 'true';
+    };
+
+    setupSignupGroups();
+
     var closeOpenMenus = function(except) {
         document.querySelectorAll(selector).forEach(function(menu) {
             if (menu.open && menu !== except) {
