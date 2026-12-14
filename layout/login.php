@@ -36,6 +36,10 @@ $templatecontext = [
         ),
     'loginintroisheading' => $ispasswordrecovery,
     'showloginintro' => !$issignuppage,
+    'showsignupgroups' => $issignuppage,
+    'signupcredentialstitle' => get_string('signupcredentials', 'theme_moocuems'),
+    'signupdetailstitle' => get_string('signupdetails', 'theme_moocuems'),
+    'signupotherfieldstitle' => get_string('signupotherfields', 'theme_moocuems'),
 ];
 
 echo $OUTPUT->render_from_template('theme_moocuems/login', $templatecontext);

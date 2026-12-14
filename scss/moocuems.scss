@@ -1126,6 +1126,25 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
     margin-bottom: 0;
 }
 
+.theme-moocuems-login#page-login-signup .theme-moocuems-signup-group {
+    margin: 0 0 1.5rem;
+    padding: 0 0 1.25rem;
+    border-bottom: 1px solid var(--moocuems-border, #cbd5d8);
+}
+
+.theme-moocuems-login#page-login-signup .theme-moocuems-signup-group__title {
+    margin: 0 0 1rem;
+    padding: 0 0 0.5rem;
+    border-bottom: 2px solid var(--moocuems-primary, #008b7a);
+    color: var(--moocuems-primary, #008b7a);
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+    font-weight: 700;
+}
+
+.theme-moocuems-login#page-login-signup .theme-moocuems-signup-group:last-of-type {
+    margin-bottom: 0;
+}
+
 .theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform fieldset > legend,
 .theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform .fheader {
     width: 100%;

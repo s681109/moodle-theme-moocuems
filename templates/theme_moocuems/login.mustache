@@ -25,6 +25,12 @@
                 {{/loginintroisheading}}
             {{/showloginintro}}
             <div id="region-main" class="theme-moocuems-login__content">
+                {{#showsignupgroups}}
+                    <div id="theme-moocuems-signup-groups" hidden
+                        data-credentials="{{signupcredentialstitle}}"
+                        data-details="{{signupdetailstitle}}"
+                        data-other-fields="{{signupotherfieldstitle}}"></div>
+                {{/showsignupgroups}}
                 {{{ output.main_content }}}
             </div>
             {{#showloginintro}}
