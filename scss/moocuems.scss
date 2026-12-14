@@ -1145,8 +1145,46 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
     margin-bottom: 0;
 }
 
-.theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform fieldset > legend,
-.theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform .fheader {
+// Moodle profile categories are native collapsible fieldsets. Match their
+// heading treatment to the theme-owned signup groups without changing the
+// collapse control or the form fields inside the category.
+.theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform fieldset.collapsible {
+    margin: 0 0 1.5rem;
+    padding: 0 0 1.25rem;
+    border: 0;
+    border-bottom: 1px solid var(--moocuems-border, #cbd5d8);
+}
+
+.theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform fieldset.collapsible > .d-flex {
+    margin-bottom: 1rem !important;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--moocuems-primary, #008b7a);
+}
+
+.theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform fieldset.collapsible h3 {
+    flex: 1;
+    margin: 0;
+    color: var(--moocuems-primary, #008b7a);
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform fieldset.collapsible .ftoggler {
+    flex: 1;
+    min-width: 0;
+}
+
+.theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform fieldset.collapsible .fheader {
+    margin-right: 0.25rem !important;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--moocuems-primary, #008b7a);
+}
+
+.theme-moocuems-login#page-login-signup .theme-moocuems-login__content .signupform form.mform fieldset > legend {
     width: 100%;
     margin: 1.5rem 0 1rem;
     padding: 0 0 0.5rem;
