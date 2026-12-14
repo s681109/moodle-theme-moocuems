@@ -61,6 +61,11 @@
 
         if (nativeOtherCategory) {
             var nativeOtherContainer = nativeOtherCategory.querySelector('.fcontainer.collapseable');
+            var nativeOtherToggle = nativeOtherCategory.querySelector('.fheader[aria-controls]');
+
+            if (nativeOtherToggle && nativeOtherToggle.getAttribute('aria-expanded') !== 'true') {
+                nativeOtherToggle.click();
+            }
 
             if (nativeOtherContainer) {
                 otherFields.filter(function(id) {
