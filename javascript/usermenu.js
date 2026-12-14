@@ -44,13 +44,39 @@
             });
         });
 
+        var nativeOtherCategory = Array.prototype.find.call(form.children, function(element) {
+            var legend = element.querySelector('legend');
+
+            return element.tagName === 'FIELDSET' && element.classList.contains('collapsible') &&
+                legend && legend.textContent.trim() === configuration.dataset.otherFields;
+        });
         var otherFields = Array.prototype.filter.call(form.children, function(element) {
             return element.classList.contains('fitem') &&
+                element !== nativeOtherCategory &&
                 !element.classList.contains('fitem_actionbuttons') &&
                 !used[element.id];
         }).map(function(element) {
             return element.id;
         });
+
+        if (nativeOtherCategory) {
+            var nativeOtherContainer = nativeOtherCategory.querySelector('.fcontainer.collapseable');
+
+            if (nativeOtherContainer) {
+                otherFields.filter(function(id) {
+                    return id.indexOf('fitem_id_profile_field_') === 0;
+                }).reverse().forEach(function(id) {
+                    var field = document.getElementById(id);
+
+                    if (field && field.parentElement === form) {
+                        nativeOtherContainer.insertBefore(field, nativeOtherContainer.firstChild);
+                    }
+                });
+            }
+
+            // Moodle already renders the category heading and collapse control.
+            otherFields = [];
+        }
 
         if (otherFields.length) {
             groups.push({
