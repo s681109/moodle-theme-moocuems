@@ -1,42 +1,13 @@
-﻿# Vitrine do catálogo público de cursos
+# Public course catalogue showcase block
 
-Bloco Moodle `block_catalogo_publico` que incorpora a superfície de descoberta fornecida por `local_catalogo_publico` na página inicial.
+block_catalogo_publico incorpora a superfície de descoberta pública fornecida por local_catalogo_publico. Ele não contém consultas de curso, filtros, modelos ou regras próprias de estilo específicas do tema..
 
-O bloco não replica consultas, filtros ou templates do catálogo. Ele usa o plugin local como fonte única dos resultados e pode ser posicionado em qualquer região de bloco compatível.
+Instale local_catalogo_publico primeiro e depois adicione este bloco à região do catálogo da página inicial do site.
 
-## Compatibilidade e dependência
+Para uma instalação automatizada na página inicial, execute `php cli/add_to_frontpage.php` a partir do diretório deste plugin como administrador do site Moodle.
 
-- Moodle 4.5.x
-- Versão atual: `2026101903`
-- Requer `local_catalogo_publico` `2026101900` ou superior.
+## Compatibility
 
-## Instalação
+Esta branch, `MOODLE_405_STABLE`, é mantida para o Moodle 4.5. Requer a versão `2024100700` ou posterior do Moodle e a versão `2026101900` ou posterior do `local_catalogo_publico`.
 
-1. Instale o `local_catalogo_publico` em `local/catalogo_publico`.
-2. Copie este diretório para `blocks/catalogo_publico`.
-3. Na raiz do Moodle, execute:
-
-   ```sh
-   php admin/cli/upgrade.php --non-interactive
-   php admin/cli/purge_caches.php
-   ```
-
-## Página inicial do tema Moocuems
-
-Após selecionar o tema, posicione a vitrine na região `catalogo` com:
-
-```sh
-php blocks/catalogo_publico/cli/add_to_frontpage.php
-php admin/cli/purge_caches.php
-```
-
-O script é idempotente: não cria outra instância se a vitrine já estiver na página inicial.
-
-Também é possível usar o modo de edição da página inicial, adicionar o bloco **Vitrine do catálogo público de cursos** e selecionar a região `catalogo`. O script é preferível em produção porque define essa região automaticamente.
-
-## Administração
-
-Em **Administração do site → Plugins → Blocos → Vitrine do catálogo público de cursos**, é possível:
-
-- mostrar ou ocultar o título da vitrine;
-- definir o texto desse título.
+Para o Moodle 5.1, use a branch `MOODLE_501_STABLE`. Não instale a branch `MOODLE_501_STABLE` no Moodle 4.5, pois os requisitos declarados para o Moodle são maiores.

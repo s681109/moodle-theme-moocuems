@@ -17,10 +17,10 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_moocuems';
-$plugin->version = 2026121121;
+$plugin->version = 2026121500;
 $plugin->release = '0.1.29';
 $plugin->maturity = MATURITY_ALPHA;
-$plugin->requires = 2024100700;
+$plugin->requires = 2025092600;
 $plugin->dependencies = [
     'theme_boost' => 2024100700,
 ];

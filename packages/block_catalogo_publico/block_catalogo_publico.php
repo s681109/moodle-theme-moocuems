@@ -21,6 +21,13 @@ class block_catalogo_publico extends block_base {
 
     /** Hide the block header when disabled in its global configuration. */
     public function hide_header(): bool {
+        global $PAGE;
+
+        // The header contains Moodle's native block action menu. Keep it available
+        // while editing so administrators can hide, configure, move, or delete it.
+        if ($PAGE->user_is_editing()) {
+            return false;
+        }
         $showtitle = get_config('block_catalogo_publico', 'showtitle');
         return $showtitle !== false && !$showtitle;
     }
