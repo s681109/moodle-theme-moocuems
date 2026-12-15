@@ -40,6 +40,7 @@ $string['countresourcemany'] = '{$a} resources';
 $string['countfileone'] = '{$a} file';
 $string['countfilemany'] = '{$a} files';
 $string['viewcoursedetails'] = 'View details of {$a}';
+$string['learnmore'] = 'Learn more…';
 
 $string['backtocatalog'] = 'Back to catalogue';
 $string['detailbuttonsheading'] = 'Course details page buttons';

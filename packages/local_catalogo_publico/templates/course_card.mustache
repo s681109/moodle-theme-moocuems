@@ -7,7 +7,8 @@
     <div class="card-body">
         <div class="local-catalogo-publico__card-category">{{category}}</div>
         <h3 class="h4 card-title"><a href="{{detailsurl}}">{{title}}</a></h3>
-        {{#hassummary}}<div class="card-text">{{{summary}}}</div>{{/hassummary}}
+        {{#hassummary}}<div class="card-text">{{summary}}</div>{{/hassummary}}
+        {{#hasmore}}<a class="local-catalogo-publico__card-more" href="{{detailsurl}}">{{morelabel}}</a>{{/hasmore}}
         <div class="local-catalogo-publico__card-footer">
         {{#hasmetadata}}<div class="local-catalogo-publico__card-metadata">{{#metadata}}<div class="local-catalogo-publico__card-metadata-item">
             {{#isduration}}<svg class="local-catalogo-publico__card-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{/isduration}}

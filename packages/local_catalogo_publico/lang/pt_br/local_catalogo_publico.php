@@ -42,6 +42,7 @@ $string['countresourcemany'] = '{$a} recursos';
 $string['countfileone'] = '{$a} arquivo';
 $string['countfilemany'] = '{$a} arquivos';
 $string['viewcoursedetails'] = 'Ver detalhes de {$a}';
+$string['learnmore'] = 'Saiba mais…';
 
 $string['backtocatalog'] = 'Voltar ao catálogo';
 $string['detailbuttonsheading'] = 'Botões da página de detalhes';

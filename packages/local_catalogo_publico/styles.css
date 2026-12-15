@@ -105,6 +105,11 @@
     margin: 0;
 }
 
+.local-catalogo-publico__card-more {
+    display: inline-block;
+    margin-top: .5rem;
+}
+
 .local-catalogo-publico__details-image {
     aspect-ratio: 16 / 9;
     display: block;

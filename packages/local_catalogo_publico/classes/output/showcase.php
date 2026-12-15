@@ -13,6 +13,8 @@ use templatable;
 /** Reusable filtered catalogue surface for a page or a front-page block. */
 class showcase implements renderable, templatable {
     private const COURSES_PER_PAGE = 12;
+    /** Maximum number of characters displayed in a course-card summary. */
+    private const CARD_SUMMARY_LIMIT = 250;
 
     public function __construct(private bool $embedded = false, private bool $favoritesonly = false) {
     }
@@ -152,13 +154,23 @@ class showcase implements renderable, templatable {
         $context = \context_course::instance($course->id);
         $imageurl = course_summary_exporter::get_course_image($course);
         $metadata = \local_catalogo_publico\metadata::for_card($course->id);
+        $summary = trim(html_to_text(format_text($course->summary, $course->summaryformat, [
+            'context' => $context,
+            'para' => false,
+        ]), 0, false));
+        $hasmore = \core_text::strlen($summary) > self::CARD_SUMMARY_LIMIT;
+        if ($hasmore) {
+            $summary = \core_text::substr($summary, 0, self::CARD_SUMMARY_LIMIT - 1) . '…';
+        }
         return [
             'title' => format_string($course->fullname, true, ['context' => $context]),
             'category' => format_string($course->categoryname),
             'detailsurl' => (new moodle_url('/local/catalogo_publico/details.php', ['id' => $course->id]))->out(false),
             'imagelabel' => get_string('viewcoursedetails', 'local_catalogo_publico', format_string($course->fullname, true, ['context' => $context])),
-            'summary' => format_text($course->summary, $course->summaryformat, ['context' => $context, 'para' => false]),
-            'hassummary' => !empty($course->summary),
+            'summary' => $summary,
+            'hassummary' => $summary !== '',
+            'hasmore' => $hasmore,
+            'morelabel' => get_string('learnmore', 'local_catalogo_publico'),
             'imageurl' => $imageurl,
             'metadata' => $metadata,
             'hasmetadata' => !empty($metadata),
