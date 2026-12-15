@@ -8,6 +8,6 @@ Feature: Public catalogue showcase block
     Given I log in as "admin"
     And I am on site homepage
     And I turn editing mode on
-    When I select "Public course catalogue showcase" from "Add a block"
+    When I set the field "Add a block" to "Public course catalogue showcase"
     And I press "Add"
     Then I should see "Course catalog"
