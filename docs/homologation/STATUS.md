@@ -17,7 +17,7 @@ Para produção, continuam obrigatórios os controles operacionais do [item 8](0
 A rodada de homologação foi iniciada e o **item 1 — consolidação e versionamento** está concluído.
 
 - Commit de referência: `918a7c3` — `Consolida entrega Moodle 4.5 para homologação`.
-- Tag de referência: `moodle45-homologation-01`.
+- A referência histórica é mantida pelo commit; não há tag de distribuição associada.
 - Manifesto de entrega: [01-consolidacao.md](01-consolidacao.md).
 - Componentes consolidados: `theme_moocuems`, `local_catalogo_publico` e `block_catalogo_publico`.
 - Validação executada: sintaxe PHP de 143 arquivos, sem erros.
