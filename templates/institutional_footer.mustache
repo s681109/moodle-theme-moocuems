@@ -14,4 +14,9 @@
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 3 3.5 11.5l2.8 2.8 3.7-3.7V21h4V10.6l3.7 3.7 2.8-2.8z"/></svg>
         </a>
     </div>{{/showbacktotop}}
+    {{#showcopyright}}<div class="theme-moocuems-footer__copyright">
+        <div class="container-xl">
+            <span>{{copyrighttext}}</span>{{#hascopyrightlink}} <a href="{{copyrightlinkurl}}">{{copyrightlinklabel}}</a>{{/hascopyrightlink}}{{#showpoweredbymoodle}} <a href="https://moodle.org/">{{#str}}poweredbymoodle, core{{/str}}</a>{{/showpoweredbymoodle}}
+        </div>
+    </div>{{/showcopyright}}
 </footer>
