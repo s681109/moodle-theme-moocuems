@@ -10,21 +10,23 @@ Tema e componentes de catálogo público para Moodle 4.5 e 5.1, desenvolvidos pa
 | `local_catalogo_publico` | `packages/local_catalogo_publico` | Catálogo público, filtros, página de detalhes, favoritos e ementa pública. |
 | `block_catalogo_publico` | `packages/block_catalogo_publico` | Vitrine do catálogo para a página inicial. |
 
-## Compatibilidade
+## Compatibilidade e distribuição
 
-O projeto é homologado para Moodle 4.5.x. O tema depende de `theme_boost`; o bloco depende do plugin local do catálogo.
+Use sempre a branch correspondente à versão principal do Moodle. As branches de distribuição não usam tags; o histórico Git e o [CHANGELOG.md](CHANGELOG.md) são a referência de rastreabilidade.
 
-| Componente | Versão |
-| --- | ---: |
-| Tema Moocuems | `2026110301` |
-| Catálogo público | `2026110300` |
-| Vitrine | `2026101903` |
+| Moodle | Branch do tema | Branch do catálogo | Branch da vitrine |
+| --- | --- | --- | --- |
+| 4.5.x | `MOODLE_405_STABLE` | `MOODLE_405_STABLE` | `MOODLE_405_STABLE` |
+| 5.1.x | `MOODLE_501_STABLE` | `MOODLE_501_STABLE` | `MOODLE_501_STABLE` |
+
+O tema depende de `theme_boost`; a vitrine depende do plugin local do catálogo. Não misture branches destinadas a versões diferentes do Moodle.
 
 ## Recursos principais
 
-- Hero, navegação, conteúdo institucional e rodapé configuráveis pelo painel nativo do tema.
+- Hero, navegação, conteúdo institucional, rodapé e faixa de copyright configuráveis pelo painel nativo do tema.
 - Catálogo público com busca, filtros por categoria e nível, paginação e cartões de cursos.
-- Página de detalhes com imagem, metadados configuráveis e ementa pública para formatos Tópicos, Multitopic e OneTopic.
+- Filtro de categorias hierárquico, com agrupamento nativo e identação de subcategorias.
+- Página de detalhes com imagem, metadados configuráveis e ementa pública opcional para formatos Tópicos, Multitopic e OneTopic.
 - Favoritos para usuários autenticados.
 - Vitrine reutilizável na página inicial.
 - Exclusão de cursos, categorias, seções e conteúdo não elegíveis à visualização pública.

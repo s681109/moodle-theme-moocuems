@@ -1,6 +1,16 @@
 ﻿# Status da homologação — Moodle 4.5
 
-Atualizado em 03/11/2026.
+Atualizado em 16/12/2026. Este documento reúne a base histórica da homologação 4.5 e as consolidações posteriores para 4.5 e 5.1.
+
+## Consolidação de entrega — 16/12/2026
+
+As linhas estáveis dos três componentes estão organizadas por versão do Moodle: `MOODLE_405_STABLE` para Moodle 4.5 e `MOODLE_501_STABLE` para Moodle 5.1. A mesma versão de linha deve ser adotada para tema, catálogo e vitrine.
+
+Uma validação focal posterior confirmou no Moodle 5.1 o seletor hierárquico de categorias (agrupamento nativo, categorias-pai e subcategorias), a abertura da página de detalhes e a configuração condicional da faixa de copyright. A configuração temporária de teste foi restaurada e os caches foram purgados ao final.
+
+As alterações consolidadas desde a rodada inicial incluem: controle administrativo da ementa nas páginas de detalhes, filtro hierárquico sem marcadores textuais, rodapé consistente em largura total, área opcional de copyright e refinamentos de formulários públicos do tema. O histórico resumido está em [../../CHANGELOG.md](../../CHANGELOG.md).
+
+Para produção, continuam obrigatórios os controles operacionais do [item 8](08-instalacao-backup-reversao.md): backup completo, janela de manutenção, atualização via CLI, limpeza de caches, teste de fumaça e plano de reversão. Safari e medições em infraestrutura de produção permanecem validações externas ao ambiente local.
 
 ## Ponto de retomada
 
