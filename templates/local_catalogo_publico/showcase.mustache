@@ -4,7 +4,7 @@
     <form class="local-catalogo-publico__filters" action="{{actionurl}}" method="get">
         {{#preserveredirect}}<input type="hidden" name="redirect" value="0">{{/preserveredirect}}
         <label>{{searchlabel}}<input type="search" name="q" value="{{query}}"></label>
-        <label>{{#str}}category, core{{/str}}<select name="category"><option value="">{{#str}}allcategories, core{{/str}}</option>{{#categories}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>{{/categories}}</select></label>
+        <label>{{#str}}category, core{{/str}}<select name="category"><option value="">{{#str}}allcategories, core{{/str}}</option>{{#categorygroups}}<optgroup label="{{label}}">{{#options}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/options}}</optgroup>{{/categorygroups}}</select></label>
         {{#haslevels}}<label>{{#str}}metadatalevel, local_catalogo_publico{{/str}}<select name="level"><option value="">{{#str}}alllevels, local_catalogo_publico{{/str}}</option>{{#levels}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/levels}}</select></label>{{/haslevels}}
         <button type="submit" class="btn btn-primary">{{#str}}filter, core{{/str}}</button>
         {{#hasfilters}}<a class="btn btn-link" href="{{clearurl}}">{{#str}}clearfilters, local_catalogo_publico{{/str}}</a>{{/hasfilters}}
