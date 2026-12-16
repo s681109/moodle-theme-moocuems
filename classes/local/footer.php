@@ -31,6 +31,12 @@ final class footer {
                 'links' => $links,
             ];
         }
+        $copyrighttext = editorial::text('footercopyrighttext',
+            get_string('footercopyrightdefault', 'theme_moocuems'));
+        $copyrighttext = str_replace('{year}', date('Y'), $copyrighttext);
+        $copyrightlinklabel = editorial::text('footercopyrightlinklabel');
+        $copyrightlinkurl = editorial::text('footercopyrightlinkurl');
+        $hascopyrightlink = $copyrightlinklabel !== '' && preg_match('~^https?://[^\s]+$~i', $copyrightlinkurl);
         return [
             'showlogo' => editorial::enabled('showfooterlogo'),
             'logo' => $logo ?: $output->image_url('logo-uems-uemsvirtual-govms', 'theme_moocuems')->out(false),
@@ -39,6 +45,12 @@ final class footer {
             'showbacktotop' => editorial::enabled('showfooterbacktotop'),
             'backtotoptext' => editorial::text('footerbacktotoptext', get_string('footerbacktotopdefault', 'theme_moocuems')),
             'columns' => $columns,
+            'showcopyright' => (bool)get_config('theme_moocuems', 'showfootercopyright'),
+            'copyrighttext' => $copyrighttext,
+            'hascopyrightlink' => $hascopyrightlink,
+            'copyrightlinklabel' => $copyrightlinklabel,
+            'copyrightlinkurl' => $copyrightlinkurl,
+            'showpoweredbymoodle' => (bool)get_config('theme_moocuems', 'showfooterpoweredbymoodle'),
         ];
     }
 }

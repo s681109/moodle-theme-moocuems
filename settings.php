@@ -162,6 +162,19 @@ if ($ADMIN->fulltree) {
         get_string('footerlogo', 'theme_moocuems'), get_string('footerlogodesc', 'theme_moocuems'), 'footerlogo', 0, $imageoptions));
     $page->add(new admin_setting_configtext('theme_moocuems/footerlogoalt',
         get_string('footerlogoalt', 'theme_moocuems'), '', get_string('footerlogodefaultalt', 'theme_moocuems'), PARAM_TEXT));
+    $page->add(new admin_setting_heading('theme_moocuems/footercopyrightinfo',
+        get_string('footercopyrightheading', 'theme_moocuems'), get_string('footercopyrightdesc', 'theme_moocuems')));
+    $page->add(new admin_setting_configcheckbox('theme_moocuems/showfootercopyright',
+        get_string('showfootercopyright', 'theme_moocuems'), '', 0));
+    $page->add(new admin_setting_configtext('theme_moocuems/footercopyrighttext',
+        get_string('footercopyrighttext', 'theme_moocuems'), get_string('footercopyrighttextdesc', 'theme_moocuems'),
+        get_string('footercopyrightdefault', 'theme_moocuems'), PARAM_TEXT));
+    $page->add(new admin_setting_configtext('theme_moocuems/footercopyrightlinklabel',
+        get_string('footercopyrightlinklabel', 'theme_moocuems'), '', '', PARAM_TEXT));
+    $page->add(new admin_setting_configtext('theme_moocuems/footercopyrightlinkurl',
+        get_string('footercopyrightlinkurl', 'theme_moocuems'), '', '', PARAM_URL));
+    $page->add(new admin_setting_configcheckbox('theme_moocuems/showfooterpoweredbymoodle',
+        get_string('showfooterpoweredbymoodle', 'theme_moocuems'), '', 0));
     for ($column = 1; $column <= 3; $column++) {
         $page->add(new admin_setting_heading('theme_moocuems/footercolumn' . $column . 'info',
             get_string('footercolumn', 'theme_moocuems', $column), get_string('footerlinksdesc', 'theme_moocuems')));
