@@ -341,6 +341,23 @@ body .navbar.fixed-top.navbar-light.bg-white a:not(.navbar-brand):focus * {
     padding: 3rem 0;
 }
 
+// The Boost drawers layout reserves space for its toggles on internal pages.
+// Let the institutional footer fill that reserved space, just as it does on
+// the dedicated front page layout, while still respecting open drawers.
+@media (min-width: 48rem) {
+    #page.drawers > .theme-moocuems-footer {
+        margin-inline: -3rem;
+    }
+
+    #page.drawers.show-drawer-left > .theme-moocuems-footer {
+        margin-left: -1rem;
+    }
+
+    #page.drawers.show-drawer-right > .theme-moocuems-footer {
+        margin-right: -1rem;
+    }
+}
+
 .theme-moocuems-footer__grid {
     display: grid;
     gap: 2rem;
