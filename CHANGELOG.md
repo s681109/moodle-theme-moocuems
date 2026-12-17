@@ -2,6 +2,13 @@
 
 Este arquivo consolida as alterações entregues nas branches estáveis. O repositório não utiliza tags de distribuição; para auditoria detalhada, consulte também o histórico Git de cada branch.
 
+## Paleta configurável — 17/12/2026
+
+- Adicionada a aba **Cores e identidade visual** ao painel do tema para configurar cor primária, links, botões primários e cores semânticas do Bootstrap.
+- Incluída a configuração da largura máxima da marca na barra de navegação.
+- Os valores verdes institucionais foram preservados como padrão; configurações inválidas não são inseridas no SCSS.
+- Validação focal no Moodle 5.1: compilação SCSS e PHPUnit específico aprovados.
+
 ## Consolidação documental — 16/12/2026
 
 - Matriz de distribuição atualizada para Moodle 4.5 e 5.1.
@@ -10,7 +17,7 @@ Este arquivo consolida as alterações entregues nas branches estáveis. O repos
 
 ## Moodle 5.1 — `MOODLE_501_STABLE`
 
-- Tema `theme_moocuems`: versão `2026121605`, release `0.1.29`.
+- Tema `theme_moocuems`: versão `2026121700`, release `0.1.30`.
 - Catálogo empacotado `local_catalogo_publico`: versão `2026121602`.
 - Vitrine empacotada `block_catalogo_publico`: versão `2026121500`.
 - Inclui os formulários públicos de autenticação com identidade institucional, a configuração de links de navegação, rodapé e área opcional de copyright.

@@ -38,7 +38,64 @@ function theme_moocuems_get_main_scss_content($theme): string {
  * @return string
  */
 function theme_moocuems_get_pre_scss($theme): string {
-    return '$primary: #007e6a;' . "\n" . '$course-content-maxwidth: 1220px;' . "\n";
+    $primary = theme_moocuems_get_colour_setting($theme, 'brandcolor', '#007e6a');
+    $link = theme_moocuems_get_colour_setting($theme, 'linkcolor', '#005648');
+    $button = theme_moocuems_get_colour_setting($theme, 'buttonbrandcolor', $primary);
+
+    $scss = '$primary: ' . $primary . ";\n";
+    $scss .= '$link-color: ' . $link . ";\n";
+    $scss .= '$moocuems-button-color: ' . $button . ";\n";
+    $scss .= '$moocuems-nav-logo-max-width: ' .
+        theme_moocuems_get_dimension_setting($theme, 'navlogomaxwidth', '20rem') . ";\n";
+    foreach (['success', 'info', 'warning', 'danger'] as $colour) {
+        $value = theme_moocuems_get_colour_setting($theme, 'bootstrapcolor' . $colour, '');
+        if ($value !== '') {
+            $scss .= '$' . $colour . ': ' . $value . ";\n";
+        }
+    }
+
+    return $scss . '$course-content-maxwidth: 1220px;' . "\n";
+}
+
+/**
+ * Returns a validated colour configured in the theme settings.
+ *
+ * The native colour-picker stores hexadecimal colours. The validation here is
+ * deliberately repeated before the value is inserted into SCSS.
+ *
+ * @param theme_config|stdClass $theme Theme configuration.
+ * @param string $name Setting name without the theme component prefix.
+ * @param string $default Fallback colour.
+ * @return string
+ */
+function theme_moocuems_get_colour_setting($theme, string $name, string $default): string {
+    $settings = isset($theme->settings) && is_object($theme->settings) ? $theme->settings : new stdClass();
+    $value = trim((string)($settings->{$name} ?? ''));
+
+    if (preg_match('/^#[0-9a-fA-F]{6}$/D', $value)) {
+        return $value;
+    }
+
+    return $default;
+}
+
+/**
+ * Returns a safe CSS length for the navigation logo.
+ *
+ * @param theme_config|stdClass $theme Theme configuration.
+ * @param string $name Setting name without the theme component prefix.
+ * @param string $default Fallback CSS length.
+ * @return string
+ */
+function theme_moocuems_get_dimension_setting($theme, string $name, string $default): string {
+    $settings = isset($theme->settings) && is_object($theme->settings) ? $theme->settings : new stdClass();
+    $value = trim((string)($settings->{$name} ?? ''));
+
+    if (preg_match('/^\d+(?:\.\d+)?(?:px|rem|em|vw|%)$/D', $value)) {
+        return $value;
+    }
+
+    return $default;
 }
 
 /**

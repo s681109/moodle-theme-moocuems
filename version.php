@@ -17,8 +17,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_moocuems';
-$plugin->version = 2026121605;
-$plugin->release = '0.1.29';
+$plugin->version = 2026121700;
+$plugin->release = '0.1.30';
 $plugin->maturity = MATURITY_ALPHA;
 $plugin->requires = 2025092600;
 $plugin->dependencies = [

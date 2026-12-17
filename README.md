@@ -24,6 +24,7 @@ O tema depende de `theme_boost`; a vitrine depende do plugin local do catálogo.
 ## Recursos principais
 
 - Hero, navegação, conteúdo institucional, rodapé e faixa de copyright configuráveis pelo painel nativo do tema.
+- Paleta configurável por instalação: cores primária, de links, de botões e semânticas do Bootstrap, preservando o verde institucional como padrão.
 - Catálogo público com busca, filtros por categoria e nível, paginação e cartões de cursos.
 - Filtro de categorias hierárquico, com agrupamento nativo e identação de subcategorias.
 - Página de detalhes com imagem, metadados configuráveis e ementa pública opcional para formatos Tópicos, Multitopic e OneTopic.
@@ -59,6 +60,7 @@ O procedimento completo de posicionamento, verificação e reversão está em [d
 As configurações usam exclusivamente as telas nativas do Moodle:
 
 - **Administração do site → Aparência → Temas → Moocuems**: identidade, hero, página inicial, navegação e rodapé.
+- Na aba **Cores e identidade visual**, defina a cor primária, os links, botões e cores semânticas. Campos semânticos vazios mantêm o padrão do Bootstrap.
 - **Administração do site → Plugins → Plugins locais → Catálogo público de cursos**: título, rótulo de busca, botões de detalhes e campos de metadados.
 - **Administração do site → Plugins → Blocos → Vitrine do catálogo público de cursos**: exibição e título da vitrine.
 

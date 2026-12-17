@@ -75,6 +75,57 @@ if ($ADMIN->fulltree) {
     ));
     $settings->add($page);
 
+    $page = new admin_settingpage('theme_moocuems_colours', get_string('colourssettings', 'theme_moocuems'));
+    $page->add(new admin_setting_heading(
+        'theme_moocuems/brandcoloursheading',
+        get_string('brandcoloursheading', 'theme_moocuems'),
+        get_string('brandcoloursheadingdesc', 'theme_moocuems')
+    ));
+    foreach ([
+        'brandcolor' => ['brandcolor', 'brandcolordesc', '#007e6a'],
+        'linkcolor' => ['linkcolor', 'linkcolordesc', '#005648'],
+        'buttonbrandcolor' => ['buttonbrandcolor', 'buttonbrandcolordesc', ''],
+    ] as $name => [$title, $description, $default]) {
+        $setting = new admin_setting_configcolourpicker(
+            'theme_moocuems/' . $name,
+            get_string($title, 'theme_moocuems'),
+            get_string($description, 'theme_moocuems'),
+            $default
+        );
+        $setting->set_updatedcallback('theme_reset_all_caches');
+        $page->add($setting);
+    }
+    $page->add(new admin_setting_heading(
+        'theme_moocuems/bootstrapcoloursheading',
+        get_string('bootstrapcoloursheading', 'theme_moocuems'),
+        get_string('bootstrapcoloursheadingdesc', 'theme_moocuems')
+    ));
+    foreach (['success', 'info', 'warning', 'danger'] as $colour) {
+        $setting = new admin_setting_configcolourpicker(
+            'theme_moocuems/bootstrapcolor' . $colour,
+            get_string('bootstrapcolor' . $colour, 'theme_moocuems'),
+            get_string('bootstrapcolor' . $colour . 'desc', 'theme_moocuems'),
+            ''
+        );
+        $setting->set_updatedcallback('theme_reset_all_caches');
+        $page->add($setting);
+    }
+    $page->add(new admin_setting_heading(
+        'theme_moocuems/navbarheading',
+        get_string('navbarheading', 'theme_moocuems'),
+        get_string('navbarheadingdesc', 'theme_moocuems')
+    ));
+    $navlogosize = new admin_setting_configtext(
+        'theme_moocuems/navlogomaxwidth',
+        get_string('navlogomaxwidth', 'theme_moocuems'),
+        get_string('navlogomaxwidthdesc', 'theme_moocuems'),
+        '20rem',
+        PARAM_TEXT
+    );
+    $navlogosize->set_updatedcallback('theme_reset_all_caches');
+    $page->add($navlogosize);
+    $settings->add($page);
+
     $page = new admin_settingpage('theme_moocuems_editorial', get_string('editorialsettings', 'theme_moocuems'));
     foreach (['showheroeyebrow', 'showherotitle', 'showherointro', 'showherobutton', 'showinstitutionalcontent'] as $name) {
         $page->add(new admin_setting_configcheckbox('theme_moocuems/' . $name,

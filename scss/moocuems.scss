@@ -1,3 +1,30 @@
+$moocuems-primary-deep: shade-color($primary, 52%);
+$moocuems-primary-dark: shade-color($primary, 28%);
+$moocuems-primary-soft: tint-color($primary, 91%);
+$moocuems-primary-muted: tint-color($primary, 78%);
+$moocuems-hero-text: tint-color($primary, 90%);
+
+:root {
+    --moocuems-primary: #{$primary};
+    --moocuems-link: #{$link-color};
+}
+
+// Preserve the native Bootstrap button behaviour while allowing a separate
+// brand colour for calls to action.
+.btn-primary {
+    --bs-btn-bg: #{$moocuems-button-color};
+    --bs-btn-border-color: #{$moocuems-button-color};
+    --bs-btn-color: #{color-contrast($moocuems-button-color)};
+    --bs-btn-hover-bg: #{shade-color($moocuems-button-color, 15%)};
+    --bs-btn-hover-border-color: #{shade-color($moocuems-button-color, 20%)};
+    --bs-btn-hover-color: #{color-contrast(shade-color($moocuems-button-color, 15%))};
+    --bs-btn-active-bg: #{shade-color($moocuems-button-color, 20%)};
+    --bs-btn-active-border-color: #{shade-color($moocuems-button-color, 25%)};
+    --bs-btn-active-color: #{color-contrast(shade-color($moocuems-button-color, 20%))};
+    --bs-btn-disabled-bg: #{$moocuems-button-color};
+    --bs-btn-disabled-border-color: #{$moocuems-button-color};
+}
+
 .theme-moocuems-header {
     background: #fff;
     border-bottom: 1px solid #d9e3e2;
@@ -18,7 +45,12 @@
     display: block;
     height: auto;
     max-height: 3rem;
-    max-width: min(20rem, 48vw);
+    max-width: min(#{$moocuems-nav-logo-max-width}, 48vw);
+}
+
+body .navbar.fixed-top.navbar-light.bg-white .navbar-brand img {
+    height: auto;
+    max-width: min(#{$moocuems-nav-logo-max-width}, 48vw);
 }
 
 .theme-moocuems-header__inner > nav {
@@ -37,7 +69,7 @@
 }
 
 .theme-moocuems-header__links a {
-    color: #005648;
+    color: $link-color;
     font-weight: 600;
     text-decoration: none;
 }
@@ -56,7 +88,7 @@
 }
 
 .theme-moocuems-header__more summary {
-    color: #005648;
+    color: $link-color;
     cursor: pointer;
     font-weight: 600;
 }
@@ -100,7 +132,7 @@ body .navbar.fixed-top.navbar-light.bg-white .primary-navigation .dropdown-toggl
 body .navbar.fixed-top.navbar-light.bg-white .navbar-nav .nav-link,
 body .navbar.fixed-top.navbar-light.bg-white #usernavigation .usermenu .dropdown-toggle,
 body .navbar.fixed-top.navbar-light.bg-white #usernavigation .nav-link {
-    color: #005648 !important;
+    color: $link-color !important;
 }
 
 body .navbar.fixed-top.navbar-light.bg-white .primary-navigation .nav-link:hover,
@@ -113,34 +145,34 @@ body .navbar.fixed-top.navbar-light.bg-white #usernavigation .usermenu .dropdown
 body .navbar.fixed-top.navbar-light.bg-white #usernavigation .usermenu .dropdown-toggle:focus,
 body .navbar.fixed-top.navbar-light.bg-white #usernavigation .nav-link:hover,
 body .navbar.fixed-top.navbar-light.bg-white #usernavigation .nav-link:focus {
-    color: #003c33 !important;
+    color: $moocuems-primary-deep !important;
 }
 
 body .navbar.fixed-top.navbar-light.bg-white .primary-navigation .nav-link.active,
 body .navbar.fixed-top.navbar-light.bg-white .primary-navigation .nav-link[aria-current='page'] {
-    border-color: #007e6a;
-    color: #003c33 !important;
+    border-color: $primary;
+    color: $moocuems-primary-deep !important;
 }
 
 body .navbar.fixed-top.navbar-light.bg-white .dropdown-menu .dropdown-item {
-    color: #005648 !important;
+    color: $link-color !important;
 }
 
 body .navbar.fixed-top.navbar-light.bg-white .dropdown-menu .dropdown-item:hover,
 body .navbar.fixed-top.navbar-light.bg-white .dropdown-menu .dropdown-item:focus {
-    background: #eaf4f1;
-    color: #003c33 !important;
+    background: $moocuems-primary-soft;
+    color: $moocuems-primary-deep !important;
 }
 
 #theme_boost-drawers-primary .list-group-item-action {
-    color: #005648 !important;
+    color: $link-color !important;
 }
 
 #theme_boost-drawers-primary .list-group-item-action:hover,
 #theme_boost-drawers-primary .list-group-item-action:focus,
 #theme_boost-drawers-primary .list-group-item-action.active {
-    background: #eaf4f1;
-    color: #003c33 !important;
+    background: $moocuems-primary-soft;
+    color: $moocuems-primary-deep !important;
 }
 
 // Plugins such as local_catalogo_publico and mod_customcert use the native
@@ -149,24 +181,24 @@ body .navbar.fixed-top.navbar-light.bg-white .dropdown-menu .dropdown-item:focus
 // the visible label pale against the white bar.
 body .navbar.fixed-top.navbar-light.bg-white a:not(.navbar-brand),
 body .navbar.fixed-top.navbar-light.bg-white a:not(.navbar-brand) * {
-    -webkit-text-fill-color: #005648 !important;
-    color: #005648 !important;
+    -webkit-text-fill-color: $link-color !important;
+    color: $link-color !important;
 }
 
 body .navbar.fixed-top.navbar-light.bg-white .primary-navigation .nav-link.active,
 body .navbar.fixed-top.navbar-light.bg-white .primary-navigation .nav-link[aria-current='page'],
 body .navbar.fixed-top.navbar-light.bg-white .primary-navigation .nav-link.active *,
 body .navbar.fixed-top.navbar-light.bg-white .primary-navigation .nav-link[aria-current='page'] * {
-    -webkit-text-fill-color: #003c33 !important;
-    color: #003c33 !important;
+    -webkit-text-fill-color: $moocuems-primary-deep !important;
+    color: $moocuems-primary-deep !important;
 }
 
 body .navbar.fixed-top.navbar-light.bg-white a:not(.navbar-brand):hover,
 body .navbar.fixed-top.navbar-light.bg-white a:not(.navbar-brand):focus,
 body .navbar.fixed-top.navbar-light.bg-white a:not(.navbar-brand):hover *,
 body .navbar.fixed-top.navbar-light.bg-white a:not(.navbar-brand):focus * {
-    -webkit-text-fill-color: #003c33 !important;
-    color: #003c33 !important;
+    -webkit-text-fill-color: $moocuems-primary-deep !important;
+    color: $moocuems-primary-deep !important;
 }
 
 @media (max-width: 85rem) {
@@ -336,7 +368,7 @@ body .navbar.fixed-top.navbar-light.bg-white a:not(.navbar-brand):focus * {
 }
 
 .theme-moocuems-footer {
-    background: #003d39;
+    background: $moocuems-primary-deep;
     color: #fff;
     padding: 3rem 0;
 }
@@ -393,7 +425,7 @@ body .navbar.fixed-top.navbar-light.bg-white a:not(.navbar-brand):focus * {
 }
 
 .theme-moocuems-footer__column a:hover {
-    color: #c5eee4;
+    color: $moocuems-primary-muted;
     text-decoration: none;
 }
 
@@ -430,7 +462,7 @@ body .navbar.fixed-top.navbar-light.bg-white a:not(.navbar-brand):focus * {
 }
 
 .theme-moocuems-footer__copyright {
-    background: #002d2a;
+    background: shade-color($primary, 65%);
     border-top: 1px solid rgba(255, 255, 255, .18);
     font-size: .875rem;
     margin-top: 2rem;
@@ -439,7 +471,7 @@ body .navbar.fixed-top.navbar-light.bg-white a:not(.navbar-brand):focus * {
 }
 
 .theme-moocuems-footer__copyright a {
-    color: #c5eee4;
+    color: $moocuems-primary-muted;
 }
 
 .theme-moocuems-footer__top:focus-visible {
@@ -514,7 +546,7 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
 
 .moocuems-course-details__hero {
     align-items: center;
-    background: linear-gradient(115deg, #063b35, #007e6a);
+    background: linear-gradient(115deg, $moocuems-primary-deep, $primary);
     border-radius: 1rem;
     color: #fff;
     display: grid;
@@ -526,7 +558,7 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
 .moocuems-course-details__intro { min-width: 0; }
 .moocuems-course-details__intro h1 { color: #fff; font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1.12; overflow-wrap: anywhere; }
 .moocuems-course-details__intro .local-catalogo-publico__details-category {
-    color: #d1eee5;
+    color: $moocuems-hero-text;
     font-size: .875rem;
     font-weight: 700;
     margin: 0 0 .75rem;
@@ -539,16 +571,16 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
     max-height: none;
 }
 .moocuems-course-details__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
-.moocuems-course-details__access { background: #fff; color: #005c4e; font-weight: 700; }
-.moocuems-course-details__access:hover { background: #e6f3ee; color: #003d35; }
+.moocuems-course-details__access { background: #fff; color: $link-color; font-weight: 700; }
+.moocuems-course-details__access:hover { background: $moocuems-primary-soft; color: $moocuems-primary-deep; }
 .moocuems-course-details__back { border: 1px solid #fff; color: #fff; font-weight: 700; }
-.moocuems-course-details__back:hover { background: #fff; color: #005c4e; }
+.moocuems-course-details__back:hover { background: #fff; color: $link-color; }
 .moocuems-course-details__actions .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .moocuems-course-details__facts { display: flex; flex-wrap: wrap; gap: 1rem 3rem; justify-content: center; padding: 2rem 0; }
 .moocuems-course-details__facts:not(:has(dl)) { display: none; }
 .moocuems-course-details__metadata { margin: 0; min-width: 8rem; text-align: center; }
 .moocuems-course-details__metadata dt { color: #365863; font-size: .875rem; }
-.moocuems-course-details__fact-icon { color: #007e6a; display: block; font-size: 1.35rem; margin-bottom: .5rem; }
+.moocuems-course-details__fact-icon { color: $primary; display: block; font-size: 1.35rem; margin-bottom: .5rem; }
 .moocuems-course-details__metadata dd { color: #142c3a; font-weight: 700; margin: .3rem 0 0; overflow-wrap: anywhere; }
 .moocuems-course-details__metadata dd p { margin: 0; }
 .moocuems-course-details__syllabus { border-top: 1px solid #dbe6e2; padding: 2.5rem 0; }
@@ -556,7 +588,7 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
 .moocuems-course-details__topics { column-count: 2; column-gap: 2rem; counter-reset: detail-topic; }
 .moocuems-course-details__topic { align-items: flex-start; break-inside: avoid; counter-increment: detail-topic; display: flex; gap: 1rem; margin-bottom: 2rem; min-width: 0; }
 .moocuems-course-details__topic::before {
-    align-items: center; border: 2px solid #007e6a; border-radius: .5rem; color: #006b59;
+    align-items: center; border: 2px solid $primary; border-radius: .5rem; color: $link-color;
     content: counter(detail-topic); display: flex; flex: 0 0 3rem; font-weight: 700;
     height: 3rem; justify-content: center;
 }
@@ -576,7 +608,7 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
 }
 
 .theme-moocuems-frontpage {
-    background: #f5f8f7;
+    background: tint-color($primary, 97%);
     color: #142c3a;
 }
 
@@ -593,7 +625,7 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
 }
 
 .theme-moocuems-frontpage .theme-moocuems-hero {
-    background: linear-gradient(115deg, #063b35, #007e6a);
+    background: linear-gradient(115deg, $moocuems-primary-deep, $primary);
     border: 0;
     color: #fff;
     overflow: hidden;
@@ -628,7 +660,7 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
 }
 
 .theme-moocuems-frontpage .theme-moocuems-hero__intro {
-    color: #e9faf5;
+    color: $moocuems-hero-text;
     font-size: 1.08rem;
     max-width: 38rem;
 }
@@ -636,15 +668,15 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
 .theme-moocuems-frontpage .theme-moocuems-hero__button {
     background: #fff;
     border: 1px solid #fff;
-    color: #005648;
+    color: $link-color;
     font-weight: 700;
     margin-top: 1.75rem;
     padding: .75rem 1.1rem;
 }
 
 .theme-moocuems-frontpage .theme-moocuems-hero__button:hover {
-    background: #eaf4f1;
-    color: #003c33;
+    background: $moocuems-primary-soft;
+    color: $moocuems-primary-deep;
 }
 
 .theme-moocuems-frontpage .theme-moocuems-hero__media img {
@@ -720,7 +752,7 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
 }
 
 .local-catalogo-publico__filters {
-    background: #eaf1ef;
+    background: tint-color($primary, 92%);
     border-radius: .8rem;
     gap: .8rem;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto auto;
@@ -754,7 +786,7 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
 .local-catalogo-publico__filters .btn-link {
     align-items: center;
     align-self: end;
-    color: #005648;
+    color: $link-color;
     display: inline-flex;
     justify-self: start;
     min-height: 2.75rem;
@@ -784,19 +816,19 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
 }
 
 .local-catalogo-publico__card-media:focus-visible {
-    outline: 3px solid #003d35;
+    outline: 3px solid $moocuems-primary-deep;
     outline-offset: -3px;
 }
 
 .local-catalogo-publico__card-placeholder {
-    background: linear-gradient(120deg, #006272, #238f8e);
+    background: linear-gradient(120deg, $primary, tint-color($primary, 25%));
 }
 
 .local-catalogo-publico__card-category {
     align-self: flex-start;
-    background: #def3ed;
+    background: tint-color($primary, 88%);
     border-radius: 999px;
-    color: #006b60;
+    color: $link-color;
     font-size: .75rem;
     font-weight: 700;
     padding: .3rem .65rem;
@@ -836,14 +868,14 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
 }
 
 .theme-moocuems-frontpage .theme-moocuems-how-it-works > .container-xl {
-    background: #123f39;
+    background: $moocuems-primary-deep;
     border-radius: 1.2rem;
     color: #fff;
     padding: 3rem;
 }
 
 .theme-moocuems-frontpage .theme-moocuems-how-it-works h2:not(.visually-hidden) {
-    background: #28645c;
+    background: $moocuems-primary-dark;
     border-radius: 999px;
     color: #fff;
     display: inline-block;
@@ -866,8 +898,8 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
 }
 
 .theme-moocuems-frontpage .theme-moocuems-how-it-works__action {
-    background-color: #a4463f;
-    border-color: #a4463f;
+    background-color: $moocuems-button-color;
+    border-color: $moocuems-button-color;
     color: #fff;
     display: inline-block;
     margin-top: 1rem;
@@ -877,14 +909,14 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
 
 .theme-moocuems-frontpage .theme-moocuems-how-it-works__action:hover,
 .theme-moocuems-frontpage .theme-moocuems-how-it-works__action:focus {
-    background-color: #813630;
-    border-color: #813630;
+    background-color: shade-color($moocuems-button-color, 15%);
+    border-color: shade-color($moocuems-button-color, 20%);
     color: #fff;
 }
 
 .theme-moocuems-frontpage .theme-moocuems-how-it-works__steps li::before {
     align-items: center;
-    background: #007c75;
+    background: $primary;
     border-radius: .5rem;
     color: #fff;
     content: counter(how-step, decimal-leading-zero);
@@ -898,7 +930,7 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
 }
 
 .theme-moocuems-frontpage .theme-moocuems-how-it-works__steps strong {
-    color: #005b55;
+    color: $link-color;
 }
 
 .theme-moocuems-frontpage .theme-moocuems-how-it-works__steps span {
@@ -958,7 +990,7 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
     border: 0;
 }
 .theme-moocuems-login {
-    background: #123d39;
+    background: $moocuems-primary-deep;
 }
 
 .theme-moocuems-login .theme-moocuems-login__page {
@@ -967,7 +999,7 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
     position: relative;
     display: flex;
     flex-direction: column;
-    background: #123d39;
+    background: $moocuems-primary-deep;
 }
 
 .theme-moocuems-login #page {
@@ -978,7 +1010,7 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
     position: fixed;
     z-index: 0;
     inset: 0;
-    background-color: #123d39;
+    background-color: $moocuems-primary-deep;
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -988,7 +1020,7 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
     position: absolute;
     inset: 0;
     content: '';
-    background: linear-gradient(135deg, rgba(0, 48, 44, 0.76), rgba(0, 126, 106, 0.42));
+    background: linear-gradient(135deg, rgba($moocuems-primary-deep, .76), rgba($primary, .42));
 }
 
 .theme-moocuems-login .theme-moocuems-login__main {
@@ -1032,7 +1064,7 @@ body:has(.moocuems-course-details) #page-header .page-header-headings h1 {
 .theme-moocuems-login .theme-moocuems-login__home:hover,
 .theme-moocuems-login .theme-moocuems-login__home:focus-visible {
     border-color: var(--moocuems-primary, #008b7a);
-    background-color: #eef8f6;
+    background-color: $moocuems-primary-soft;
     color: var(--moocuems-primary, #008b7a);
 }
 
