@@ -47,6 +47,8 @@ function theme_moocuems_get_pre_scss($theme): string {
     $scss .= '$moocuems-button-color: ' . $button . ";\n";
     $scss .= '$moocuems-nav-logo-max-width: ' .
         theme_moocuems_get_dimension_setting($theme, 'navlogomaxwidth', '20rem') . ";\n";
+    $scss .= '$moocuems-hero-eyebrow-font-size: ' .
+        theme_moocuems_get_dimension_setting($theme, 'heroeyebrowfontsize', '0.8rem') . ";\n";
     foreach (['success', 'info', 'warning', 'danger'] as $colour) {
         $value = theme_moocuems_get_colour_setting($theme, 'bootstrapcolor' . $colour, '');
         if ($value !== '') {

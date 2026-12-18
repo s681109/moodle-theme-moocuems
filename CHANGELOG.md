@@ -2,6 +2,11 @@
 
 Este arquivo consolida as alterações entregues nas branches estáveis. O repositório não utiliza tags de distribuição; para auditoria detalhada, consulte também o histórico Git de cada branch.
 
+## Tamanho configurável do rótulo do hero — 18/12/2026
+
+- Adicionada a configuração de tamanho do texto do rótulo-pílula do hero, com validação de unidade CSS antes da compilação do SCSS.
+- O tamanho padrão de `0.8rem` preserva a aparência existente; cada instalação pode usar valores como `1rem` ou `18px`.
+
 ## Paleta configurável — 17/12/2026
 
 - Adicionada a aba **Cores e identidade visual** ao painel do tema para configurar cor primária, links, botões primários e cores semânticas do Bootstrap.

@@ -59,7 +59,7 @@ O procedimento completo de posicionamento, verificação e reversão está em [d
 
 As configurações usam exclusivamente as telas nativas do Moodle:
 
-- **Administração do site → Aparência → Temas → Moocuems**: identidade, hero, página inicial, navegação e rodapé.
+- **Administração do site → Aparência → Temas → Moocuems**: identidade, hero, página inicial, navegação e rodapé. Em **Conteúdo editorial**, configure também o tamanho do texto do rótulo-pílula do hero.
 - Na aba **Cores e identidade visual**, defina a cor primária, os links, botões e cores semânticas. Campos semânticos vazios mantêm o padrão do Bootstrap.
 - **Administração do site → Plugins → Plugins locais → Catálogo público de cursos**: título, rótulo de busca, botões de detalhes e campos de metadados.
 - **Administração do site → Plugins → Blocos → Vitrine do catálogo público de cursos**: exibição e título da vitrine.

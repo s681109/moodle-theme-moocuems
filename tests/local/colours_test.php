@@ -28,6 +28,7 @@ final class colours_test extends \advanced_testcase {
                 'bootstrapcolorwarning' => '#b7791f',
                 'bootstrapcolordanger' => '#b42318',
                 'navlogomaxwidth' => '140px',
+                'heroeyebrowfontsize' => '1.25rem',
             ],
         ];
 
@@ -41,6 +42,7 @@ final class colours_test extends \advanced_testcase {
         $this->assertStringContainsString('$warning: #b7791f;', $scss);
         $this->assertStringContainsString('$danger: #b42318;', $scss);
         $this->assertStringContainsString('$moocuems-nav-logo-max-width: 140px;', $scss);
+        $this->assertStringContainsString('$moocuems-hero-eyebrow-font-size: 1.25rem;', $scss);
     }
 
     /** Invalid values cannot be inserted into the generated SCSS. */
@@ -51,6 +53,7 @@ final class colours_test extends \advanced_testcase {
                 'linkcolor' => '',
                 'buttonbrandcolor' => 'red',
                 'navlogomaxwidth' => 'expression(alert(1))',
+                'heroeyebrowfontsize' => 'invalid',
             ],
         ];
 
@@ -60,6 +63,7 @@ final class colours_test extends \advanced_testcase {
         $this->assertStringContainsString('$link-color: #005648;', $scss);
         $this->assertStringContainsString('$moocuems-button-color: #007e6a;', $scss);
         $this->assertStringContainsString('$moocuems-nav-logo-max-width: 20rem;', $scss);
+        $this->assertStringContainsString('$moocuems-hero-eyebrow-font-size: 0.8rem;', $scss);
         $this->assertStringNotContainsString('expression(', $scss);
     }
 }

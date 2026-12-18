@@ -138,6 +138,15 @@ if ($ADMIN->fulltree) {
         get_string('defaultheroeyebrow', 'theme_moocuems'),
         PARAM_TEXT
     ));
+    $heroeyebrowsize = new admin_setting_configtext(
+        'theme_moocuems/heroeyebrowfontsize',
+        get_string('heroeyebrowfontsize', 'theme_moocuems'),
+        get_string('heroeyebrowfontsizedesc', 'theme_moocuems'),
+        '0.8rem',
+        PARAM_TEXT
+    );
+    $heroeyebrowsize->set_updatedcallback('theme_reset_all_caches');
+    $page->add($heroeyebrowsize);
     $page->add(new admin_setting_configtext(
         'theme_moocuems/herotitle',
         get_string('herotitle', 'theme_moocuems'),
