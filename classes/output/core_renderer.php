@@ -20,8 +20,11 @@ defined('MOODLE_INTERNAL') || die();
 final class core_renderer extends \theme_boost\output\core_renderer {
     /** Apply theme-only presentation settings to the catalogue embedded on the home page. */
     public function render_from_template($templatename, $context) {
-        if ($templatename === 'local_catalogo_publico/details' && is_array($context)) {
-            $context['backurl'] = \theme_moocuems\local\navigation::catalog_url();
+        if (in_array($templatename, ['local_catalogo_publico/details', 'local_catalogoselecao/details'], true)
+                && is_array($context)) {
+            $context['backurl'] = $templatename === 'local_catalogoselecao/details'
+                ? (new \moodle_url('/local/catalogoselecao/index.php'))->out(false)
+                : \theme_moocuems\local\navigation::catalog_url();
             $icons = ['duration' => 'fa-clock-o', 'level' => 'fa-signal', 'audience' => 'fa-users',
                 'certificate' => 'fa-certificate', 'tutor' => 'fa-user'];
             foreach ($context['metadata'] as &$metadata) {
